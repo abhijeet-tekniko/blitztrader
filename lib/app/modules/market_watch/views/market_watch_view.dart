@@ -16,21 +16,26 @@ class MarketWatchView extends GetView<MarketWatchController> {
     Get.lazyPut<MarketWatchController>(() => MarketWatchController());
 
     return Obx((){
-      controller.count.value;
 
       return WillPopScope(
         onWillPop: () => controller.onWillPop(),
         child: Scaffold(
-          appBar: UIKit.commonAppBarView(title: "Market watch" ,backgroundColor: ColorConstants.background,isSearch: true, onChanged:  controller.handleTextChange),
+          appBar: UIKit.commonAppBarView(title: "Market watch" ,backgroundColor: ColorConstants.background,isSearch: true,isSearchReadOnly : true, onSearchTap: () async {
+            await Get.toNamed(Routes.ADD_MARKET_WATCH, arguments: [controller.instrumentsIds?.toList()]);
+            controller.onInit();
+        }
+          ),
           backgroundColor: ColorConstants.background,
-          body: ModalProgress(inAsyncCall: true, child: Column(
+          body: ModalProgress(
+            isLoader: controller.isLoading.value,
+            inAsyncCall: true, child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child:
                 ListView.builder(
                   shrinkWrap: true,
-                  itemCount: 20,
+                  itemCount: controller.dataList.length,
                   itemBuilder: (context, index) {
 
                     return  InkWell(
@@ -47,11 +52,10 @@ class MarketWatchView extends GetView<MarketWatchController> {
                               children: [
                                 Column(
                                   spacing: 5.px,
-
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "NIFTY 30JAN25 FUT ",
+                                      controller.dataList[index].instrumentName.toString(),
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14.px,
@@ -59,7 +63,7 @@ class MarketWatchView extends GetView<MarketWatchController> {
                                       ),
                                     ),
                                     Text(
-                                      "NSE",
+                                    controller.dataList[index].exchange.toString(),
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14.px,
@@ -73,7 +77,7 @@ class MarketWatchView extends GetView<MarketWatchController> {
                                   spacing: 5.px,
                                   children: [
                                     Text(
-                                      "2381.40",
+                                    controller.dataList[index].priceBandLow.toString(),
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14.px,
@@ -111,4 +115,5 @@ class MarketWatchView extends GetView<MarketWatchController> {
       );
     });
 
-}}
+}
+}

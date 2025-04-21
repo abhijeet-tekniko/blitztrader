@@ -28,7 +28,7 @@ class MyHttp {
         // if (kDebugMode) //print("response.headers:: :: ${response.headers}");
         //MyLogger.logger.w("CALLING:: ${response.body}");
         if(response.statusCode == 401){
-          // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
+          // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
           // Get.offAllNamed(Routes.LOG_IN);
         }
         return response;
@@ -73,7 +73,7 @@ class MyHttp {
           }
           //print('response.statusCode::::  ${response.statusCode}');
           if(response.statusCode == 401){
-            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
+            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
             // Get.offAllNamed(Routes.LOG_IN);
           }
           return response;
@@ -130,7 +130,7 @@ class MyHttp {
         if (res != null) {
           // if (kDebugMode) //print("CALLING:: ${res.body}");
           if(res.statusCode == 401){
-            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
+            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
             // Get.offAllNamed(Routes.LOG_IN);
           }
           return res;
@@ -202,7 +202,7 @@ class MyHttp {
         // ignore: unnecessary_null_comparison
         if (response != null) {
           if(response.statusCode == 401){
-            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
+            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
             // Get.offAllNamed(Routes.LOG_IN);
           }
           return response;
@@ -266,7 +266,7 @@ class MyHttp {
           mapRes = jsonDecode(res.body);
           KNPMethods.showSnackBar(message: mapRes['message']);
           if(res.statusCode == 401){
-            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
+            // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
             // Get.offAllNamed(Routes.LOG_IN);
             // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForProfileMenu);
             // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForShiftDetail);
@@ -471,7 +471,7 @@ class MyHttp {
         http.Response? response = await http.delete(Uri.parse(url), body: bodyParams, headers: token);
         // if (kDebugMode) //print("CALLING:: ${response.body}");
         if(response.statusCode == 401){
-          // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
+          // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
           // Get.offAllNamed(Routes.LOG_IN);
         }
         return response;

@@ -1,3 +1,4 @@
+import 'package:blitz_trader/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -80,8 +81,8 @@ class RegistrationSuccessfulView
                         ),
                       ),
                           UIKit.commonEB(context, text: "LOGIN",
-                             onPressed:
-                                () {}
+                             onPressed: () => Get.offAllNamed(Routes.LOGIN)
+
 
                           ),
                         ],

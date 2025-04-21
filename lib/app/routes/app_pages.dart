@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../modules/TextFieldTest/bindings/text_field_test_binding.dart';
 import '../modules/TextFieldTest/views/text_field_test_view.dart';
+import '../modules/add_market_watch/bindings/add_market_watch_binding.dart';
+import '../modules/add_market_watch/views/add_market_watch_view.dart';
 import '../modules/all_strategies/bindings/all_strategies_binding.dart';
 import '../modules/all_strategies/views/all_strategies_view.dart';
 import '../modules/change_password/bindings/change_password_binding.dart';
@@ -52,7 +54,7 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.SPLASH;
+  static const INITIAL = Routes.LOGIN;
 
   static final routes = [
     GetPage(
@@ -178,6 +180,11 @@ class AppPages {
       name: _Paths.NOTIFICATION,
       page: () => const NotificationView(),
       binding: NotificationBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_MARKET_WATCH,
+      page: () => const AddMarketWatchView(),
+      binding: AddMarketWatchBinding(),
     ),
   ];
 }

@@ -1,7 +1,6 @@
-
- import 'package:sqflite/sqflite.dart';
+import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
-
+import '../Utils.dart';
 import 'DataBaseConstant.dart';
 
 class DataBaseHelper {
@@ -27,36 +26,57 @@ class DataBaseHelper {
     database?.close();
   }
 
-  createTableInDataBaseForUserDetail({required Database db}) async {
-    await db.execute('''CREATE TABLE IF NOT EXISTS ${DataBaseConstant.tableNameForUserDetail}  
-        (${DataBaseConstant.columnId} ${DataBaseType.autoIncrementUserId}
-        , ${DataBaseConstant.userDetail} ${DataBaseType.textType}
-        )''');
+  // createDataBaseTable({required Database db}) async {
+  //   await db.execute('''CREATE TABLE IF NOT EXISTS ${DataBaseConstant.userDetailTable}
+  //       (${DataBaseConstant.columnId} ${DataBaseType.autoIncrementUserId},
+  //        ${DataBaseConstant.userData} ${DataBaseType.textType})''');
+  //   Utils.log(msg:"SUCCESS: Table '${DataBaseConstant.userDetailTable}' created successfully.");
+  // }
+  Future<void> createDataBaseTable({required Database db}) async {
+    try {
+      // Create User Detail Table
+      await db.execute('''CREATE TABLE IF NOT EXISTS ${DataBaseConstant.userDetailTable}  
+      (${DataBaseConstant.columnId} ${DataBaseType.autoIncrementUserId},
+       ${DataBaseConstant.userData} ${DataBaseType.textType})''');
+      Utils.log(msg: "SUCCESS: Table '${DataBaseConstant.userDetailTable}' created successfully.");
+    } catch (e) {
+      Utils.log(msg: "ERROR: Failed to create '${DataBaseConstant.userDetailTable}' table. Error: $e");
+    }
+
+    try {
+      // Create Login Data Table
+      await db.execute('''CREATE TABLE IF NOT EXISTS ${DataBaseConstant.loginDataTable}  
+      (${DataBaseConstant.columnId} ${DataBaseType.autoIncrementUserId},
+       ${DataBaseConstant.loginData} ${DataBaseType.textType})''');
+      Utils.log(msg: "SUCCESS: Table '${DataBaseConstant.loginDataTable}' created successfully.");
+    } catch (e) {
+      Utils.log(msg: "ERROR: Failed to create '${DataBaseConstant.loginDataTable}' table. Error: $e");
+    }
   }
 
-  createTableInDataBaseForCartCount({required Database db}) async {
-    await db.execute('''CREATE TABLE IF NOT EXISTS ${DataBaseConstant.tableNameForCartCount}  
-        (${DataBaseConstant.columnId} ${DataBaseType.autoIncrementUserId}
-        , ${DataBaseConstant.cartCount} ${DataBaseType.textType}
-        )''');
-  }
 
-  insertInDataBase({required Map<String, dynamic> data,required String tableName}) async {
+
+
+  insert({required Map<String, dynamic> data, required String tableName}) async {
     int id = await dataBaseHelper?.insert(tableName, data) ?? -1;
     if (id != -1) {
+      Utils.log(msg:"SUCCESS: Data inserted successfully into table '$tableName'.");
       return true;
     } else {
+      Utils.log(msg:"ERROR: Data insertion failed in table '$tableName'.");
       return false;
     }
   }
 
-  upDateDataBase({required Map<String, dynamic> data,required String tableName}) async {
-     int id = await dataBaseHelper?.update(tableName, data,where:DataBaseConstant.columnId) ?? -1;
-     if (id != -1) {
-       return true;
-     } else {
-       return false;
-     }
+  update({required Map<String, dynamic> data, required String tableName}) async {
+    int id = await dataBaseHelper?.update(tableName, data, where: DataBaseConstant.columnId) ?? -1;
+    if (id != -1) {
+      Utils.log(msg:"SUCCESS: Data updated successfully in table '$tableName'.");
+      return true;
+    } else {
+      Utils.log(msg:"ERROR: Data update failed in table '$tableName'.");
+      return false;
+    }
   }
 
   Future<int?> deleteDataBase({required String tableName}) async {
@@ -65,7 +85,7 @@ class DataBaseHelper {
 
   Future<String> getParticularData({required String key, required String tableName}) async {
     dataBaseHelper = await openDataBase();
-    if (!await isDatabaseHaveData(db: dataBaseHelper,tableName: tableName)) {
+    if (!await isDatabaseHaveData(db: dataBaseHelper, tableName: tableName)) {
       List<Map<String, Object?>> listOfData = await dataBaseHelper?.rawQuery('SELECT * FROM $tableName') ?? [];
       return listOfData.first[key].toString();
     } else {
@@ -73,7 +93,7 @@ class DataBaseHelper {
     }
   }
 
-  Future<bool> isDatabaseHaveData({required Database? db,required String tableName}) async {
+  Future<bool> isDatabaseHaveData({required Database? db, required String tableName}) async {
     List<Map<String, Object?>> listOfData = await db?.rawQuery('SELECT * FROM $tableName') ?? [];
     if (listOfData.isEmpty) {
       return true;
@@ -81,5 +101,4 @@ class DataBaseHelper {
       return false;
     }
   }
-
 }

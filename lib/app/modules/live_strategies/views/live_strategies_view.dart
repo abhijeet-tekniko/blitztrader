@@ -307,7 +307,7 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                               fontSize: 12.px,
                                               context,
                                               onPressed: () =>(),
-                                              text: "Forgot Password?",
+                                              text: "Change parameters",
                                             ),
                                           ],
                                         ),

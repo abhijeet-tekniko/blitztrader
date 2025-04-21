@@ -12,27 +12,10 @@ class VerificationController extends GetxController {
 
   Future<void> clickOnSubmit() async {
     if (otpTF.text.length == 4){
-      Get.toNamed(Routes.SET_PASSWORD);
-
+       Get.toNamed(Routes.SET_PASSWORD,arguments: [Get.arguments[0] , otpTF.text]);
     }else{
       Utils.showToast("Please Enter Otp.");
     }
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
-}
+ }

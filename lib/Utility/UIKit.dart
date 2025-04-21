@@ -1,4 +1,6 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:blitz_trader/Networking/ApiParameters.dart';
+import 'package:blitz_trader/Utility/DataBase/SavedData.dart';
 import 'package:blitz_trader/app/AppController.dart';
 import 'package:blitz_trader/app/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
@@ -198,10 +200,11 @@ class UIKit {
     bool isBack = false,
     bool isSearch = false,
     bool isShadow = true,
+    bool isSearchReadOnly = false,
     Color? backgroundColor,
     CrossAxisAlignment? crossAxisAlignment,
     MainAxisAlignment? mainAxisAlignment,
-    GestureTapCallback? onTap,
+    GestureTapCallback? onSearchTap,  // Tap event when TextField is readonly
     Function(String)? onChanged,
     Color? bellColor,
     bool isNotificationDot = true,
@@ -209,184 +212,200 @@ class UIKit {
   }) {
     return PreferredSize(
       preferredSize: Size(double.infinity, isSearch ? 145.px : 74.px),
-      child: Column(
-        crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
-        mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.center,
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: backgroundColor ?? Colors.transparent,
-              boxShadow: [
-                if (isShadow)
-                BoxShadow(
-                  color: ColorConstants.primary.withAlpha((0.05 * 255).toInt()), // Shadow color with opacity
-                  blurRadius: 10,
-                  spreadRadius: 2,
-                  offset: Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                AppBar(
-                  automaticallyImplyLeading: false,
-                  backgroundColor: Colors.transparent,
-                  scrolledUnderElevation: 0,
-                  leadingWidth: isBack ? 52.px : 0.px,
-                  titleSpacing: isBack ? 0.px : null,
-
-                  leading: isBack
-                      ? Row(
-                        children: [
-                          SizedBox(width: 4.px,),
-                          IconButton(
-                            icon: const Icon(Icons.arrow_back_ios),
-                            iconSize: 20.0,
-                            onPressed: () => Get.back(),
-                          ),
-                        ],
-                      )
-                   :const SizedBox(),
-                  title: Row(
-                    children: [
-                      Text(
-                        title,
-                        style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 20.px,
-                          color: ColorConstants.primaryText,
-                        ),
-                      ),
-                    ],
-                  ),
-                  actions: [
-                    Row(
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
+          mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.center,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: backgroundColor ?? Colors.transparent,
+                boxShadow: [
+                  if (isShadow)
+                    BoxShadow(
+                      color: ColorConstants.primary.withAlpha((0.05 * 255).toInt()),
+                      blurRadius: 10,
+                      spreadRadius: 2,
+                      offset: Offset(0, 4),
+                    ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  AppBar(
+                    automaticallyImplyLeading: false,
+                    backgroundColor: Colors.transparent,
+                    scrolledUnderElevation: 0,
+                    leadingWidth: isBack ? 52.px : 0.px,
+                    titleSpacing: isBack ? 0.px : null,
+                    leading: isBack
+                        ? Row(
                       children: [
-                        Container(
-                          height: 24.px,
-                          width: 24.px,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Color(0xffbcd7e5),
-                          ),
-                          child: Center(
-                            child: Text(
-                              "L",
-                              style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 14.px,
-                                color: ColorConstants.primaryText,
-                              ),
-                            ),
-                          ),
+                        SizedBox(width: 4.px),
+                        IconButton(
+                          icon: const Icon(Icons.arrow_back_ios),
+                          iconSize: 20.0,
+                          onPressed: () => Get.back(),
                         ),
-                        SizedBox(width: 15.px),
-                        GestureDetector(
-                          onTap: () {
-
-                            if(!isNotificationHigh) {
-                              Get.toNamed(Routes.NOTIFICATION);
-                            }
-                          },
-                          child: Stack(
-                            alignment: Alignment.topRight,
-                            children: [
-                              SizedBox(
-                                width: 34.px,
-                                height: 34.px,
-                                child: Center(
-                                  child: Image.asset(
-                                    isNotificationHigh ?ImageConstants.icNotificationHigh: ImageConstants.icNotification,
-                                    width: 20.px,
-                                    height: 20.px,
-                                  ),
-                                ),
-                              ),
-                              if(isNotificationDot)
-                              Container(
-                                height: 10.px,
-                                width: 10.px,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: ColorConstants.primary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(width: 25.px),
                       ],
                     )
-                  ],
-                ),
-                if (isSearch)
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.px, vertical: 10.px),
-                    child: Column(
+                        : const SizedBox(),
+                    title: Row(
                       children: [
-                        Row(
-                          spacing: 12.px,
-                          children: [
-                            Expanded(
-                              child:SizedBox(
-                                height: 35.px,
-                                child: TextField(
-                                  onChanged:  onChanged,
-                                  style: Theme.of(Get.context!)
-                                      .textTheme
-                                      .titleSmall
-                                      ?.copyWith(fontWeight: FontWeight.w600),
-                                  decoration: InputDecoration(
-                                    filled: true,
-                                    fillColor: ColorConstants.tfFillColor,
-                                    hintText: "Search, add Instruments",
-                                    hintStyle: Theme.of(Get.context!)
-                                        .textTheme
-                                        .titleSmall
-                                        ?.copyWith(fontSize: 15.px, color: ColorConstants.subText),
-                                    prefixIcon: Icon(
-                                      Icons.search,
-                                      size: 24.px,
-                                      color: ColorConstants.subText,
+                        Text(
+                          title,
+                          style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 20.px,
+                            color: ColorConstants.primaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                    actions: [
+                      Row(
+                        children: [
+                          Container(
+                            height: 24.px,
+                            width: 24.px,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Color(0xffbcd7e5),
+                            ),
+                            child: Center(
+                              child: Text(
+                                (SavedData.getString(key: ApiParameters.userName) ?? "").isNotEmpty
+                                    ? SavedData.getString(key: ApiParameters.userName)![0].toUpperCase()
+                                    : "",
+                                style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14.px,
+                                  color: ColorConstants.primaryText,
+                                ),
+                              ),
+
+                            ),
+                          ),
+                          SizedBox(width: 15.px),
+                          GestureDetector(
+                            onTap: () {
+                              if (!isNotificationHigh) {
+                                Get.toNamed(Routes.NOTIFICATION);
+                              }
+                            },
+                            child: Stack(
+                              alignment: Alignment.topRight,
+                              children: [
+                                SizedBox(
+                                  width: 34.px,
+                                  height: 34.px,
+                                  child: Center(
+                                    child: Image.asset(
+                                      isNotificationHigh
+                                          ? ImageConstants.icNotificationHigh
+                                          : ImageConstants.icNotification,
+                                      width: 20.px,
+                                      height: 20.px,
                                     ),
-                                    contentPadding: EdgeInsets.symmetric(vertical: 10.px, horizontal: 10.px),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(4.px),
-                                      borderSide: BorderSide(color: ColorConstants.primary.withOpacity(0.6), width: 1.px),
+                                  ),
+                                ),
+                                if (isNotificationDot)
+                                  Container(
+                                    height: 10.px,
+                                    width: 10.px,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: ColorConstants.primary,
                                     ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(4.px),
-                                      borderSide: BorderSide(color: ColorConstants.bolder, width: 1.px),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(width: 25.px),
+                        ],
+                      )
+                    ],
+                  ),
+                  if (isSearch)
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.px, vertical: 10.px),
+                      child: Column(
+                        children: [
+                          Row(
+                            spacing: 12.px,
+                            children: [
+                              Expanded(
+                                child: SizedBox(
+                                  height: 35.px,
+                                  child: GestureDetector(
+                                    onTap: isSearchReadOnly
+                                        ? onSearchTap // Calls onTap when readOnly
+                                        : null,
+                                    child: AbsorbPointer(
+                                      absorbing: isSearchReadOnly, // Prevents editing
+                                      child: TextField(
+                                        onChanged: onChanged,
+                                        readOnly: isSearchReadOnly,
+                                        style: Theme.of(Get.context!)
+                                            .textTheme
+                                            .titleSmall
+                                            ?.copyWith(fontWeight: FontWeight.w600),
+                                        decoration: InputDecoration(
+                                          filled: true,
+                                          fillColor: ColorConstants.tfFillColor,
+                                          hintText: "Search, add Instruments",
+                                          hintStyle: Theme.of(Get.context!)
+                                              .textTheme
+                                              .titleSmall
+                                              ?.copyWith(fontSize: 15.px, color: ColorConstants.subText),
+                                          prefixIcon: Icon(
+                                            Icons.search,
+                                            size: 24.px,
+                                            color: ColorConstants.subText,
+                                          ),
+                                          contentPadding:
+                                          EdgeInsets.symmetric(vertical: 10.px, horizontal: 10.px),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(4.px),
+                                            borderSide: BorderSide(
+                                                color: ColorConstants.primary.withOpacity(0.6), width: 1.px),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(4.px),
+                                            borderSide: BorderSide(color: ColorConstants.bolder, width: 1.px),
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            Container(
-
+                              Container(
                                 height: 35.px,
                                 width: 35.px,
                                 decoration: BoxDecoration(
-                                shape: BoxShape.circle,
+                                  shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: ColorConstants.bolder,  // Border color
-                                    width: 1.0,          // Border width
+                                    color: ColorConstants.bolder, // Border color
+                                    width: 1.0, // Border width
                                   ),
                                 ),
-                                child: Icon(Icons.filter_list, color: ColorConstants.subText, size: 24.px)),
-                          ],
-                        ),
-
-                      ],
+                                child: Icon(Icons.filter_list, color: ColorConstants.subText, size: 24.px),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+
 
 
 /*

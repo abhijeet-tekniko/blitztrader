@@ -471,7 +471,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
 
                             commonCardForDropDownView(
                               title: 'How does Quantxpress BlizTrader work?',
-                              subtitle: '''Blitz Trader offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
+                              subtitle: '''Bull8 offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
                               dropDownValue: controller.dropDownValue1.value,
                               onTap: () {
                                 controller.dropDownValue1.value = !controller.dropDownValue1.value;
@@ -481,7 +481,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
 
                             commonCardForDropDownView(
                               title: 'How does Quantxpress BlizTrader work?',
-                              subtitle: '''Blitz Trader offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
+                              subtitle: '''Bull8 offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
                               dropDownValue: controller.dropDownValue2.value,
                               onTap: () {
                                 controller.dropDownValue2.value = !controller.dropDownValue2.value;
@@ -491,7 +491,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
 
                             commonCardForDropDownView(
                               title: 'How does Quantxpress BlizTrader work?',
-                              subtitle: '''Blitz Trader offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
+                              subtitle: '''Bull8 offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
                               dropDownValue: controller.dropDownValue3.value,
                               onTap: () {
                                 controller.dropDownValue3.value = !controller.dropDownValue3.value;
@@ -501,7 +501,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
 
                             commonCardForDropDownView(
                               title: 'How does Quantxpress BlizTrader work?',
-                              subtitle: '''Blitz Trader offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
+                              subtitle: '''Bull8 offers advanced trade execution capabilities that can be easily customized and integrated into trading strategies, allowing for efficient order routing and execution. Our execution framework empowers your strategy to quote the market like HFT player ''',
                               dropDownValue: controller.dropDownValue4.value,
                               onTap: () {
                                 controller.dropDownValue4.value = !controller.dropDownValue4.value;

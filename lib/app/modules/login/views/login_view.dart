@@ -8,7 +8,9 @@ import '../../../../Utility/Constants.dart';
 import '../../../../Utility/ImageConstants.dart';
 import '../../../../Utility/UIKit.dart';
 import '../../../../Utility/Validator.dart';
+import '../../home/views/CustomTextField.dart';
 import '../controllers/login_controller.dart';
+
 
 class LoginView extends GetView<LoginController> {
   const LoginView({super.key});
@@ -25,84 +27,95 @@ class LoginView extends GetView<LoginController> {
 
           Obx(()
           {
-            controller.count.value;
-
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween, // Distributes space
               children: [
-                Form(
-                  key: controller.formKey,
-                  child: Expanded(  // Prevents ListView from expanding infinitely
-                    child: ListView(
-                      shrinkWrap: true,
-                      children: [
-                        Text(
-                          "Login",
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 30.px,
-                              color: ColorConstants.text),
+                Expanded(  // Prevents ListView from expanding infinitely
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      Center(
+                        child: Image.asset(
+                          ImageConstants.appIcon,
+                          fit: BoxFit.fill,
+                          height: 110.px,
+                          width: 110.px,
                         ),
-                        SizedBox(height: 40.px),
-                        UIKit.textField(
-                          context,
-                          hintText: "Enter userID",
-                          heading: "User ID",
-                          keyboardType: TextInputType.emailAddress,
-                          validator: (value) => Validator.isEmpty(value: value),
+                      ),
+
+                      Text(
+                        "Login",
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 30.px,
+                            color: ColorConstants.text),
+                      ),
+                      SizedBox(height: 40.px),
+
+                      CustomTextField(
+                        heading: "User ID",
+                        hintText: "Enter user ID",
+                        controller: controller.userIdController,
+                        validator: (value) {
+                         return Validator.isEmpty(value: value);
+                        },
+                        keyboardType: TextInputType.emailAddress,
+                        focusNode: controller.userIdFocusNode,
+                        errorText: controller.userIdError,
+                      ),
+                      SizedBox(height: 20.px),
+                      CustomTextField(
+                        heading: "Password",
+                        hintText: "Enter password",
+                        controller: controller.passwordController,
+                        validator: (value) {
+                          return Validator.isEmpty(value: value);
+                        },
+                        obscureText: controller.hidePassword.value,
+                        suffixValue: controller.hidePassword.value
+                            ? "assets/icons/eye.png"
+                            : "assets/icons/eye_open.png",
+                        suffixOnTap: () => controller.togglePasswordVisibility(),
+                        focusNode: controller.passwordFocusNode,
+                        errorText: controller.passwordError,
+                      ),
+                       SizedBox(height: 25.px),
+                      UIKit.commonEB(
+                        context,
+                        text: "LOGIN",
+                        showProgressBar: controller.submitButtonValue.value,
+                        onPressed: controller.submitButtonValue.value
+                            ? () {}
+                            : () => controller.clickOnSubmit(),
+                      ),
+                      SizedBox(height: 20.px),
+                      SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            UIKit.textButton(
+                              context,
+                              onPressed: () => controller.clickOnForgotPassword(),
+                              text: "Forgot Password?",
+                            ),
+                            SizedBox(height: 20.px),
+                            Text(
+                              "Don’t have an account?",
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 12.px,
+                                  color: ColorConstants.text),
+                            ),
+                            UIKit.textButton(
+                              context,
+                              onPressed: () => controller.clickOnSignUp(),
+                              text: "Register for account",
+                            ),
+                          ],
                         ),
-                        SizedBox(height: 25.px),
-                        UIKit.textField(
-                          context,
-                          hintText: "Enter password",
-                          heading: "Password",
-                          suffixValue: controller.hidePassword.value
-                              ? "assets/icons/eye.png"
-                              : "assets/icons/eye_open.png",
-                          suffixOnTap: () => controller.clickOnEye(),
-                          obscureText: controller.hidePassword.value,
-                          textCapitalization: TextCapitalization.sentences,
-                          keyboardType: TextInputType.visiblePassword,
-                          validator: (value) => Validator.isEmpty(value: value),
-                        ),
-                        SizedBox(height: 25.px),
-                        UIKit.commonEB(
-                          context,
-                          text: "LOGIN",
-                          showProgressBar: controller.submitButtonValue.value,
-                          onPressed: controller.submitButtonValue.value
-                              ? () {}
-                              : () => controller.clickOnLogin(),
-                        ),
-                        SizedBox(height: 20.px),
-                        SizedBox(
-                          width: double.infinity,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              UIKit.textButton(
-                                context,
-                                onPressed: () => controller.clickOnForgotPassword(),
-                                text: "Forgot Password?",
-                              ),
-                              SizedBox(height: 20.px),
-                              Text(
-                                "Don’t have an account?",
-                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12.px,
-                                    color: ColorConstants.text),
-                              ),
-                              UIKit.textButton(
-                                context,
-                                onPressed: () => controller.clickOnSignUp(),
-                                text: "Register for account",
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
                 Padding(

@@ -8,6 +8,7 @@ import '../../../../Utility/Constants.dart';
 import '../../../../Utility/ImageConstants.dart';
 import '../../../../Utility/UIKit.dart';
 import '../../../../Utility/Validator.dart';
+import '../../home/views/CustomTextField.dart';
 import '../controllers/set_password_controller.dart';
 
 class SetPasswordView extends GetView<SetPasswordController> {
@@ -25,68 +26,67 @@ class SetPasswordView extends GetView<SetPasswordController> {
 
             Obx(()
             {
-              controller.count.value;
 
               return Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, // Distributes space
                 children: [
-                  Form(
-                    key: controller.formKey,
-                    child: Expanded(  // Prevents ListView from expanding infinitely
-                      child: ListView(
-                        shrinkWrap: true,
-                        children: [
-                          Text(
-                            "Set Password",
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 30.px,
-                                color: ColorConstants.text),
-                          ),
-                          SizedBox(height: 40.px),
+                  Expanded(  // Prevents ListView from expanding infinitely
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        Text(
+                          "Set Password",
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 30.px,
+                              color: ColorConstants.text),
+                        ),
+                        SizedBox(height: 40.px),
 
-                          UIKit.textField(
-                            context,
-                            heading: "New Password",
-                            hintText: "Enter new password",
-                            controller: controller.newPassword,
-                            suffixValue: controller.hideNewPassword.value
-                                ? "assets/icons/eye.png"
-                                : "assets/icons/eye_open.png",
-                            suffixOnTap: () => controller.clickOnEye(),
-                            obscureText: controller.hideNewPassword.value,
-                            textCapitalization: TextCapitalization.sentences,
-                            keyboardType: TextInputType.visiblePassword,
-                            validator: (value) => Validator.isPasswordValid(value: value),
-                          ),
-                          SizedBox(height: 25.px),
-                          UIKit.textField(
-                            context,
-                            heading: "Confirm Password",
-                            hintText: "Confirm new password",
-                            controller: controller.confirmPassword,
+                        CustomTextField(
+                          heading: "New Password",
+                          hintText: "Enter new password",
+                          controller: controller.passwordController,
+                          validator: (value) {
+                            return Validator.isPasswordValid(value: value);
+                          },
+                          obscureText: controller.hideNewPassword.value,
+                          suffixValue: controller.hideNewPassword.value
+                              ? "assets/icons/eye.png"
+                              : "assets/icons/eye_open.png",
+                          suffixOnTap: () => controller.clickOnEye(),
+                          focusNode: controller.passwordFocusNode,
+                          errorText: controller.passwordError,
+                        ),
 
-                            suffixValue: controller.hideConfirmPassword.value
-                                ? "assets/icons/eye.png"
-                                : "assets/icons/eye_open.png",
-                            suffixOnTap: () => controller.clickOnConfirmEye(),
-                            obscureText: controller.hideConfirmPassword.value,
-                            textCapitalization: TextCapitalization.sentences,
-                            keyboardType: TextInputType.visiblePassword,
-                            validator: (value) => Validator.isConfirmPasswordValid(password: controller.newPassword.text.trim(),confirmPassword:value?.trim() ),
-                          ),
-                          SizedBox(height: 25.px),
-                          UIKit.commonEB(
-                            context,
-                            text: "SET PASSWORD",
-                            showProgressBar: controller.submitButtonValue.value,
-                            onPressed: controller.submitButtonValue.value
-                                ? () {}
-                                : () => controller.clickOnLogin(),
-                          ),
+                        SizedBox(height: 25.px),
+                         CustomTextField(
+                          heading: "Confirm Password",
+                          hintText: "Confirm new password",
+                          controller: controller.confirmPasswordController,
+                          validator: (value) {
+                            return Validator.isConfirmPasswordValid(password: controller.passwordController.text.trim(),confirmPassword:value?.trim());
+                            },
+                          obscureText: controller.hideConfirmPassword.value,
+                          suffixValue: controller.hideConfirmPassword.value
+                              ? "assets/icons/eye.png"
+                              : "assets/icons/eye_open.png",
+                          suffixOnTap: () => controller.clickOnConfirmEye(),
+                          focusNode: controller.confirmPasswordFocusNode,
+                          errorText: controller.confirmPasswordError,
+                        ),
 
-                        ],
-                      ),
+                        SizedBox(height: 25.px),
+                        UIKit.commonEB(
+                          context,
+                          text: "SET PASSWORD",
+                          showProgressBar: controller.submitButtonValue.value,
+                          onPressed: controller.submitButtonValue.value
+                              ? () {}
+                              : () => controller.clickOnSubmit(),
+                        ),
+
+                      ],
                     ),
                   ),
                   Padding(

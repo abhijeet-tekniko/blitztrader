@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class StrategiesController extends GetxController with GetSingleTickerProviderStateMixin {
+class StrategiesController extends GetxController with GetTickerProviderStateMixin {
   late TabController tabController;
   RxInt selectedTabIndex = 0.obs;
 

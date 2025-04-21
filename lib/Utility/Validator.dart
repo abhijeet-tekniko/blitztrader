@@ -50,7 +50,7 @@ class Validator {
 
   static String? isEmpty({required String? value}) {
     if (value == null || value.trim().isEmpty) {
-      return "Please enter a password.";
+      return "Field can't be empty.";
     }}
 
   static String? isPasswordValid({required String? value}) {
