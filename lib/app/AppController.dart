@@ -1,13 +1,17 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:blitz_trader/Utility/DataBase/InstrumentsDatabaseHelper.dart';
+import 'package:blitz_trader/Utility/Utils.dart';
+import 'package:blitz_trader/app/routes/app_pages.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:blitz_trader/Networking/Models/user_data_modal.dart';
-import 'package:blitz_trader/Networking/KNPMethods.dart';
-
+ import 'package:blitz_trader/Networking/KNPMethods.dart';
+import 'package:sqflite/sqflite.dart';
+import '../Networking/Models/LoginModel.dart';
 import '../Utility/DataBase/DataBaseConstant.dart';
 import '../Utility/DataBase/DataBaseHelper.dart';
+import '../Utility/DataBase/SavedData.dart';
 
 /// TODO => flutter pub add connectivity_plus => For Check Internet on real time
 /// TODO => ^3.0.0  ^1.0.0+1
@@ -17,21 +21,54 @@ class AppController extends GetxController {
   static final isConnect = false.obs;
   static int isDialogShow = 0;
 
-  static UserDataModal? userData;
-  static final userDataFromLocalDataBaseValue = false.obs;
-  static final userDataFromLocalDataBase = ''.obs;
+   static final loginDataFromLocalDataBase = ''.obs;
 
-  static final cartCountFromLocalDataBaseValue = false.obs;
 
   final Connectivity connectivity = Connectivity();
+  Database? database;
+  static LoginModel? loginData;
+
+
+  @override
+  Future<void> onInit() async {
+    super.onInit();
+    await SavedData.init();  // Initialize SharedPreferences
+
+    await dataBaseCalling();
+
+    getNetworkConnectionType();
+    checkNetworkConnection();
+
+  }
+
 
   Future<void> getNetworkConnectionType() async {
+
     try {
      ConnectivityResult connectivityResult;
       connectivityResult = await connectivity.checkConnectivity();
       return updateConnectionState(connectivityResult);
     } on PlatformException catch (e) {
       KNPMethods.error();
+    }
+  }
+
+  Future<void> dataBaseCalling() async {
+    database = await DataBaseHelper().openDataBase();
+    if (database != null) {
+      await DataBaseHelper().createDataBaseTable(db: database!);
+      await InstrumentsDatabaseHelper().openDataBase();
+
+      await InstrumentsDatabaseHelper().createTable();
+      // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
+
+      loginData = await getLoginData();
+      // if (loginData != null){
+      //   Get.offAllNamed(Routes.DASHBOARD);
+      //   Utils.log(msg: "loginData.data.accessToken:::::    ${loginData?.data?.accessToken}");
+      // }
+
+
     }
   }
 
@@ -74,52 +111,17 @@ class AppController extends GetxController {
     }
   }
 
-  static Future<UserDataModal?> getUserDataDataBaseCalling() async {
+  static Future<LoginModel?> getLoginData() async {
     try {
-      userDataFromLocalDataBaseValue.value = await DataBaseHelper().isDatabaseHaveData(db: DataBaseHelper.dataBaseHelper, tableName: DataBaseConstant.tableNameForUserDetail);
-      if (!userDataFromLocalDataBaseValue.value) {
-        userDataFromLocalDataBase.value = await DataBaseHelper().getParticularData(key: DataBaseConstant.userDetail, tableName: DataBaseConstant.tableNameForUserDetail);
-        userData = UserDataModal.fromJson(jsonDecode(userDataFromLocalDataBase.value));
-        return userData;
-      }
+      loginDataFromLocalDataBase.value = await DataBaseHelper()
+          .getParticularData(
+          key: DataBaseConstant.loginData,
+          tableName: DataBaseConstant.loginDataTable);
+      return LoginModel.fromJson(
+          jsonDecode(loginDataFromLocalDataBase.value));
+
     } catch (e) {
-      //print('dataBaseCalling:::: ERROR::::::  $e');
-    }
-    return userData;
-  }
-
-  static Future<String?> getCartCountDataBaseCalling() async {
-    String count = '';
-    try {
-      cartCountFromLocalDataBaseValue.value = await DataBaseHelper().isDatabaseHaveData(db: DataBaseHelper.dataBaseHelper, tableName: DataBaseConstant.tableNameForCartCount);
-      if (!cartCountFromLocalDataBaseValue.value) {
-        String count = await DataBaseHelper().getParticularData(key: DataBaseConstant.cartCount, tableName: DataBaseConstant.tableNameForCartCount);
-        return count;
-      }
-    } catch (e) {
-      //print('dataBaseCalling:::: ERROR::::::  $e');
-    }
-    return count;
-  }
-
-  static setCartCountDataInDataBase({required String count}) async {
-    try{
-      userDataFromLocalDataBaseValue.value = await DataBaseHelper().isDatabaseHaveData(db: DataBaseHelper.dataBaseHelper, tableName: DataBaseConstant.tableNameForCartCount);
-      if (userDataFromLocalDataBaseValue.value) {
-        await DataBaseHelper().insertInDataBase(
-          data: {DataBaseConstant.cartCount: count},
-          tableName: DataBaseConstant.tableNameForCartCount,
-        );
-      }
-      else{
-        await DataBaseHelper().upDateDataBase(
-          data: {DataBaseConstant.cartCount: count},
-          tableName: DataBaseConstant.tableNameForCartCount,
-        );
-      }
-    }catch (e) {
-      //print('dataBaseCalling:::: ERROR::::::  $e');
+      return null;
     }
   }
-
 }

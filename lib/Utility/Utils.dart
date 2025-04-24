@@ -16,10 +16,17 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../Networking/ApiParameters.dart';
+import '../Networking/StatusCodeConstant.dart';
 import 'ColorConstants.dart';
 import 'DataBase/DataBaseConstant.dart';
 import 'DataBase/DataBaseHelper.dart';
 
+import 'dart:convert';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:flutter/foundation.dart';
+
+import 'DataBase/SavedData.dart'; // For logging
 
 class Utils {
 /*  static Widget cacheImage({required String url}){
@@ -181,37 +188,6 @@ class Utils {
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
   }
 
-  ///flutter pub add shared_preferences --For Local DataBase
-  static Future<String?> getString({required String key}) async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    return sharedPreferences.getString(key);
-  }
-
-  ///flutter pub add shared_preferences --For Local DataBase
-  static Future<bool?> getBool({required String key}) async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    return sharedPreferences.getBool(key);
-  }
-
-  ///flutter pub add shared_preferences --For Local DataBase
-  static Future<bool> setString(
-      {required String key, required String value}) async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    return sharedPreferences.setString(key, value);
-  }
-
-  ///flutter pub add shared_preferences --For Local DataBase
-  static Future<bool> setBool(
-      {required String key, required bool value}) async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    return sharedPreferences.setBool(key, value);
-  }
-
-  ///for clearing shared preference data
-  static void clearSharedPreference() async {
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    sharedPreferences.clear();
-  }
 
   ///flutter pub add intl --FOR DateFormat
   static String dateTimeToAgo(String dateTime) {
@@ -268,6 +244,75 @@ class Utils {
     return MediaQuery.of(Get.context!).padding.top;
   }
 
+  static Future<void> handleApiError(dynamic error) async {
+    Utils.log(msg: '\x1B[31m❌ An unexpected error occurred: ${error.toString()}\x1B[0m');
+
+    if (error is DioException) {
+
+      if (error.type == DioExceptionType.connectionTimeout) {
+        showToast("Connection timeout. Please try again.");
+      } else if (error.type == DioExceptionType.sendTimeout) {
+        showToast("Request timed out. Please try again.");
+      } else if (error.type == DioExceptionType.receiveTimeout) {
+        showToast("Server took too long to respond.");
+      }
+      else if (error.type == DioExceptionType.badResponse) {
+
+
+        int statusCode = error.response?.statusCode ?? 0;
+
+
+        Map<String, dynamic>? errorData = error.response?.data;
+        String? errorMessage;
+        try {
+          errorMessage = errorData?['error'];
+        } catch (e) {
+          errorMessage = "An unexpected error occurred";
+          Utils.log(msg:"Error: $e");
+        }
+
+
+        if (statusCode == StatusCodeConstant.BAD_REQUEST) {
+          showToast(errorMessage ?? "Something went wrong.");
+        } else if (statusCode == StatusCodeConstant.UNAUTHORIZED) {
+          showToast( "Unauthorized access. Please login again.");
+          Get.offAllNamed(Routes.LOGIN);
+          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
+          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
+          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
+          await SavedData.clearAll();
+          await SavedData.clearAll();
+        } else if (statusCode == StatusCodeConstant.FORBIDDEN) {
+          showToast("You don’t have permission to access this resource.");
+        } else if (statusCode == StatusCodeConstant.NOT_FOUND) {
+          showToast("Requested resource not found.");
+        } else if (statusCode == StatusCodeConstant.REQUEST_TIMEOUT) {
+          showToast("Request timeout. Please try again.");
+        } else if (statusCode == StatusCodeConstant.CONFLICT) {
+          showToast("There was a conflict in the request.");
+        } else if (statusCode == StatusCodeConstant.UNPROCESSABLE_ENTITY) {
+          showToast("Validation error. Please check the input.");
+        } else if (statusCode == StatusCodeConstant.INTERNAL_SERVER_ERROR) {
+          showToast("Internal server error. Please try again later.");
+        } else if (statusCode == StatusCodeConstant.SERVICE_UNAVAILABLE) {
+          showToast("Server is currently unavailable. Please try again later.");
+        } else if (statusCode == StatusCodeConstant.GATEWAY_TIMEOUT) {
+          showToast("Server did not respond in time. Please try again.");
+        } else {
+          showToast("Unexpected error: $errorMessage");
+        }
+      } else if (error.type == DioExceptionType.cancel) {
+        showToast("Request was cancelled.");
+      } else if (error.type == DioExceptionType.connectionError) {
+        showToast("No internet connection. Please check your network.");
+      } else {
+        showToast("Something went wrong. Please try again.");
+      }
+    } else {
+      Utils.log(msg:"An unexpected error occurred: ${error.toString()}" );
+      showToast("An unexpected error occurred: ${error.toString()}");
+    }
+  }
   static Future<bool> checkResponses({
     Response? response,
     int? statusCode,
@@ -312,12 +357,14 @@ class Utils {
           Utils.showToast("Server Down");
           return false;
         } else if (statusCode == StatusCodeConstant.UNAUTHORIZED) {
-          Utils.showToast("Unauthorised User.");
-          // Get.offAllNamed(Routes.SIGN_IN);
-          await DataBaseHelper().deleteDataBase(
-              tableName: DataBaseConstant.tableNameForUserDetail);
-          await DataBaseHelper().deleteDataBase(
-              tableName: DataBaseConstant.tableNameForCartCount);
+          Utils.showToast(errorMsg ?? "Unauthorised User.");
+          Get.offAllNamed(Routes.LOGIN);
+          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
+          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
+          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
+          await SavedData.clearAll();
+          await SavedData.clearAll();
+
           return false;
         } else {
           Utils.showToast("Server Down");
@@ -330,11 +377,72 @@ class Utils {
     }
   }
 
-  static void cmPrint({required String msg}) {
+  static void log({required String msg}) {
+    // debugPrint(msg, wrapWidth: 1024); // Adjust wrapWidth as needed
+    //
     if (kDebugMode) {
       // print(msg);
       debugPrint(msg, wrapWidth: 1024); // Adjust wrapWidth as needed
 
     }
   }
+
+
+
+
+  /// Retrieves the local file reference where JSON data will be stored.
+  ///
+  /// This function fetches the application document directory and returns
+  /// a file object pointing to `data.json` stored in that directory.
+  ///
+  /// @return A `Future<File>` pointing to the JSON file.
+  static Future<File> _getLocalFile() async {
+    final directory = await getApplicationDocumentsDirectory();
+    final file = File('${directory.path}/data.json');
+
+    debugPrint("Local file path: ${file.path}"); // ✅ Log file path
+    return file;
+  }
+
+  /// Saves the provided JSON string into the local file.
+  ///
+  /// @param jsonString A string representation of JSON data.
+  /// @throws If an error occurs while writing to the file.
+  static Future<bool> saveJsonToFile(String jsonString) async {
+    try {
+      final file = await _getLocalFile();
+      await file.writeAsString(jsonString);
+
+      debugPrint("JSON data saved successfully."); // ✅ Log success
+      return true;
+    } catch (e, stackTrace) {
+      debugPrint("Error saving JSON to file: $e \n $stackTrace"); // ✅ Log error
+      return false;
+    }
+  }
+
+  /// Reads the JSON data from the local file.
+  ///
+  /// @return A `Future<String>` containing the JSON content.
+  /// @throws If an error occurs while reading the file.
+  static Future<String> readJsonFromFile() async {
+    try {
+      final file = await _getLocalFile();
+
+      if (await file.exists()) {
+        final jsonString = await file.readAsString();
+        debugPrint("JSON data read successfully."); // ✅ Log success
+        return jsonString;
+      } else {
+        debugPrint("JSON file does not exist."); // ✅ Log missing file
+        return "{}"; // Return empty JSON object as a fallback
+      }
+    } catch (e, stackTrace) {
+      debugPrint("Error reading JSON from file: $e \n $stackTrace"); // ✅ Log error
+      return "{}"; // Return empty JSON on failure
+    }
+  }
+
+
+
 }

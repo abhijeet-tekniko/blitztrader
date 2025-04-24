@@ -16,9 +16,11 @@ dependencies:
   responsive_sizer:
   connectivity_plus: ^4.0.2
   dio:
+  path_provider:
+  archive:
   pretty_dio_logger: any
   device_info_plus: ^11.2.2
-  internet_connection_checker:
+  internet_connection_checker: ^1.0.0+1
   fluttertoast:
   intl: any
   shared_preferences:
@@ -35,6 +37,10 @@ dependencies:
   dotted_border: ^2.1.0
   syncfusion_flutter_charts:
   syncfusion_flutter_sliders:
+  workmanager:
+  web_socket_channel: ^2.4.0
+  protobuf: ^4.0.0
+
 
 
 
@@ -43,6 +49,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  protoc_plugin: ^22.0.1
+
 
 
 

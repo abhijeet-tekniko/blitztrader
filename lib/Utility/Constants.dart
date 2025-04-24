@@ -3,7 +3,7 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 
 class Constants {
 
-  static const appName = "BlitzTrader";
+  static const appName = "Bull8";
   static double margin = 16.px;
 
   static const home = "Home";
@@ -12,6 +12,7 @@ class Constants {
   static const orders = "Orders";
   static const strategies = "Strategies";
   static const viewMore = "View more";
+  static const checkSum = "CHECK_SUM";
 
 
   static const iNoInternetDialog = "assets/image/no_network_connecting.png";

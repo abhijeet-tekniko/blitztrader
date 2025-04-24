@@ -25,6 +25,7 @@ abstract class Routes {
   static const STRATEGIES_INSIDE = _Paths.STRATEGIES_INSIDE;
   static const SUBSCRIPTION_SETUP = _Paths.SUBSCRIPTION_SETUP;
   static const NOTIFICATION = _Paths.NOTIFICATION;
+  static const ADD_MARKET_WATCH = _Paths.ADD_MARKET_WATCH;
 }
 
 abstract class _Paths {
@@ -51,4 +52,5 @@ abstract class _Paths {
   static const STRATEGIES_INSIDE = '/strategies-inside';
   static const SUBSCRIPTION_SETUP = '/subscription-setup';
   static const NOTIFICATION = '/notification';
+  static const ADD_MARKET_WATCH = '/add-market-watch';
 }

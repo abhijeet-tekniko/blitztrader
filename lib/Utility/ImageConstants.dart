@@ -21,5 +21,7 @@ class ImageConstants {
   static const strategies = "assets/icons/Strategies.png" ;
   static const viewMore = "assets/icons/ViewMore.png" ;
   static const warning = "assets/icons/warning.png" ;
+  static const back = "assets/icons/back.png" ;
+  static const viewMoreSelected = "assets/icons/ViewMoreSelected.png" ;
 
 }

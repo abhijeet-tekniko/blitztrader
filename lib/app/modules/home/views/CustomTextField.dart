@@ -96,10 +96,11 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? suffixOnTap;
   final TextInputType keyboardType;
   final TextCapitalization textCapitalization;
-  final FocusNode focusNode;
-  final RxString errorText;
+  final FocusNode? focusNode;
+  final RxString errorText;  // ✅ Non-nullable
 
   CustomTextField({
+    super.key,
     required this.heading,
     required this.hintText,
     required this.controller,
@@ -109,12 +110,14 @@ class CustomTextField extends StatelessWidget {
     this.suffixOnTap,
     this.keyboardType = TextInputType.text,
     this.textCapitalization = TextCapitalization.none,
-    required this.focusNode,
-    required this.errorText,
-  });
+    this.focusNode,
+    RxString? errorText,  // ✅ Optional parameter
+  }) : errorText = errorText ?? "".obs;  // ✅ Assign default value if null
+
 
   @override
   Widget build(BuildContext context) {
+
     return Obx(() => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -142,7 +145,7 @@ class CustomTextField extends StatelessWidget {
                 .titleSmall
                 ?.copyWith(fontWeight: FontWeight.w600),
             onChanged: (value) {
-              errorText.value = validator(value) ?? "";
+              errorText?.value = validator(value) ?? "";
             },
             decoration: InputDecoration(
               filled: true,
@@ -171,7 +174,7 @@ class CustomTextField extends StatelessWidget {
               contentPadding: EdgeInsets.symmetric(vertical: 10.px, horizontal: 10.px),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(4.px),
-                borderSide: BorderSide(color:errorText.value.isNotEmpty? ColorConstants.error : ColorConstants.primary.withOpacity(0.6), width: 1.px),
+                borderSide: BorderSide(color:(errorText?.value != null && errorText!.value.isNotEmpty) ? ColorConstants.error : ColorConstants.primary.withOpacity(0.6), width: 1.px),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(4.px),
@@ -181,11 +184,11 @@ class CustomTextField extends StatelessWidget {
             ),
           ),
         ),
-        if (errorText.value.isNotEmpty)
+        if (errorText?.value != null && errorText!.value.isNotEmpty)
           Padding(
             padding: EdgeInsets.only(top: 4.px),
             child: Text(
-              errorText.value,
+              errorText!.value,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w400,
                   color: ColorConstants.error,

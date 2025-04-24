@@ -1,8 +1,7 @@
 import 'dart:io';
+import 'package:blitz_trader/Utility/DataBase/SavedData.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:get/get.dart' hide Response;
-import 'package:blitz_trader/app/routes/app_pages.dart';
  import 'package:pretty_dio_logger/pretty_dio_logger.dart';
  import '../Utility/ColorConstants.dart';
 import '../Utility/DataBase/DataBaseConstant.dart';
@@ -19,126 +18,6 @@ class APIClient {
 
   static final APIClient instance = APIClient._singleton();
 
-  // Future<Response> request(
-  //   String endpoint,
-  //   DioMethod method, {
-  //   Object? queryParameters,
-  //   String? contentType,
-  //   Map<String, dynamic>? param,
-  //   formData,
-  //   headers,
-  // }) async {
-  //  //Response response;
-  //   try {
-  //     var token = await Utils.getString(key: 'token');
-  //
-  //     final dio = Dio(
-  //       BaseOptions(
-  //         baseUrl: UriConstant.baseUrl,
-  //         contentType: contentType ?? Headers.jsonContentType,
-  //         headers: headers ?? {
-  //            HttpHeaders.authorizationHeader: '$token',
-  //          },
-  //       ),
-  //     );
-  //
-  //     dio.options.connectTimeout = const Duration(milliseconds: 60000);
-  //     dio.options.receiveTimeout = const Duration(milliseconds: 60000);
-  //
-  //     if (kDebugMode) {
-  //       dio.interceptors.add(PrettyDioLogger(
-  //         requestHeader: true,
-  //         requestBody: true,
-  //         responseBody: true,
-  //         responseHeader: false,
-  //         compact: false,
-  //         error: true,
-  //       ));
-  //     }
-  //
-  //     switch (method) {
-  //       case DioMethod.post:
-  //         return dio.post(
-  //           endpoint,
-  //           data: queryParameters ?? formData,
-  //         );
-  //       case DioMethod.get:
-  //         return dio.get(
-  //           endpoint,
-  //           queryParameters: param,
-  //         );
-  //       case DioMethod.delete:
-  //         return dio.delete(
-  //           endpoint,
-  //           data: queryParameters ?? formData,
-  //         );
-  //       default:
-  //         return dio.post(
-  //           endpoint,
-  //           data: param ?? formData,
-  //         );
-  //     }
-  //
-  //       // switch (method) {
-  //       //   case DioMethod.post:
-  //       //     response = await dio.post(
-  //       //       endpoint,
-  //       //       data: queryParameters ?? formData,
-  //       //     );
-  //       //     if (response.statusCode == 200) {
-  //       //       Map<String, dynamic> msg = response.data;
-  //       //       Utils.showToast(msg['message']);
-  //       //     }
-  //       //     break;
-  //       //   case DioMethod.get:
-  //       //     response = await dio.get(
-  //       //       endpoint,
-  //       //       queryParameters: param,
-  //       //     );
-  //       //     break;
-  //       //   case DioMethod.delete:
-  //       //     response = await dio.delete(
-  //       //       endpoint,
-  //       //       data: queryParameters ?? formData,
-  //       //     );
-  //       //     if (response.statusCode == 200) {
-  //       //       Map<String, dynamic> msg = response.data;
-  //       //       Utils.showToast(msg['message']);
-  //       //     }
-  //       //     break;
-  //       //   default:
-  //       //     response = await dio.post(
-  //       //       endpoint,
-  //       //       data: param ?? formData,
-  //       //     );
-  //       //     break;
-  //       // }
-  //       // return response;
-  //     } catch (e) {
-  //     String e1 =e.toString();
-  //     if(e1.contains('status code of 401 ')){
-  //
-  //       Utils.showToast("UNAUTHORIZED");
-  //       Get.offAllNamed(Routes.SIGN_IN);
-  //       await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
-  //       await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForCartCount);
-  //     }
-  //     throw Exception('Network error $e');
-  //   }
-  // }
-
-
-  // Future<void> getDeviceInfo() async {
-  //   DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-  //
-  //   if (Platform.isAndroid) {
-  //     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-  //     print('Running on Android: ${androidInfo.model}, OS: ${androidInfo.version.release}');
-  //   } else if (Platform.isIOS) {
-  //     IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
-  //     print('Running on iOS: ${iosInfo.utsname.machine}, OS: ${iosInfo.systemVersion}');
-  //   }
-  // }
 
   Future<String> getUserAgent() async {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
@@ -164,7 +43,42 @@ class APIClient {
     return 'Device: $deviceName | OS: $platform $osVersion | browser: $browser/0 Mobile }';
   }
 
+  static Future<Dio> getClient() async {
+    var token = SavedData.getString(key: 'token');
+    String userAgent = await APIClient.instance.getUserAgent(); // Get User-Agent
 
+
+    var dio = Dio(
+      BaseOptions(
+        baseUrl: UriConstant.baseUrl,
+        connectTimeout: const Duration(milliseconds: 60000 * 5),
+        receiveTimeout: const Duration(milliseconds: 60000 * 5),
+        contentType: Headers.jsonContentType,
+        headers: {
+          HttpHeaders.authorizationHeader: 'Bearer $token',
+          HttpHeaders.userAgentHeader: userAgent, // Set User-Agent here
+        },
+      ),
+    );
+
+
+
+    // Add PrettyDioLogger in debug mode
+    if (kDebugMode) {
+      dio.interceptors.add(
+        PrettyDioLogger(
+          requestHeader: true,
+          requestBody: true,
+          responseBody: true,
+          responseHeader: false,
+          compact: false,
+          error: true,
+        ),
+      );
+    }
+
+    return dio;
+  }
 
   Future<Response> request(
    String endpoint,
@@ -177,7 +91,7 @@ class APIClient {
    }) async {
     try {
        // Get the token
-      var token = await Utils.getString(key: 'token');
+      var token = SavedData.getString(key: 'token');
 
       // Set up Dio with base options
       final dio = Dio(
@@ -280,8 +194,12 @@ class APIClient {
         // Get.offAllNamed(Routes.SIGN_IN);
 
         // Clear local database data
-        await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForUserDetail);
-        await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.tableNameForCartCount);
+        await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
+        await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
+        await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
+         await SavedData.clearAll();
+        await SavedData.clearAll();
+
       }
       // Print and rethrow the error
       // Utils.cmPrint(printMsg: 'Network error: $e');

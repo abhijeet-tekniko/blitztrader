@@ -97,21 +97,22 @@ class HomeView extends GetView<HomeController> {
 
     return Obx((){
       controller.count.value;
-
-      return WillPopScope(
+       return WillPopScope(
         onWillPop: () => controller.onWillPop(),
         child: Scaffold(
           appBar: UIKit.commonAppBarView(title: "Dashboard",backgroundColor: ColorConstants.background),
           backgroundColor: ColorConstants.background,
            body: ModalProgress(
-             isLoader: false,
-             inAsyncCall: true, child: Column(
+             isLoader: controller.isLoading.value,
+             inAsyncCall: true,
+             child: Column(
              crossAxisAlignment: CrossAxisAlignment.start,
              children: [
               Expanded(
                 child: ListView(
                   children: [
-                   Padding(
+                    if (controller.dataList.isNotEmpty)
+                      Padding(
                      padding:  EdgeInsets.symmetric(horizontal: 16.px),
                      child: Text(
                        "Markets Today",
@@ -122,11 +123,13 @@ class HomeView extends GetView<HomeController> {
                        ),
                      ),
                    ),
-                   SizedBox(height: 10.px,),
-                   SizedBox(
+                    if (controller.dataList.isNotEmpty)
+                      SizedBox(height: 10.px,),
+                    if (controller.dataList.isNotEmpty)
+                      SizedBox(
                      height: 90.px,
                      child: ListView.builder(
-                       itemCount: 20,
+                       itemCount: controller.dataList.length,
                        scrollDirection: Axis.horizontal,
                        itemBuilder: (context, index) {
                          return GestureDetector(
@@ -136,7 +139,8 @@ class HomeView extends GetView<HomeController> {
                        },
                      ),
                    ),
-                     SizedBox(height: 10.px,),
+                    if (controller.dataList.isNotEmpty)
+                      SizedBox(height: 10.px,),
                       Padding(
                        padding:  EdgeInsets.symmetric(horizontal: 16.px,vertical: 10.px),
                        child: Text(
@@ -633,7 +637,7 @@ class HomeView extends GetView<HomeController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Nifty 50",
+                   controller.dataList[index].instrumentName ?? "",
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w500,
                       fontSize: 12.px,
@@ -641,7 +645,7 @@ class HomeView extends GetView<HomeController> {
                     ),
                   ),
                   Text(
-                    "18,854.45",
+                    controller.dataList[index].priceBandLow ?? "",
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
                       fontSize: 16.px,

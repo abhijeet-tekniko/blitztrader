@@ -1,11 +1,11 @@
 import 'dart:convert';
 
+import 'package:blitz_trader/Networking/StatusCodeConstant.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:blitz_trader/Networking/ApiParameters.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
+ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:http/http.dart' as http;
 
 class KNPMethods{
