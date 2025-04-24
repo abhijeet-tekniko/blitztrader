@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:convert';
-import 'dart:typed_data';
+
 import 'package:archive/archive.dart';
 import 'package:blitz_trader/Networking/ApiParameters.dart';
 import 'package:dio/dio.dart' as dio;
@@ -55,38 +54,9 @@ class HomeController extends GetxController {
     await getCheckSum();
     await getFavouriteApi();
 
-    // WebSocketService().onMessageReceived = (message) {
-    //   Utils.log(msg: "WEB_SOCKET  ::  📥 Message: $message");
-    // };
-
-
-
-
     WebSocketService().onMessageReceived = (message) {
-      Utils.log(msg: "WEB_SOCKET  ::  📥 Message (raw): $message");
-
-      try {
-        // Split to extract Base64 part if it has a format like `...=={...}`
-        final base64Part = message.split('{').first.trim();
-
-        // Decode base64
-        Uint8List decodedBytes = base64Decode(base64Part);
-
-        // Try to decode as UTF-8 text
-        String decodedMessage;
-        try {
-          decodedMessage = utf8.decode(decodedBytes);
-        } catch (_) {
-          // Fallback to show raw bytes if it's not UTF-8
-          decodedMessage = decodedBytes.toString();
-        }
-
-        Utils.log(msg: "WEB_SOCKET  ::  🔓 Decoded Message: $decodedMessage");
-      } catch (e) {
-        Utils.log(msg: "WEB_SOCKET  ::  ❌ Failed to decode message: $e");
-      }
+      Utils.log(msg: "WEB_SOCKET  ::  📥 Message: $message");
     };
-
 
     // getInstrumentsApiTask();
   }
