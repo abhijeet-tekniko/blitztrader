@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:blitz_trader/Utility/Constants.dart';
 import 'package:blitz_trader/Utility/DataBase/SavedData.dart';
 import 'package:blitz_trader/Utility/ImageConstants.dart';
+import 'package:blitz_trader/Utility/WebSocketService.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -153,6 +156,7 @@ class DashboardView extends GetView<DashboardController> {
                 await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
                 await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
                 await SavedData.clearAll();
+                WebSocketService().disconnect();
                 Get.offAllNamed(Routes.LOGIN);
                 controller.showBottomSheet.value = false;
               },

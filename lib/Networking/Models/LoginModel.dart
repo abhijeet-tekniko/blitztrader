@@ -25,21 +25,21 @@ class LoginModel {
 class Data {
   String? accessToken;
   String? refreshToken;
-  String? marketDataApiKey;
+  bool? requiresOtp;
 
-  Data({this.accessToken, this.refreshToken, this.marketDataApiKey});
+  Data({this.accessToken, this.refreshToken, this.requiresOtp});
 
   Data.fromJson(Map<String, dynamic> json) {
     accessToken = json['accessToken'];
     refreshToken = json['refreshToken'];
-    marketDataApiKey = json['marketDataApiKey'];
+    requiresOtp = json['requiresOtp'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['accessToken'] = accessToken;
     data['refreshToken'] = refreshToken;
-    data['marketDataApiKey'] = marketDataApiKey;
+    data['requiresOtp'] = requiresOtp;
     return data;
   }
 }

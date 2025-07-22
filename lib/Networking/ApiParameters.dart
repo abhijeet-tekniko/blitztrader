@@ -2,7 +2,6 @@
 
 class ApiParameters {
   static const bearer = "Bearer";
-
   static const token = "token";
   static const marketDataApiKey = "MarketDataApiKey";
 
@@ -15,13 +14,11 @@ class ApiParameters {
   static const address = "address";
   static const message = "message";
 
-
   /// ===============================
   /// 🚀 Login Fields 🚀
   /// ===============================
   static const userName = "userName";
   static const password = "password";
-
 
   /// ===============================
   /// 🚀 Reset Password Fields 🚀
@@ -32,26 +29,29 @@ class ApiParameters {
   static var confirmPassword = "confirmPassword";
   static var confirmNewPassword = "confirmNewPassword";
 
-
   /// ===============================
   /// 🚀 Add Market Place Fields 🚀
   /// ===============================
   static var subscriptionType = "subscriptionType";
   static var instrumentIds = "instrumentIds";
-
-
-
-
-
 }
 
 class UriConstant {
+  /// ===============================
+  /// 🚀 BASEURL LIVE 🚀
+  /// ===============================
+  static const baseUrlForImage = "http://49.248.217.138:44346/uploads/";
+  static const baseUrl = "http://49.248.217.138:44346/";
+  static const marketApiBaseUrl = "http://49.248.217.138:11022/";
+  static const webSocketUrl = "ws://49.248.217.138:11022/md-streaming/ws";
 
-  // BASEURL
-  static const baseUrlForImage = "http://103.177.180.141:44346/uploads/";
-  static const baseUrl = "http://103.177.180.141:44346/";
-
-
+  /// ===============================
+  /// 🚀 BASEURL LOCAL 🚀
+  /// ===============================
+  /* static const baseUrl = "http://182.70.127.254:44346/";
+  static const marketApiBaseUrl = "http://182.70.127.254:11022/";
+  static const webSocketUrl = "ws://182.70.127.254:11022/streaming/ws";
+  static const baseUrlForImage = "http://182.70.127.254:44346/uploads/";*/
 
   static const register = "api/authentication/register";
   static const login = "api/authentication/login";
@@ -63,7 +63,28 @@ class UriConstant {
   static const addMarketPlace = "api/user/instruments/subscribe";
   static const getMarketWatch = "api/marketWatch";
   static const getFavourite = "api/favourite";
+  static const getTopStrategies = "api/strategies/marketPlace/topStrategies";
+  static const getAllStrategies = "api/strategies/marketPlace";
+  static const getStrategiesDetails = "api/strategies/marketPlace";
+  static const getDashboard = "api/entity/dashboard";
+  static const getBanner = "api/entity/banners";
+  static const getEntity = "api/entity";
+  static const getStatistics = "api/instrument/statistics/client";
 
 
+
+  /// ===============================
+  /// 🚀 Market Feed 🚀
+  /// ===============================
+  static const getMarketFeedQuote = "md-api/marketfeed/quote";
+  static const getMarketFeedHistorical = "md-api/marketfeed/historical";
 }
+
+
+
+// if netPosition is positive than multiply netPosition * avgBuy  --> Show in Investment
+//  netPosition * lastTradedPrice From Socket  --> Show in Current Value
+// Current Value - Investment  --> Show in Profit (P&L)
+
+
 

@@ -13,11 +13,6 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
   @override
   Widget build(BuildContext context) {
 
-    Get.delete<LiveStrategiesController>();
-
-    Get.lazyPut(() => LiveStrategiesController());
-
-
     return Obx(() {
       controller.count.value;
 

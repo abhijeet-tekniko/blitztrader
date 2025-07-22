@@ -2,15 +2,12 @@ import 'dart:async';
 
 import 'package:blitz_trader/app/modules/market_watch/controllers/market_watch_controller.dart';
 import 'package:blitz_trader/app/modules/market_watch/views/market_watch_view.dart';
-import 'package:blitz_trader/app/modules/orders/controllers/orders_controller.dart';
-import 'package:blitz_trader/app/modules/orders/views/orders_view.dart';
 import 'package:blitz_trader/app/modules/strategies/controllers/strategies_controller.dart';
 import 'package:blitz_trader/app/modules/strategies/views/strategies_view.dart';
-import 'package:blitz_trader/app/modules/view_more/controllers/view_more_controller.dart';
-import 'package:blitz_trader/app/modules/view_more/views/view_more_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../../Utility/WebSocketService.dart';
 import '../../../../main.dart';
 import '../../home/controllers/home_controller.dart';
 import '../../home/views/home_view.dart';
@@ -20,7 +17,6 @@ class DashboardController extends GetxController {
   final count = 0.obs;
 
   /// for navigation on home page
-
 
   final inAsyncCall = true.obs;
 
@@ -67,27 +63,21 @@ class DashboardController extends GetxController {
     }
   }*/
 
-
   Widget navigationBarBody() {
     switch (selectedPage.value) {
       case 0:
-
         return const HomeView();
       case 1:
-
-
-
         return const MarketWatchView();
 
       case 2:
-
-
         return const StrategiesView();
 
       default:
         return const SizedBox();
     }
   }
+
   RxBool showBottomSheet = false.obs;
 
   void onItemTapped(int index) {
@@ -100,34 +90,27 @@ class DashboardController extends GetxController {
       // Normal navigation
       showBottomSheet.value = false;
       selectedPage.value = index;
-
+      WebSocketService().disconnect();
       if (selectedPage.value == index) {
         switch (index) {
           case 0:
-            Get.lazyPut<HomeController>(
-                  () => HomeController()
-            );
+            Get.lazyPut<HomeController>(() => HomeController());
             Get.find<HomeController>().onInit();
             break;
           case 1:
-            Get.lazyPut<MarketWatchController>(
-                    () => MarketWatchController()
-            );
+            Get.lazyPut<MarketWatchController>(() => MarketWatchController());
             Get.find<MarketWatchController>().onInit();
             break;
           case 2:
             Get.lazyPut<StrategiesController>(
-                  () => StrategiesController(),
+              () => StrategiesController(),
             );
-            Get.find<StrategiesController>().onInit();
+            // Get.find<StrategiesController>().onInit();
             break;
         }
       }
     }
-
-
   }
-
 
 //   void onItemTapped(int index) {
 //     if (index == 3) {
@@ -175,10 +158,7 @@ class DashboardController extends GetxController {
 //       controller.onInit();
 //     }*/
 //   }
-
 }
-
-
 
 /*import 'dart:async';
 

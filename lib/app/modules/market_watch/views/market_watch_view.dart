@@ -38,13 +38,23 @@ class MarketWatchView extends GetView<MarketWatchController> {
                   itemCount: controller.dataList.length,
                   itemBuilder: (context, index) {
 
+                    final instrument = controller.dataList[index];
+
+                    double lastPrice = instrument.lastPrice ?? 0;
+                    double closePrice = instrument.closePrice ?? 0;
+                    double change = lastPrice - closePrice;
+                    double changePercent = (closePrice != 0) ? (change / closePrice) * 100 : 0;
+
+                    bool isPositive = change >= 0;
+
+
                     return  InkWell(
-                      onTap: () { Get.toNamed(Routes.INSIDE_STOCK);},
+                      onTap: () { controller.onViewTapped(index);},
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding:   EdgeInsets.only(left:   25.px,right:   25.px,top: index == 0 ? 0 : 12.px,bottom: 12.px),
+                            padding:EdgeInsets.only(left:   25.px,right:   25.px,top: index == 0 ? 0 : 12.px,bottom: 12.px),
                             child: Row(
                               mainAxisSize: MainAxisSize.max,  // Keep column size minimal
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -77,15 +87,15 @@ class MarketWatchView extends GetView<MarketWatchController> {
                                   spacing: 5.px,
                                   children: [
                                     Text(
-                                    controller.dataList[index].priceBandLow.toString(),
+                                      lastPrice.toStringAsFixed(2),
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14.px,
-                                        color: ColorConstants.error,
+                                        color: isPositive ? Colors.green : Colors.red,
                                       ),
                                     ),
                                     Text(
-                                      "+1.56 ( -12.46%)",
+                                      "${change >= 0 ? "+" : ""}${change.toStringAsFixed(2)} (${changePercent.toStringAsFixed(2)}%)",
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14.px,

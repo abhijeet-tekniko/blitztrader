@@ -69,10 +69,10 @@ class SetPasswordController extends GetxController {
       resetPasswordTask();
     }
 
-    if (passwordController.text.isEmpty){
+   /* if (passwordController.text.isEmpty){
       confirmPasswordController.text = "Dollop@123";
       passwordController.text = "Dollop@123";
-    }
+    }*/
 
   }
 

@@ -1,4 +1,3 @@
-
 class Instrument {
   String? instrumentId;
   String? instrumentName;
@@ -13,21 +12,42 @@ class Instrument {
   String? strikePrice;
   String? symbol;
   String? tickSize;
+  String? freezeQty;
 
-  Instrument(
-      {this.instrumentId,
-      this.instrumentName,
-      this.exchangeSegment,
-      this.exchange,
-      this.expiryDate,
-      this.instrumentType,
-      this.lotSize,
-      this.optionType,
-      this.priceBandHigh,
-      this.priceBandLow,
-      this.strikePrice,
-      this.symbol,
-      this.tickSize});
+  // 🔥 Add dynamic fields for WebSocket live data
+  double? lastPrice;
+  double? openPrice;
+  double? highPrice;
+  double? lowPrice;
+  double? closePrice;
+  double? yearlyHigh;
+  double? yearlyLow;
+  int? timeStamp;
+
+  Instrument({
+    this.instrumentId,
+    this.instrumentName,
+    this.exchangeSegment,
+    this.exchange,
+    this.expiryDate,
+    this.instrumentType,
+    this.lotSize,
+    this.optionType,
+    this.priceBandHigh,
+    this.priceBandLow,
+    this.strikePrice,
+    this.symbol,
+    this.tickSize,
+    this.freezeQty,
+    this.lastPrice,
+    this.openPrice,
+    this.highPrice,
+    this.lowPrice,
+    this.closePrice,
+    this.yearlyHigh,
+    this.yearlyLow,
+    this.timeStamp,
+  });
 
   Instrument.fromJson(Map<String, dynamic> json) {
     instrumentId = json['instrumentId'];
@@ -43,6 +63,17 @@ class Instrument {
     strikePrice = json['strikePrice'];
     symbol = json['symbol'];
     tickSize = json['tickSize'];
+    freezeQty = json['freezeQty'];
+
+    // These fields won't come from DB, but useful when updating via WebSocket
+    lastPrice = 0;
+    openPrice = 0;
+    highPrice = 0;
+    lowPrice = 0;
+    closePrice = 0;
+    yearlyHigh = 0;
+    yearlyLow = 0;
+    timeStamp = 0;
   }
 
   Map<String, dynamic> toJson() {
@@ -60,6 +91,8 @@ class Instrument {
     data['strikePrice'] = strikePrice;
     data['symbol'] = symbol;
     data['tickSize'] = tickSize;
+    data['freezeQty'] = freezeQty;
+    // No need to save dynamic fields in DB JSON
     return data;
   }
 }

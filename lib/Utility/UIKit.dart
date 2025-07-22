@@ -14,6 +14,7 @@ import "package:html/parser.dart" show parse;
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:http/http.dart' as http;
 
+import '../Networking/Models/BannerDataModel.dart';
 import 'ColorConstants.dart';
 import 'Constants.dart';
 import 'ImageConstants.dart';
@@ -211,13 +212,15 @@ class UIKit {
     bool isNotificationHigh = false,
   }) {
     return PreferredSize(
-      preferredSize: Size(double.infinity, isSearch ? 145.px : 74.px),
+      preferredSize: Size(double.infinity, isSearch ? 135.px : 65.px),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
-          mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.center,
+          mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.start,
           children: [
             Container(
+
+              width: double.infinity,
               decoration: BoxDecoration(
                 color: backgroundColor ?? Colors.transparent,
                 boxShadow: [
@@ -236,11 +239,10 @@ class UIKit {
                     automaticallyImplyLeading: false,
                     backgroundColor: Colors.transparent,
                     scrolledUnderElevation: 0,
-                    leadingWidth: isBack ? 52.px : 0.px,
-                    titleSpacing: isBack ? 0.px : null,
+                    leadingWidth: isBack ? 40.px : 0.px,
+                    titleSpacing: 8.px,
                     leading: isBack
-                        ? Row(
-                      children: [
+                        ? Row( children: [
                         SizedBox(width: 4.px),
                         IconButton(
                           icon: const Icon(Icons.arrow_back_ios),
@@ -252,6 +254,11 @@ class UIKit {
                         : const SizedBox(),
                     title: Row(
                       children: [
+
+                        if(!isBack) Padding(
+                          padding:  EdgeInsets.only(right: 8.px),
+                          child: Image.asset(ImageConstants.toolbarLogo,height: 38.px,),
+                        ) else SizedBox(),
                         Text(
                           title,
                           style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
@@ -265,28 +272,6 @@ class UIKit {
                     actions: [
                       Row(
                         children: [
-                          Container(
-                            height: 24.px,
-                            width: 24.px,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Color(0xffbcd7e5),
-                            ),
-                            child: Center(
-                              child: Text(
-                                (SavedData.getString(key: ApiParameters.userName) ?? "").isNotEmpty
-                                    ? SavedData.getString(key: ApiParameters.userName)![0].toUpperCase()
-                                    : "",
-                                style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 14.px,
-                                  color: ColorConstants.primaryText,
-                                ),
-                              ),
-
-                            ),
-                          ),
-                          SizedBox(width: 15.px),
                           GestureDetector(
                             onTap: () {
                               if (!isNotificationHigh) {
@@ -319,6 +304,28 @@ class UIKit {
                                     ),
                                   ),
                               ],
+                            ),
+                          ),
+                          SizedBox(width: 15.px),
+                          Container(
+                            height: 24.px,
+                            width: 24.px,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Color(0xffbcd7e5),
+                            ),
+                            child: Center(
+                              child: Text(
+                                (SavedData.getString(key: ApiParameters.userName) ?? "").isNotEmpty
+                                    ? SavedData.getString(key: ApiParameters.userName)![0].toUpperCase()
+                                    : "",
+                                style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14.px,
+                                  color: ColorConstants.primaryText,
+                                ),
+                              ),
+
                             ),
                           ),
                           SizedBox(width: 25.px),
@@ -1121,7 +1128,7 @@ class UIKit {
 
   ///flutter pub add carousel_slider :- For Banner
   static Widget commonBannerView({
-    required List<String> imageList,
+    required List<Banners> imageList,
     EdgeInsetsGeometry? padding,
     // required Function(int index, CarouselPageChangedReason reason)?onPageChanged,
     // CarouselController? carouselController,
@@ -1138,6 +1145,8 @@ class UIKit {
     required PageController controller,
     Color? indicatorInactiveColor,
     int indicatorAnimationDuration = 100,
+    GestureTapCallback? onTap,
+    String? errorImage,
   }) => Column(
         children: [
           SizedBox(
@@ -1154,11 +1163,13 @@ class UIKit {
                             child: Material(
                                child: SizedBox(
                                 child: UIKit.commonNetworkImageView(
-                                  path: imageList[index],
-                                  isAssetImage: true,
+                                  path: imageList[index].imageUrl ?? "",
+                                  isAssetImage: false,
                                   fit: BoxFit.contain,
                                   width: double.infinity,
                                   height: height ?? 150.px,
+                                  onTap: onTap,
+                                  errorImage: errorImage
                                 ),
                               ),
                             ),
@@ -1337,7 +1348,6 @@ class UIKit {
                     // cacheHeight: 262,
                     width: width,
                     color: color,
-                    fit: BoxFit.cover,
                   ),
                   // loadingBuilder: loadingBuilder ?? (context, child, loadingProgress) {
                   //       if (loadingProgress == null) {

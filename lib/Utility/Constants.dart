@@ -13,6 +13,7 @@ class Constants {
   static const strategies = "Strategies";
   static const viewMore = "View more";
   static const checkSum = "CHECK_SUM";
+  static const clientId = "CLIENT_ID";
 
 
   static const iNoInternetDialog = "assets/image/no_network_connecting.png";

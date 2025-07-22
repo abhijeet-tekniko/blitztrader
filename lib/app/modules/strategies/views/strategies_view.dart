@@ -4,6 +4,7 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 
 import '../../../../Utility/ColorConstants.dart';
 import '../../../../Utility/UIKit.dart';
+import '../../all_strategies/controllers/all_strategies_controller.dart';
 import '../../all_strategies/views/all_strategies_view.dart';
 import '../../live_strategies/views/live_strategies_view.dart';
 import '../controllers/strategies_controller.dart';
@@ -84,6 +85,7 @@ class StrategiesView extends GetView<StrategiesController> {
                                 child:SizedBox(
                                   height: 35.px,
                                   child: TextField(
+                                    onChanged: Get.find<AllStrategiesController>().handleTextChange,
                                     cursorHeight: 16.px,
                                      style: Theme.of(Get.context!)
                                         .textTheme

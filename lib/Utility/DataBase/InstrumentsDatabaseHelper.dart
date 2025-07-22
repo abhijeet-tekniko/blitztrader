@@ -19,10 +19,13 @@ class InstrumentsDatabaseHelper {
     try {
       _database ??= await openDatabase(
         join(await getDatabasesPath(), DataBaseConstant.dataBaseName),
-        version: 1,
+        version: 2,
+          onUpgrade: (db, oldVersion, newVersion) async {
+            await createOrUpdateTable(); // dynamic column check & addition
+          },
         onCreate: (db, version) async {
           try {
-            await createTable(); // Ensure all tables are created
+            await createOrUpdateTable(); // Ensure all tables are created
             Utils.log(msg: "✅ Database tables created successfully.");
           } catch (e) {
             Utils.log(msg: "❌ Error creating tables: $e");
@@ -39,6 +42,55 @@ class InstrumentsDatabaseHelper {
       rethrow; // Re-throw if needed
     }
   }
+
+  Future<void> createOrUpdateTable() async {
+    try {
+      var table = DataBaseConstant.instrumentsTable;
+
+      final Map<String, String> columns = {
+        DataBaseConstant.instrumentId: 'TEXT PRIMARY KEY',
+        DataBaseConstant.instrumentName: 'TEXT',
+        DataBaseConstant.exchangeSegment: 'TEXT',
+        DataBaseConstant.exchange: 'TEXT',
+        DataBaseConstant.expiryDate: 'TEXT',
+        DataBaseConstant.instrumentType: 'TEXT',
+        DataBaseConstant.lotSize: 'TEXT',
+        DataBaseConstant.optionType: 'TEXT',
+        DataBaseConstant.priceBandHigh: 'TEXT',
+        DataBaseConstant.priceBandLow: 'TEXT',
+        DataBaseConstant.strikePrice: 'TEXT',
+        DataBaseConstant.symbol: 'TEXT',
+        DataBaseConstant.tickSize: 'TEXT',
+        DataBaseConstant.freezeQty: 'TEXT',
+      };
+
+      // Create table if it doesn't exist
+      final columnDefs = columns.entries.map((e) => '${e.key} ${e.value}').join(', ');
+      await _database?.execute('''
+      CREATE TABLE IF NOT EXISTS $table (
+        $columnDefs
+      )
+    ''');
+
+      // Check and add missing columns
+      final existingCols = await _getExistingColumns(table);
+      for (final entry in columns.entries) {
+        if (!existingCols.contains(entry.key)) {
+          await _database?.execute('ALTER TABLE $table ADD COLUMN ${entry.key} ${entry.value}');
+          Utils.log(msg: "🆕 Column '${entry.key}' added to $table");
+        }
+      }
+
+      Utils.log(msg: "✅ Table '$table' created/updated successfully.");
+    } catch (e) {
+      Utils.log(msg: "❌ Error in createOrUpdateTable: $e");
+    }
+  }
+  Future<List<String>> _getExistingColumns(String tableName) async {
+    final result = await _database?.rawQuery('PRAGMA table_info($tableName)');
+    return result?.map((e) => e['name'] as String).toList() ?? [];
+  }
+
 
 
   /// ✅ Create `instruments` table
@@ -59,6 +111,7 @@ class InstrumentsDatabaseHelper {
     ${DataBaseConstant.strikePrice} TEXT,
     ${DataBaseConstant.symbol} TEXT,
     ${DataBaseConstant.tickSize} TEXT
+    ${DataBaseConstant.freezeQty} TEXT
   )
       ''');
       Utils.log(msg: "✅ Instruments table created successfully.");
@@ -87,6 +140,7 @@ class InstrumentsDatabaseHelper {
           DataBaseConstant.strikePrice: instrument["StrikePrice"]?.toString() ?? "",
           DataBaseConstant.symbol: instrument["Symbol"] ?? "",
           DataBaseConstant.tickSize: instrument["TickSize"]?.toString() ?? "",
+          DataBaseConstant.freezeQty: instrument["FreezeQty"]?.toString() ?? "",
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -103,43 +157,58 @@ class InstrumentsDatabaseHelper {
       int totalCount = instruments.length;
       int insertedCount = 0;
 
-      for (int i = 0; i < totalCount; i += batchSize) {
-        final batchList = instruments.skip(i).take(batchSize).toList();
-        final batch = db.batch();
+      // 🔥 Start a big transaction for better speed
+      await db.transaction((txn) async {
+        for (int i = 0; i < totalCount; i += batchSize) {
+          final batchList = instruments.skip(i).take(batchSize).toList();
+          final batch = txn.batch(); // use txn.batch()
 
-        for (var instrument in batchList) {
-          batch.insert(
-            DataBaseConstant.instrumentsTable,
-            {
-              DataBaseConstant.instrumentId: instrument["InstrumentId"]?.toString() ?? "",
-              DataBaseConstant.instrumentName: instrument["InstrumentName"] ?? "",
-              DataBaseConstant.exchangeSegment: instrument["ExchangeSegment"] ?? "",
-              DataBaseConstant.exchange: instrument["Exchange"] ?? "",
-              DataBaseConstant.expiryDate: instrument["ExpiryDate"]?.toString() ?? "",
-              DataBaseConstant.instrumentType: instrument["InstrumentType"] ?? "",
-              DataBaseConstant.lotSize: instrument["LotSize"]?.toString() ?? "",
-              DataBaseConstant.optionType: instrument["OptionType"] ?? "",
-              DataBaseConstant.priceBandHigh: instrument["PriceBandHigh"]?.toString() ?? "",
-              DataBaseConstant.priceBandLow: instrument["PriceBandLow"]?.toString() ?? "",
-              DataBaseConstant.strikePrice: instrument["StrikePrice"]?.toString() ?? "",
-              DataBaseConstant.symbol: instrument["Symbol"] ?? "",
-              DataBaseConstant.tickSize: instrument["TickSize"]?.toString() ?? "",
-            },
-            conflictAlgorithm: ConflictAlgorithm.replace,
-          );
+          for (var instrument in batchList) {
+            final instrumentId = instrument["instrumentId"]?.toString() ?? "";
+
+            if (instrumentId.isEmpty) {
+              Utils.log(msg: "⚠️ Skipping instrument with empty instrumentId: $instrument");
+              continue; // skip instruments without ID
+            }
+
+            batch.insert(
+              DataBaseConstant.instrumentsTable,
+              {
+                DataBaseConstant.instrumentId: instrumentId,
+                DataBaseConstant.instrumentName: instrument["instrumentName"] ?? "",
+                DataBaseConstant.exchangeSegment: instrument["exchangeSegment"] ?? "",
+                DataBaseConstant.exchange: instrument["exchange"] ?? "",
+                DataBaseConstant.expiryDate: instrument["expiryDate"]?.toString() ?? "",
+                DataBaseConstant.instrumentType: instrument["instrumentType"] ?? "",
+                DataBaseConstant.lotSize: instrument["lotSize"]?.toString() ?? "",
+                DataBaseConstant.optionType: instrument["optionType"] ?? "",
+                DataBaseConstant.priceBandHigh: instrument["priceBandHigh"]?.toString() ?? "",
+                DataBaseConstant.priceBandLow: instrument["priceBandLow"]?.toString() ?? "",
+                DataBaseConstant.strikePrice: instrument["strikePrice"]?.toString() ?? "",
+                DataBaseConstant.symbol: instrument["symbol"] ?? "",
+                DataBaseConstant.tickSize: instrument["tickSize"]?.toString() ?? "",
+                DataBaseConstant.freezeQty: instrument["freezeQty"]?.toString() ?? "",
+
+              },
+              conflictAlgorithm: ConflictAlgorithm.replace,
+            );
+          }
+
+          await batch.commit(noResult: true);
+          insertedCount += batchList.length;
+          Utils.log(msg: "✅ Inserted $insertedCount / $totalCount records");
         }
+      });
 
-        await batch.commit(noResult: true);
-        insertedCount += batchList.length;
-        Utils.log(msg: "✅ Inserted $insertedCount / $totalCount records");
-      }
+      // 🔥 Transaction complete
 
-      int rowCount = Sqflite.firstIntValue(
+      final rowCount = Sqflite.firstIntValue(
         await db.rawQuery('SELECT COUNT(*) FROM ${DataBaseConstant.instrumentsTable}'),
       ) ?? 0;
 
       Utils.log(msg: "✅ Total instruments inserted: $insertedCount");
       Utils.log(msg: "📊 Total in DB after insert: $rowCount");
+
     } catch (e, st) {
       Utils.log(msg: "❌ Error inserting instruments: $e\n$st");
     }
@@ -157,6 +226,7 @@ class InstrumentsDatabaseHelper {
       return [];
     }
   }
+
   Future<List<Instrument>> searchInstrumentsByName(String keyword) async {
     try {
       final db = await openDataBase();

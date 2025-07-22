@@ -4,6 +4,7 @@ class ImageConstants {
 
   static const splashBackground = "assets/images/SplashBackground.png";
   static const appIcon = "assets/images/AppIcon.png";
+  static const toolbarLogo = "assets/images/ToolbarLogo.png";
   static const noDataFound = "assets/images/Not Found illustration.png";
   static const requestSubmitted = "assets/images/requestSubmitted.png";
 
@@ -15,6 +16,7 @@ class ImageConstants {
   static const icNotificationHigh = "assets/icons/path.png";
   static const dashboard = "assets/icons/Dashboard.png" ;
   static const openEye = "assets/icons/eye_open.png" ;
+  static const closedEyes = "assets/icons/closed_eyes.png" ;
   static const plusCircle = "assets/icons/plus-circle.png" ;
   static const marketWatch = "assets/icons/MarketWatch.png" ;
   static const orders = "assets/icons/Orders.png" ;

@@ -30,6 +30,7 @@ class DataBaseConstant {
   static const String strikePrice = "strikePrice";
   static const String symbol = "symbol";
   static const String tickSize = "tickSize";
+  static const String freezeQty = "freezeQty";
 
 
 

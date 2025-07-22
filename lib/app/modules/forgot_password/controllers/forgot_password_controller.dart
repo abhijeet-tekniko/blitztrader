@@ -37,10 +37,10 @@ class ForgotPasswordController extends GetxController {
      if (validation()) {
        forgotPasswordTask();
      }
-
+/*
      if (emailController.text.isEmpty){
        emailController.text = "labhansh.dollop@gmail.com";
-      }
+      }*/
 
      // try {
      //   if (formKey.currentState!.validate()) {

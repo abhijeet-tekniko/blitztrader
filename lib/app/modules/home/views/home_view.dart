@@ -200,11 +200,13 @@ class HomeView extends GetView<HomeController> {
                                    ),
                                  ),
                                  Text(
-                                   "RS. 7,393",
+                                   'RS. ${controller.isSummary.value ?controller.dashboardData.value?.data?.totalProfitAndLoss ?? 0 : "****"}',
                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                      fontWeight: FontWeight.w700,
                                      fontSize: 16.px,
-                                     color: Colors.green,
+                                     color: ((double.tryParse(controller.dashboardData.value?.data?.totalProfitAndLoss ?? "0") ?? 0) >= 0)
+                                         ? Colors.green
+                                         : Colors.red,
                                    ),
                                  ),
                                  SizedBox(height: 15.px,),
@@ -217,7 +219,7 @@ class HomeView extends GetView<HomeController> {
                                          Column(crossAxisAlignment: CrossAxisAlignment.start,
                                            children: [
                                              Text(
-                                               "Available margin",
+                                               "Opening Balance",
                                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                                  fontWeight: FontWeight.w500,
                                                  fontSize: 10.px,
@@ -225,7 +227,7 @@ class HomeView extends GetView<HomeController> {
                                                ),
                                              ),
                                              Text(
-                                               "RS. 5,03,489",
+                                               'RS. ${controller.isSummary.value ?controller.dashboardData.value?.data?.openingBalance ?? 0 : "****"}',
                                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                                  fontWeight: FontWeight.w700,
                                                  fontSize: 12.px,
@@ -244,26 +246,7 @@ class HomeView extends GetView<HomeController> {
                                                ),
                                              ),
                                              Text(
-                                               "RS. 5,03,489",
-                                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                 fontWeight: FontWeight.w700,
-                                                 fontSize: 12.px,
-                                                 color: ColorConstants.primaryText,
-                                               ),
-                                             ),
-                                           ],
-                                         ), Column(crossAxisAlignment: CrossAxisAlignment.start,
-                                           children: [
-                                             Text(
-                                               "Available cash",
-                                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                 fontWeight: FontWeight.w500,
-                                                 fontSize: 10.px,
-                                                 color: ColorConstants.subText,
-                                               ),
-                                             ),
-                                             Text(
-                                               "RS. 5,03,489",
+                                               'RS. ${controller.isSummary.value ?controller.dashboardData.value?.data?.usedMargin ?? 0 : "****"}',
                                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                                  fontWeight: FontWeight.w700,
                                                  fontSize: 12.px,
@@ -272,12 +255,38 @@ class HomeView extends GetView<HomeController> {
                                              ),
                                            ],
                                          ),
+                                         Column(crossAxisAlignment: CrossAxisAlignment.start,
+                                           children: [
+                                             Text(
+                                               "Available Margin",
+                                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                 fontWeight: FontWeight.w500,
+                                                 fontSize: 10.px,
+                                                 color: ColorConstants.subText,
+                                               ),
+                                             ),
+                                             Text(
+                                               'RS. ${controller.isSummary.value ?controller.dashboardData.value?.data?.availableMargin ?? 0 : "****"}',
+                                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                 fontWeight: FontWeight.w700,
+                                                 fontSize: 12.px,
+                                                 color: ColorConstants.primaryText,
+                                               ),
+                                             ),
+
+
+                                           ],
+                                         ),
                                        ],
                                      ),
-                                     Image.asset(
-                                     ImageConstants.openEye,
-                                       height: 20.px,
-                                       width: 20.px,
+                                     GestureDetector(
+                                       onTap: (){controller.isSummary.value = !controller.isSummary.value;},
+                                       child: Image.asset(
+                                       !controller.isSummary.value ? ImageConstants.openEye:"assets/icons/eye.png",
+                                         height: 20.px,
+                                         color: Colors.grey.shade600,
+                                         width: 20.px,
+                                       ),
                                      ),
                                    ],
                                  ),
@@ -413,178 +422,190 @@ class HomeView extends GetView<HomeController> {
                            ListView.builder(
                              shrinkWrap: true,
                              physics: NeverScrollableScrollPhysics(),
-                             itemCount: 10,
+                             itemCount: controller.topStrategies.length,
                              itemBuilder: (context, index) {
-                               return    Padding(
-                                 padding:  EdgeInsets.only(bottom: 16.px),
-                                 child: Container(
-                                   decoration: BoxDecoration(
-                                       color: ColorConstants.background,
-                                       borderRadius: BorderRadius.all(Radius.circular(4.px)),
+                               final data  =  controller.topStrategies[index];
 
-                                       boxShadow: [
-                                         BoxShadow(
-                                           color: Colors.black.withAlpha((0.05 * 255).toInt()), // Shadow color with opacity
-                                           blurRadius: 20, // Softness of the shadow
-                                           spreadRadius: 1, // How much the shadow spreads
-                                           offset: Offset(3, 3), // Position of the shadow (X, Y)
-                                         )
-                                       ]
-                                   ),
+                               return  GestureDetector(
+                                 onTap: (){
+                                      controller.onStrategyTapped(data.strategyName);
+                                    },
+                                 child: Padding(
+                                   padding:  EdgeInsets.only(bottom: 16.px),
                                    child: Container(
-                                     width: double.infinity,
                                      decoration: BoxDecoration(
-                                       gradient: LinearGradient(
-                                         colors: [
-                                           ColorConstants.background.withAlpha((0.15 * 255).toInt()), // 15% opacity
-                                           Color(0xff9AD9CD).withAlpha((0.15 * 255).toInt()), // 15% opacity
-                                         ],
-                                         begin: Alignment.bottomCenter,  // Start point
-                                         end: Alignment.topRight, // End point
-                                       ),
-                                       borderRadius: BorderRadius.all(Radius.circular(4.px)),
+                                         color: ColorConstants.background,
+                                         borderRadius: BorderRadius.all(Radius.circular(4.px)),
 
+                                         boxShadow: [
+                                           BoxShadow(
+                                             color: Colors.black.withAlpha((0.05 * 255).toInt()), // Shadow color with opacity
+                                             blurRadius: 20, // Softness of the shadow
+                                             spreadRadius: 1, // How much the shadow spreads
+                                             offset: Offset(3, 3), // Position of the shadow (X, Y)
+                                           )
+                                         ]
                                      ),
+                                     child: Container(
+                                       width: double.infinity,
+                                       decoration: BoxDecoration(
+                                         gradient: LinearGradient(
+                                           colors: [
+                                             ColorConstants.background.withAlpha((0.15 * 255).toInt()), // 15% opacity
+                                             Color(0xff9AD9CD).withAlpha((0.15 * 255).toInt()), // 15% opacity
+                                           ],
+                                           begin: Alignment.bottomCenter,  // Start point
+                                           end: Alignment.topRight, // End point
+                                         ),
+                                         borderRadius: BorderRadius.all(Radius.circular(4.px)),
 
-                                     child: Padding(
+                                       ),
 
-                                       padding:  EdgeInsets.all( 20),
-                                       child: Column(
-                                         mainAxisSize: MainAxisSize.max,  // Keep column size minimal
-                                         mainAxisAlignment: MainAxisAlignment.center,
-                                         crossAxisAlignment: CrossAxisAlignment.start,
-                                         children: [
-                                           Row(
-                                             spacing: 10.px,
-                                             children: [
-                                               Container(
-                                                 height: 40.px,
-                                                 width: 40.px,
-                                                 decoration: BoxDecoration(
-                                                   shape: BoxShape.circle,
-                                                   color: ColorConstants.primary.withAlpha((0.15 * 255).toInt()),
-                                                 ),
-                                                 child: Center(
-                                                   child: Text(
-                                                     "BR",
-                                                     style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                                                       fontWeight: FontWeight.w600,
-                                                       fontSize: 14.px,
-                                                       color: ColorConstants.primaryText,
+                                       child: Padding(
+
+                                         padding:  EdgeInsets.all( 20),
+                                         child: Column(
+                                           mainAxisSize: MainAxisSize.max,  // Keep column size minimal
+                                           mainAxisAlignment: MainAxisAlignment.center,
+                                           crossAxisAlignment: CrossAxisAlignment.start,
+                                           children: [
+                                             Row(
+                                               spacing: 10.px,
+                                               children: [
+                                                 Container(
+                                                   height: 40.px,
+                                                   width: 40.px,
+                                                   decoration: BoxDecoration(
+                                                     shape: BoxShape.circle,
+                                                     color: ColorConstants.primary.withAlpha((0.15 * 255).toInt()),
+                                                   ),
+                                                   child: Center(
+                                                     child: Text(
+                                                       controller.getFirstCharacters(data.strategyName!),
+                                                       style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
+                                                         fontWeight: FontWeight.w600,
+                                                         fontSize: 14.px,
+                                                         color: ColorConstants.primaryText,
+                                                       ),
                                                      ),
                                                    ),
                                                  ),
-                                               ),
-                                               Text(
-                                                 "BankNifty Tiger",
-                                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                   fontWeight: FontWeight.w700,
-                                                   fontSize: 14.px,
-                                                   color: ColorConstants.primaryText,
-                                                 ),
-                                               ),
-                                             ],
-                                           ),
-
-                                           SizedBox(height: 15.px,),
-                                           SingleChildScrollView(
-                                             scrollDirection: Axis.horizontal,
-                                             child: Row(spacing: 16.px,
-                                               children: [
-
-                                                 Column(crossAxisAlignment: CrossAxisAlignment.start,
-                                                   children: [
-                                                     Text(
-                                                       "Strategy type",
-                                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w500,
-                                                         fontSize: 10.px,
-                                                         color: ColorConstants.subText,
-                                                       ),
-                                                     ),
-                                                     Text(
-                                                       "Positional",
-                                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w700,
-                                                         fontSize: 12.px,
-                                                         color: ColorConstants.primaryText,
-                                                       ),
-                                                     ),
-                                                   ],
-                                                 ), Column(crossAxisAlignment: CrossAxisAlignment.start,
-                                                   children: [
-                                                     Text(
-                                                       "Minimum capital",
-                                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w500,
-                                                         fontSize: 10.px,
-                                                         color: ColorConstants.subText,
-                                                       ),
-                                                     ),
-                                                     Text(
-                                                       "25000",
-                                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w700,
-                                                         fontSize: 12.px,
-                                                         color: ColorConstants.primaryText,
-                                                       ),
-                                                     ),
-                                                   ],
-                                                 ),
-                                                 Column(crossAxisAlignment: CrossAxisAlignment.start,
-                                                   children: [
-                                                     Text(
-                                                       "Asset class",
-                                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w500,
-                                                         fontSize: 10.px,
-                                                         color: ColorConstants.subText,
-                                                       ),
-                                                     ),
-                                                     Text(
-                                                       "Futures",
-                                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w700,
-                                                         fontSize: 12.px,
-                                                         color: ColorConstants.primaryText,
-                                                       ),
-                                                     ),
-                                                   ],
-                                                 ),
-                                                 Column(crossAxisAlignment: CrossAxisAlignment.start,
-                                                   children: [
-                                                     Text(
-                                                       "Risk level",
-                                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w500,
-                                                         fontSize: 10.px,
-                                                         color: ColorConstants.subText,
-                                                       ),
-                                                     ),
-                                                     Container(
-                                                       decoration: BoxDecoration(
-                                                           borderRadius: BorderRadius.all(Radius.circular(20.px)),
-
-                                                           color: Colors.green.withAlpha((0.10 * 255).toInt())
-                                                       ),
-                                                       child: Padding(
-                                                         padding:  EdgeInsets.symmetric(horizontal: 8.px,vertical: 4.px),
-                                                         child: Text(
-                                                           "Medium",
-                                                           style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                             fontWeight: FontWeight.w700,
-                                                             fontSize: 12.px,
-                                                             color: Colors.green,
-                                                           ),
-                                                         ),
-                                                       ),
-                                                     ),
-                                                   ],
+                                                 Text(
+                                                   data.strategyName!,
+                                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                     fontWeight: FontWeight.w700,
+                                                     fontSize: 14.px,
+                                                     color: ColorConstants.primaryText,
+                                                   ),
                                                  ),
                                                ],
                                              ),
-                                           ),
-                                         ],
+
+                                             SizedBox(height: 15.px,),
+                                             SingleChildScrollView(
+                                               scrollDirection: Axis.horizontal,
+                                               child: Row(spacing: 16.px,
+                                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                                 children: [
+
+                                                   Column(crossAxisAlignment: CrossAxisAlignment.start,
+                                                     spacing: 4.px,
+                                                     children: [
+                                                       Text(
+                                                         "Strategy type",
+                                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                           fontWeight: FontWeight.w500,
+                                                           fontSize: 10.px,
+                                                           color: ColorConstants.subText,
+                                                         ),
+                                                       ),
+                                                       Text(
+                                                         data.strategyType!,
+                                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                           fontWeight: FontWeight.w700,
+                                                           fontSize: 12.px,
+                                                           color: ColorConstants.primaryText,
+                                                         ),
+                                                       ),
+                                                     ],
+                                                   ), Column(crossAxisAlignment: CrossAxisAlignment.start,
+                                                     spacing: 4.px,
+                                                     children: [
+                                                       Text(
+                                                         "Minimum capital",
+                                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                           fontWeight: FontWeight.w500,
+                                                           fontSize: 10.px,
+                                                           color: ColorConstants.subText,
+                                                         ),
+                                                       ),
+                                                       Text(
+                                                         data.minimumAmount!.toString(),
+                                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                           fontWeight: FontWeight.w700,
+                                                           fontSize: 12.px,
+                                                           color: ColorConstants.primaryText,
+                                                         ),
+                                                       ),
+                                                     ],
+                                                   ),
+                                                   Column(crossAxisAlignment: CrossAxisAlignment.start,
+                                                     spacing: 4.px,
+                                                     children: [
+                                                       Text(
+                                                         "Asset class",
+                                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                           fontWeight: FontWeight.w500,
+                                                           fontSize: 10.px,
+                                                           color: ColorConstants.subText,
+                                                         ),
+                                                       ),
+                                                       Text(
+                                                         data.assetClass!,
+                                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                           fontWeight: FontWeight.w700,
+                                                           fontSize: 12.px,
+                                                           color: ColorConstants.primaryText,
+                                                         ),
+                                                       ),
+                                                     ],
+                                                   ),
+                                                   Column(crossAxisAlignment: CrossAxisAlignment.start,
+                                                     spacing: 4.px,
+                                                     children: [
+                                                       Text(
+                                                         "Risk level",
+                                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                           fontWeight: FontWeight.w500,
+                                                           fontSize: 10.px,
+                                                           color: ColorConstants.subText,
+                                                         ),
+                                                       ),
+                                                       Container(
+                                                         decoration: BoxDecoration(
+                                                             borderRadius: BorderRadius.all(Radius.circular(20.px)),
+
+                                                             color:controller.getRiskColor(data.riskLevel).withAlpha((0.10 * 255).toInt())
+                                                         ),
+                                                         child: Padding(
+                                                           padding:  EdgeInsets.symmetric(horizontal: 8.px,vertical: 4.px),
+                                                           child: Text(
+                                                             data.riskLevel!,
+                                                             style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                               fontWeight: FontWeight.w700,
+                                                               fontSize: 12.px,
+                                                               color: controller.getRiskColor(data.riskLevel),
+                                                             ),
+                                                           ),
+                                                         ),
+                                                       ),
+                                                     ],
+                                                   ),
+                                                 ],
+                                               ),
+                                             ),
+                                           ],
+                                         ),
                                        ),
                                      ),
                                    ),
@@ -607,66 +628,81 @@ class HomeView extends GetView<HomeController> {
       );
     });
   }
-  Widget cardView({required int index, required BuildContext context}) =>
-      SizedBox(
-        width: 170.px,
-        child: Padding(
-          padding: EdgeInsets.only(left: index == 0 ? 16 : 8),
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  ColorConstants.bGF.withAlpha((0.15 * 255).toInt()), // 15% opacity
-                  Color(0xff9AD9CD).withAlpha((0.15 * 255).toInt()), // 15% opacity
-                ],
-                begin: Alignment.bottomCenter,  // Start point
-                end: Alignment.topRight, // End point
-              ),
-              border: Border.all(
-                color: ColorConstants.bolder,  // Border color
-                width: 1.0,          // Border width
-              ),
-              borderRadius: BorderRadius.all(Radius.circular(8.px)),
+
+  Widget cardView({required int index, required BuildContext context}) {
+    final instrument = controller.dataList[index];
+
+    double lastPrice = instrument.lastPrice ?? 0;
+    double closePrice = instrument.closePrice ?? 0;
+    double change = lastPrice - closePrice;
+    double changePercent = (closePrice != 0) ? (change / closePrice) * 100 : 0;
+
+    bool isPositive = change >= 0;
+
+
+    return SizedBox(
+      width: 170.px,
+      child: Padding(
+        padding: EdgeInsets.only(left: index == 0 ? 16 : 8),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                ColorConstants.bGF.withAlpha((0.15 * 255).toInt()), // 15% opacity
+                Color(0xff9AD9CD).withAlpha((0.15 * 255).toInt()), // 15% opacity
+              ],
+              begin: Alignment.bottomCenter,  // Start point
+              end: Alignment.topRight, // End point
             ),
-            child: Padding(
-              padding:  EdgeInsets.only(left: 20),
-              child: Column(
-                spacing: 5.px,
-                mainAxisSize: MainAxisSize.max,  // Keep column size minimal
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                   controller.dataList[index].instrumentName ?? "",
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 12.px,
-                      color: ColorConstants.primaryText,
-                    ),
+            border: Border.all(
+              color: ColorConstants.bolder,  // Border color
+              width: 1.0,          // Border width
+            ),
+            borderRadius: BorderRadius.all(Radius.circular(8.px)),
+          ),
+          child: Padding(
+            padding:  EdgeInsets.only(left: 20),
+            child: Column(
+              spacing: 5.px,
+              mainAxisSize: MainAxisSize.max,  // Keep column size minimal
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  controller.dataList[index].instrumentName ?? "",
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 12.px,
+                    color: ColorConstants.primaryText,
                   ),
-                  Text(
-                    controller.dataList[index].priceBandLow ?? "",
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16.px,
-                      color: Colors.red,
-                    ),
+                ),
+                Text(
+                  lastPrice.toStringAsFixed(2),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16.px,
+                    color: isPositive ? Colors.green : Colors.red,
                   ),
-                  Text(
-                    "-2.40 (0.01%)",
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14.px,
-                      color: ColorConstants.text,
-                    ),
+                ),
+                Text(
+                  "${change >= 0 ? "+" : ""}${change.toStringAsFixed(2)} (${changePercent.toStringAsFixed(2)}%)",
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14.px,
+                    color: ColorConstants.text,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-
         ),
-      );
+
+      ),
+    );
+
+  }
+
+
 
   Widget bannerView() => Obx(() {
     controller.count.value;
@@ -675,8 +711,9 @@ class HomeView extends GetView<HomeController> {
       child: GestureDetector(
         onTap: () => {},
         child: UIKit.commonBannerView(
+          onTap: (){},
           controller: controller.pageController,
-          imageList: controller.bannersList,
+          imageList: controller.bannerDataModel.value?.data ?? [],
           // onPageChanged: (index, reason) {
           //   /* controller.pageController.animateToPage(index,
           //   duration: const Duration(milliseconds: 200),
@@ -689,6 +726,7 @@ class HomeView extends GetView<HomeController> {
           padding: EdgeInsets.symmetric(horizontal: 2.px),
           borderRadius: 4.px,
           height: 100.px,
+          errorImage: "assets/banners/banner1_img.png"
         ),
       ),
     );

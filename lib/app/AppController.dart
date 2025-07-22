@@ -59,7 +59,7 @@ class AppController extends GetxController {
       await DataBaseHelper().createDataBaseTable(db: database!);
       await InstrumentsDatabaseHelper().openDataBase();
 
-      await InstrumentsDatabaseHelper().createTable();
+      await InstrumentsDatabaseHelper().createOrUpdateTable();
       // await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
 
       loginData = await getLoginData();

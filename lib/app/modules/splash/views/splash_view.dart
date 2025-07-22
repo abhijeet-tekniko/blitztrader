@@ -4,8 +4,7 @@ import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 import '../../../../Utility/ColorConstants.dart';
-import '../../../../Utility/Constants.dart';
-import '../../../../Utility/ImageConstants.dart';
+ import '../../../../Utility/ImageConstants.dart';
 import '../controllers/splash_controller.dart';
 
 class SplashView extends GetView<SplashController> {
@@ -21,11 +20,8 @@ class SplashView extends GetView<SplashController> {
           body: Stack(
             alignment: Alignment.center,
             children: [
-              Image.asset(
-                ImageConstants.splashBackground,
-                fit: BoxFit.fill,
-                width: double.infinity,
-              ),
+             // Container(color:Color(0xFFF9E5B2),),
+             Container(color:Color(0xFFfff9e4),),
               Center( // This will center the Column
                 child: Column(
                   spacing: 25.px,
@@ -35,20 +31,20 @@ class SplashView extends GetView<SplashController> {
                     Image.asset(
                       ImageConstants.appIcon,
                       fit: BoxFit.fill,
-                      height: 110.px,
-                      width: 110.px,
+                      height: 200.px,
+                      width: 200.px,
                     ),
-
-                    Text(
-                      Constants.appName,
-                      style: Theme
-                          .of(context)
-                          .textTheme
-                          .titleLarge
-                          ?.copyWith(fontWeight: FontWeight.w700,
-                          fontSize: 32.px,
-                          color: ColorConstants.background),
-                    )
+                    //
+                    // Text(
+                    //   Constants.appName,
+                    //   style: Theme
+                    //       .of(context)
+                    //       .textTheme
+                    //       .titleLarge
+                    //       ?.copyWith(fontWeight: FontWeight.w700,
+                    //       fontSize: 32.px,
+                    //       color: ColorConstants.background),
+                    // )
                   ],
                 ),
               ),
@@ -64,7 +60,7 @@ class SplashView extends GetView<SplashController> {
                         .titleLarge
                         ?.copyWith(fontWeight: FontWeight.w600,
                         fontSize: 14.px,
-                        color: ColorConstants.background.withAlpha(45)),
+                        color: Colors.black),
                   ),
                 ),
               )

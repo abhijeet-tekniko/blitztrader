@@ -9,6 +9,10 @@ class LiveStrategiesController extends GetxController {
     super.onInit();
   }
 
+  void refreshData() {
+   }
+
+
   @override
   void onReady() {
     super.onReady();

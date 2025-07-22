@@ -245,7 +245,7 @@ class Utils {
   }
 
   static Future<void> handleApiError(dynamic error) async {
-    Utils.log(msg: '\x1B[31m❌ An unexpected error occurred: ${error.toString()}\x1B[0m');
+    Utils.log(msg: 'An unexpected error occurred: ${error.toString()} ');
 
     if (error is DioException) {
 
