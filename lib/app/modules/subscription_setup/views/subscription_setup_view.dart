@@ -7,6 +7,7 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 
 import '../../../../Utility/ColorConstants.dart';
 import '../../../../Utility/ImageConstants.dart';
+import '../../strategies_detail/views/strategies_detail_view.dart';
 import '../controllers/subscription_setup_controller.dart';
 
 class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
@@ -49,6 +50,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                 child: ListView(
                   children: [
                     Container(
+
                        color: ColorConstants.primary.withAlpha((0.05 * 255).toInt()),
                       width: double.infinity,
                       child: Column(
@@ -64,7 +66,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                           ),
                           child: Center(
                             child: Text(
-                              "BR",
+                                controller.getFirstCharacters(controller.strategyDetailData.value.strategyName ?? ""),
                               style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 fontSize: 14.px,
@@ -75,7 +77,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                         ),
                         SizedBox(height: 10.px,),
                         Text(
-                          "BankNifty Tiger",
+                          controller.strategyDetailData.value.strategyName ?? "",
                           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             fontSize: 16.px,
@@ -83,7 +85,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                           ),
                         ),
                         Text(
-                          "by Om Sharma",
+                          "by Bull8 ALGO",
                           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w500,
                             fontSize: 10.px,
@@ -92,10 +94,9 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                         ),
                         Padding(
                           padding:  EdgeInsets.all(30.px),
-                          child: Text(
-                            textAlign: TextAlign.center,
-                            "Lorem ipsum dolor sit amet, qui copiosae scaevola efficiantur ea. Nullam latine urbanitas mei ei, duo te choro saperet erroribus, evertitur adipiscing ei eos.",
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          child:  ReadMoreText(
+                            text:  controller.strategyDetailData.value.description ?? "",
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w500,
                               fontSize: 12.px,
                               color: ColorConstants.subText,
@@ -137,7 +138,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                               ),
                                 Text(
                                   textAlign: TextAlign.center,
-                                  "8,000 INR",
+                                  double.tryParse(controller.dashboardData.value?.data?.availableMargin ?? "0")?.toStringAsFixed(2) ?? "0",
                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w600,
                                     fontSize: 14.px,
@@ -195,227 +196,94 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                           ),
                         ),
 
-                        Padding(
-                          padding:  EdgeInsets.symmetric(horizontal: 30.px),
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(Radius.circular(4.px)),
-                                color: ColorConstants.background
-                            ),
-                            child: Padding(
-                              padding:  EdgeInsets.all(15.px),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                          ListView.builder(
+                            physics: NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            padding: EdgeInsets.symmetric(horizontal: 30.px),
+                            itemCount: controller.subscriptionPlans.length,
+                            itemBuilder: (context, index) {
+                              final plan = controller.subscriptionPlans[index];
+                              return Column(
                                 children: [
-                                  Row(
-                                    spacing: 8.px,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                     children: [
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "1 x",
-                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 20.px,
-                                          color: ColorConstants.primaryText,
-                                        ),
+                                  Container(
+                                    width: double.infinity,
+                                    margin: EdgeInsets.only(bottom: 10.px),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(4.px),
+                                      color: ColorConstants.background,
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(15.px),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                plan['multiplier'],
+                                                textAlign: TextAlign.center,
+                                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                  fontSize: 20.px,
+                                                  color: ColorConstants.primaryText,
+                                                ),
+                                              ),
+                                              SizedBox(width: 8.px),
+                                              Text(
+                                                "Equal",
+                                                textAlign: TextAlign.center,
+                                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                  fontSize: 14.px,
+                                                  color: ColorConstants.primaryText,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(height: 12.px),
+                                          UIKit.commonDivider(thickness: 1.2.px),
+                                          SizedBox(height: 12.px),
+                                          Text(
+                                            "Monthly Minimum Capital Required ",
+                                            textAlign: TextAlign.center,
+                                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 10.px,
+                                              color: ColorConstants.subText,
+                                            ),
+                                          ),
+                                          Text(
+                                            plan['monthlyCost'],
+                                            textAlign: TextAlign.center,
+                                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 14.px,
+                                              color: ColorConstants.primaryText,
+                                            ),
+                                          ),
+                                          SizedBox(height: 12.px),
+                                          UIKit.commonEB(
+                                            context,
+                                            onPressed: () {
+                                              controller.subscribeToStrategy(index: index);
+                                            },
+                                            text: plan['priceText'],
+                                            borderRadius: 20.px,
+                                            height: 35.px,
+                                            buttonFontSize: 14.px,
+                                          ),
+                                        ],
                                       ),
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "Equal",
-                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 14.px,
-                                          color: ColorConstants.primaryText,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 12.px,),
-                                  UIKit.commonDivider(thickness: 1.2.px,endIndent: 0,indent: 0),
-                                  SizedBox(height: 12.px,),
-                                  Text(
-                                    textAlign: TextAlign.center,
-                                    "Monthly Minimum Capital Required ",
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 10.px,
-                                      color: ColorConstants.subText,
                                     ),
                                   ),
-                                  Text(
-                                    textAlign: TextAlign.center,
-                                    "15000 INR / month",
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14.px,
-                                      color: ColorConstants.primaryText,
-                                    ),
-                                  ),
-                                  SizedBox(height: 12.px,),
-
-                                  UIKit.commonEB(context, onPressed: (){},
-                                      text: "Subscribe for 500 INR per month",
-                                      borderRadius:20.px,
-                                      height: 35.px,
-                                      buttonFontSize: 14.px)
-
                                 ],
-                              ),
-                            ),
-
+                              );
+                            },
                           ),
-                        ),
-                        SizedBox(height: 10.px,),
 
-                        Padding(
-                          padding:  EdgeInsets.symmetric(horizontal: 30.px),
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(Radius.circular(4.px)),
-                                color: ColorConstants.background
-                            ),
-                            child: Padding(
-                              padding:  EdgeInsets.all(15.px),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    spacing: 8.px,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                     children: [
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "2 x",
-                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 20.px,
-                                          color: ColorConstants.primaryText,
-                                        ),
-                                      ),
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "Equal",
-                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 14.px,
-                                          color: ColorConstants.primaryText,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 12.px,),
-                                  UIKit.commonDivider(thickness: 1.2.px,endIndent: 0,indent: 0),
-                                  SizedBox(height: 12.px,),
-                                  Text(
-                                    textAlign: TextAlign.center,
-                                    "Monthly Minimum Capital Required ",
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 10.px,
-                                      color: ColorConstants.subText,
-                                    ),
-                                  ),
-                                  Text(
-                                    textAlign: TextAlign.center,
-                                    "15000 INR / month",
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14.px,
-                                      color: ColorConstants.primaryText,
-                                    ),
-                                  ),
-                                  SizedBox(height: 12.px,),
 
-                                  UIKit.commonEB(context, onPressed: (){},
-                                      text: "Subscribe for 700 INR per month",
-                                      borderRadius:20.px,
-                                      height: 35.px,
-                                      buttonFontSize: 14.px)
-
-                                ],
-                              ),
-                            ),
-
-                          ),
-                        ), SizedBox(height: 10.px,),
-
-                        Padding(
-                          padding:  EdgeInsets.symmetric(horizontal: 30.px),
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(Radius.circular(4.px)),
-                                color: ColorConstants.background
-                            ),
-                            child: Padding(
-                              padding:  EdgeInsets.all(15.px),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    spacing: 8.px,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                     children: [
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "3 x",
-                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 20.px,
-                                          color: ColorConstants.primaryText,
-                                        ),
-                                      ),
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "Equal",
-                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 14.px,
-                                          color: ColorConstants.primaryText,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 12.px,),
-                                  UIKit.commonDivider(thickness: 1.2.px,endIndent: 0,indent: 0),
-                                  SizedBox(height: 12.px,),
-                                  Text(
-                                    textAlign: TextAlign.center,
-                                    "Monthly Minimum Capital Required ",
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 10.px,
-                                      color: ColorConstants.subText,
-                                    ),
-                                  ),
-                                  Text(
-                                    textAlign: TextAlign.center,
-                                    "15000 INR / month",
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14.px,
-                                      color: ColorConstants.primaryText,
-                                    ),
-                                  ),
-                                  SizedBox(height: 12.px,),
-
-                                  UIKit.commonEB(context, onPressed: (){},
-                                      text: "Subscribe for 900 INR per month",
-                                      borderRadius:20.px,
-                                      height: 35.px,
-                                      buttonFontSize: 14.px)
-
-                                ],
-                              ),
-                            ),
-
-                          ),
-                        ),
-                        SizedBox(height: 40.px,),
-                        Column(
+                          Column(
                           spacing: 15.px,
                           children: [
                             Text(

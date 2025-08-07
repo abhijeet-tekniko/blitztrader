@@ -5,6 +5,7 @@ import 'package:blitz_trader/Networking/Models/DashboardDataModel.dart';
 import 'package:blitz_trader/Networking/Models/LoginModel.dart';
 import 'package:blitz_trader/Networking/Models/StrategiesModel.dart';
 import 'package:blitz_trader/Networking/Models/UserEntityModel.dart';
+import 'package:blitz_trader/Networking/Models/UserLiveStrategy.dart';
 import 'package:dio/dio.dart';
 
 import '../Utility/Constants.dart';
@@ -15,7 +16,10 @@ import 'ApiParameters.dart';
 import 'Models/AddInstrumentsModel.dart';
 import 'Models/BannerDataModel.dart';
 import 'Models/BaseResponseModel.dart';
+import 'Models/GetFavouriteStrategies.dart';
 import 'Models/GetStatisticsModel.dart';
+import 'Models/GetStrategiesStatisticsModel.dart';
+import 'Models/GetTradesModel.dart';
 import 'Models/MarketWatchModel.dart';
 import 'Models/RegistrationModel.dart';
 import 'Models/StrategyDetailModal.dart';
@@ -28,7 +32,7 @@ class ApiService {
     try {
       Dio dio = await APIClient.getClient();
       Response response =
-          await dio.post(UriConstant.register, data: bodyParams);
+      await dio.post(UriConstant.register, data: bodyParams);
 
       if (await Utils.checkResponses(response: response)) {
         return RegistrationModel.fromJson(response.data);
@@ -37,8 +41,9 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e); // Custom error handling method
-      return null;
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -57,8 +62,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -69,7 +76,7 @@ class ApiService {
     try {
       Dio dio = await APIClient.getClient();
       Response response =
-          await dio.post(UriConstant.forgotPassword, data: bodyParams);
+      await dio.post(UriConstant.forgotPassword, data: bodyParams);
 
       if (await Utils.checkResponses(response: response)) {
         return BaseResponseModel.fromJson(response.data);
@@ -78,8 +85,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -90,7 +99,7 @@ class ApiService {
     try {
       Dio dio = await APIClient.getClient();
       Response response =
-          await dio.post(UriConstant.resetPassword, data: bodyParams);
+      await dio.post(UriConstant.resetPassword, data: bodyParams);
 
       if (await Utils.checkResponses(response: response)) {
         return BaseResponseModel.fromJson(response.data);
@@ -99,8 +108,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -111,7 +122,7 @@ class ApiService {
     try {
       Dio dio = await APIClient.getClient();
       Response response =
-          await dio.post(UriConstant.changePassword, data: bodyParams);
+      await dio.post(UriConstant.changePassword, data: bodyParams);
 
       if (await Utils.checkResponses(response: response)) {
         return AddInstrumentsModel.fromJson(response.data);
@@ -120,8 +131,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -132,7 +145,7 @@ class ApiService {
     try {
       Dio dio = await APIClient.getClient();
       Response response =
-          await dio.post(UriConstant.addMarketPlace, data: bodyParams);
+      await dio.post(UriConstant.addMarketPlace, data: bodyParams);
 
       if (await Utils.checkResponses(response: response)) {
         return AddInstrumentsModel.fromJson(response.data);
@@ -141,8 +154,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -161,8 +176,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -181,13 +198,15 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
   /// Handles get Instruments
-  static Future<bool> getInstrumentsApi() async {
+  static Future<bool?> getInstrumentsApi() async {
     try {
       Dio dio = await APIClient.getClient();
 
@@ -196,7 +215,7 @@ class ApiService {
       );
 
       String jsonString =
-          jsonEncode(response.data); // Convert Map to JSON string
+      jsonEncode(response.data); // Convert Map to JSON string
 
       return await Utils.saveJsonToFile(jsonString); // Save to file
 
@@ -207,8 +226,9 @@ class ApiService {
       //   return null;
       // }
     } catch (e, stackTrace) {
-      Utils.handleApiError(e);
-      return false;
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -261,8 +281,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -281,8 +303,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -303,8 +327,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -318,7 +344,7 @@ class ApiService {
 
       // Safely convert to List<int> (skip invalid entries)
       final List<int> parsedIds =
-          instrumentIds.map((id) => int.tryParse(id)).whereType<int>().toList();
+      instrumentIds.map((id) => int.tryParse(id)).whereType<int>().toList();
 
       if (parsedIds.isEmpty) {
         Utils.showToast("No valid instrument IDs provided.");
@@ -338,9 +364,10 @@ class ApiService {
             "Something went wrong while fetching market feed data.");
         return null;
       }
-    } catch (e, stack) {
-      Utils.handleApiError(e);
-      return null;
+    } catch (e) {
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -361,9 +388,11 @@ class ApiService {
             "Something went wrong while fetching market feed Historical.");
         return null;
       }
-    } catch (e, stack) {
-      Utils.handleApiError(e);
-      return null;
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -383,8 +412,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -403,8 +434,10 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
 
@@ -413,23 +446,24 @@ class ApiService {
     try {
       Dio dio = await APIClient.getClient();
 
-      Response response = await dio.get(
-        UriConstant.getEntity,
-      );
+      Response response = await dio.get(UriConstant.getEntity);
 
       if (await Utils.checkResponses(response: response)) {
         var data = UserEntityModel.fromJson(response.data);
-        await SavedData.saveString(key: Constants.clientId, value: data.data!.clientId ?? "");
-
+        await SavedData.saveString(
+            key: Constants.clientId, value: data.data!.clientId ?? "");
         return data;
       } else {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
-      return null;
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
     }
   }
+
   /// Handles get User Statistics
   static Future<GetStatisticsModel?> getStatistics() async {
     try {
@@ -448,10 +482,286 @@ class ApiService {
         return null;
       }
     } catch (e) {
-      Utils.handleApiError(e);
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+  /// Handles Get User Live Strategy
+  static Future<UserLiveStrategyModel?> getUserLiveStrategy() async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final url = UriConstant.getUserLiveStrategy;
+
+      Response response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        return UserLiveStrategyModel.fromJson(response.data);
+      } else {
+        return null;
+      }
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+
+  /// Handles Toggle Favorite Strategy
+  static Future<bool?> toggleFavorite({required String strategies}) async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final url = 'api/strategies/marketPlace/$strategies/toggleFavorite';
+
+      Response response = await dio.get(url);
+
+      return await Utils.checkResponses(response: response);
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+  /// Handles Get Favorite Strategy
+  static Future<GetFavouriteStrategies?> getFavouriteStrategies() async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final url = UriConstant.getFavouriteStrategies;
+
+      Response response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        return GetFavouriteStrategies.fromJson(response.data);
+      } else {
+        return null;
+      }
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+/*
+  /// Handles Get Strategy Position
+  static Future<Map<String, dynamic>?> getStrategiesPosition() async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final url = UriConstant.getStrategiesPosition;
+
+      Response response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        return response.data;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+*/
+
+
+  /// Subscribes to a strategy with a given name and multiplier.
+  static Future<String> subscribeToStrategy({
+    required String strategyName,
+    required int multiplier,
+  }) async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      // Replace the :strategyName with the actual strategy name and encode it
+      final encodedName = Uri.encodeComponent(strategyName);
+      final url = '/api/strategies/marketPlace/$encodedName/subscribe';
+
+      Response response = await dio.get(
+        url,
+        queryParameters: {'multipler': multiplier},
+      );
+
+      if (await Utils.checkResponses(response: response)) {
+        Utils.showToast(response.data["data"]);
+        return response.data["data"];
+      } else {
+        return response.data["error"];
+      }
+    } catch (e) {
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+      return "Something went wrong";
+    }
+  }
+
+  /// Starts or stops a strategy based on the [action] ("start" or "stop").
+  static Future<String> toggleStrategy({
+    required String strategyName,
+    required String action, // either 'start' or 'stop'
+  }) async {
+    assert(action == 'start' ||
+        action == 'stop', 'Action must be "start" or "stop"');
+
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final encodedName = Uri.encodeComponent(strategyName);
+      final url = 'api/strategies/signalStrategy/instance/$encodedName/$action';
+
+      final response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        final message = response.data["data"];
+        Utils.showToast(message);
+        return message;
+      } else {
+        return response.data["error"] ?? "Failed to $action strategy";
+      }
+    } catch (e) {
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+      return "Something went wrong while trying to $action the strategy.";
+    }
+  }
+
+  /// Handles placing Buy/Sell order
+  static Future<dynamic> placeOrderApi({
+    required Map<String, dynamic> bodyParams,
+  }) async {
+    try {
+
+      Utils.log(msg: "bodyParams::::   $bodyParams");
+      // Dio dio = await APIClient.getClient();
+      // Response response = await dio.post(
+      //   UriConstant.placeOrder, // 🔁 Replace with your actual endpoint
+      //   data: bodyParams,
+      // );
+
+      // if (await Utils.checkResponses(response: response)) {
+      //   // Optionally map to a model
+      //   return response.data;
+      // } else {
+      //   Utils.showToast("Something Went Wrong!");
+      //   return null;
+      // }
+    } catch (e) {
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
       return null;
     }
   }
+
+
+  /// Handles Get Strategies Statistics
+  static Future<GetStrategiesStatisticsModel?> getStrategiesStatistics() async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final url = UriConstant.getStrategiesStatistics;
+
+      Response response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        return GetStrategiesStatisticsModel.fromJson(response.data);
+      } else {
+        return null;
+      }
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+  /// Handles Get Trades
+  static Future<GetTradesModel?> getTrades() async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final url = UriConstant.getTrades;
+
+      Response response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        return GetTradesModel.fromJson(response.data);
+      } else {
+        return null;
+      }
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+  /// Handles Get Open Orders
+  static Future<GetTradesModel?> getOpenOrders() async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final url = UriConstant.getOpenOrders;
+
+      Response response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        return GetTradesModel.fromJson(response.data);
+      } else {
+        return null;
+      }
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+
+  /// Handles Go Flat Order Command
+  static Future<GetTradesModel?> goFlatOrderCommand({
+    required String strategyName,
+  }) async {
+    try {
+      Dio dio = await APIClient.getClient();
+
+      final encodedName = Uri.encodeComponent(strategyName);
+      final url = 'api/strategies/signalStrategy/instance/$encodedName/executeCommand/GoFlatOrderCommand';
+      Response response = await dio.get(url);
+
+      if (await Utils.checkResponses(response: response)) {
+        return GetTradesModel.fromJson(response.data);
+      } else {
+        return null;
+      }
+    } catch (e) {
+      // Only rethrow if it's Unauthorized
+      if (await Utils.handleApiError(e) is UnauthorizedException) {
+        throw UnauthorizedException();
+      }
+    }
+  }
+
+
+
 }
 
 /*
@@ -529,3 +839,7 @@ class ApiService {
 
 }
 */
+class UnauthorizedException implements Exception {
+  @override
+  String toString() => "Unauthorized Exception";
+}

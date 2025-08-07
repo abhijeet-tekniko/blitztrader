@@ -1,5 +1,3 @@
-
-
 import 'package:blitz_trader/Utility/ColorConstants.dart';
 import 'package:blitz_trader/Utility/UIKit.dart';
 import 'package:blitz_trader/Utility/Utils.dart';
@@ -14,8 +12,6 @@ import '../../../../Utility/ImageConstants.dart';
 
 import '../../../../Utility/ModalProgress.dart';
 import '../controllers/strategies_detail_controller.dart';
-
-
 
 class ReadMoreText extends StatefulWidget {
   final String text;
@@ -472,8 +468,8 @@ class StrategiesDetailView extends GetView<StrategiesDetailController> {
                 children: [
                   Container(
 
-                      height: 35.px,
-                      width: 35.px,
+                      height: 40.px,
+                      width: 40.px,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
@@ -481,9 +477,16 @@ class StrategiesDetailView extends GetView<StrategiesDetailController> {
                           width: 1.0,          // Border width
                         ),
                       ),
-                      child: Icon(Icons.favorite_border, color: ColorConstants.subText, size: 20.px)),
+                      child:   IconButton(
+                        onPressed: () {controller.toggleFavorite(strategy: controller.strategyDetailData.value.strategyName ?? "");},
+                        icon: Icon(
+                          controller.isFavourite.value ? Icons.favorite : Icons.favorite_border,
+                          color: controller.isFavourite.value ? ColorConstants.error : ColorConstants.primaryText,
+                          size: 20,
+                        ),
+                      ),),
                   SizedBox(width: 12.px),
-                  Expanded(child: UIKit.commonEB(context, onPressed: () { Get.toNamed(Routes.SUBSCRIPTION_SETUP);}, text: "SUBSCRIBE", buttonColor: Color(0xffFF3030))),
+                  Expanded(child: UIKit.commonEB(context, onPressed: () { controller.onSubscribeClick();}, text: "SUBSCRIBE", buttonColor: Color(0xffFF3030))),
                 ],
               ),
             ),

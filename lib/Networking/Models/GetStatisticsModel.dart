@@ -44,18 +44,18 @@ class Statistics {
   int? orderCount;
   int? tradeCount;
   int? previousNetPosition;
-  double? tradeBuyValue;
-  double? tradeSellValue;
-  double? tradeNetValue;
-  double? avgBuy;
-  double? avgSell;
-  double? avgNet;
-  double? exposure;
-  double? unRealized;
-  double? realized;
-  double? lastTradedPrice;
-  double? openPositionTradeValue;
-  double? turnoverValue;
+  String? tradeBuyValue;
+  String? tradeSellValue;
+  String? tradeNetValue;
+  String? avgBuy;
+  String? avgSell;
+  String? avgNet;
+  String? exposure;
+  String? unRealized;
+  String? realized;
+  String? lastTradedPrice;
+  String? openPositionTradeValue;
+  String? turnoverValue;
   int? turnoverValueOptions;
 
   Statistics(
@@ -106,18 +106,18 @@ class Statistics {
     orderCount = json['orderCount'];
     tradeCount = json['tradeCount'];
     previousNetPosition = json['previousNetPosition'];
-    tradeBuyValue = json['tradeBuyValue'];
-    tradeSellValue = json['tradeSellValue'];
-    tradeNetValue = json['tradeNetValue'];
-    avgBuy = json['avgBuy'];
-    avgSell = json['avgSell'];
-    avgNet = json['avgNet'];
-    exposure = json['exposure'];
-    unRealized = json['unRealized'];
-    realized = json['realized'];
-    lastTradedPrice = json['lastTradedPrice'];
-    openPositionTradeValue = json['openPositionTradeValue'];
-    turnoverValue = json['turnoverValue'];
+    tradeBuyValue = json['tradeBuyValue'].toString();
+    tradeSellValue = json['tradeSellValue'].toString();
+    tradeNetValue = json['tradeNetValue'].toString();
+    avgBuy = json['avgBuy'].toString();
+    avgSell = json['avgSell'].toString();
+    avgNet = json['avgNet'].toString();
+    exposure = json['exposure'].toString();
+    unRealized = json['unRealized'].toString();
+    realized = json['realized'].toString();
+    lastTradedPrice = json['lastTradedPrice'].toString();
+    openPositionTradeValue = json['openPositionTradeValue'].toString();
+    turnoverValue = json['turnoverValue'].toString();
     turnoverValueOptions = json['turnoverValueOptions'];
   }
 

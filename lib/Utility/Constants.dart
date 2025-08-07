@@ -11,6 +11,7 @@ class Constants {
   static const dashboard = "Dashboard";
   static const orders = "Orders";
   static const strategies = "Strategies";
+  static const availableMargin = "AvailableMargin";
   static const viewMore = "View more";
   static const checkSum = "CHECK_SUM";
   static const clientId = "CLIENT_ID";

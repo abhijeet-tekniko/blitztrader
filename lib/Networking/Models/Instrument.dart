@@ -50,20 +50,20 @@ class Instrument {
   });
 
   Instrument.fromJson(Map<String, dynamic> json) {
-    instrumentId = json['instrumentId'];
-    instrumentName = json['instrumentName'];
-    exchangeSegment = json['exchangeSegment'];
-    exchange = json['exchange'];
-    expiryDate = json['expiryDate'];
-    instrumentType = json['instrumentType'];
-    lotSize = json['lotSize'];
-    optionType = json['optionType'];
-    priceBandHigh = json['priceBandHigh'];
-    priceBandLow = json['priceBandLow'];
-    strikePrice = json['strikePrice'];
-    symbol = json['symbol'];
-    tickSize = json['tickSize'];
-    freezeQty = json['freezeQty'];
+    instrumentId = json['instrumentId'].toString();
+    instrumentName = json['instrumentName'].toString();
+    exchangeSegment = json['exchangeSegment'].toString();
+    exchange = json['exchange'].toString();
+    expiryDate = json['expiryDate'].toString();
+    instrumentType = json['instrumentType'].toString();
+    lotSize = json['lotSize'].toString();
+    optionType = json['optionType'].toString();
+    priceBandHigh = json['priceBandHigh'].toString();
+    priceBandLow = json['priceBandLow'].toString();
+    strikePrice = json['strikePrice'].toString();
+    symbol = json['symbol'].toString();
+    tickSize = json['tickSize'].toString();
+    freezeQty = json['freezeQty'].toString();
 
     // These fields won't come from DB, but useful when updating via WebSocket
     lastPrice = 0;

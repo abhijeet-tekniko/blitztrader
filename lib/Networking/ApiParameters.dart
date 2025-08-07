@@ -11,6 +11,7 @@ class ApiParameters {
   static const name = "name";
   static const phoneNumber = "phoneNumber";
   static const email = "email";
+  static const userId = "userId";
   static const address = "address";
   static const message = "message";
 
@@ -44,14 +45,15 @@ class UriConstant {
   static const baseUrl = "http://49.248.217.138:44346/";
   static const marketApiBaseUrl = "http://49.248.217.138:11022/";
   static const webSocketUrl = "ws://49.248.217.138:11022/md-streaming/ws";
-
+  static const transactionalWebSocketUrl = "ws://49.248.217.138:44346/ws";
   /// ===============================
   /// 🚀 BASEURL LOCAL 🚀
   /// ===============================
-  /* static const baseUrl = "http://182.70.127.254:44346/";
-  static const marketApiBaseUrl = "http://182.70.127.254:11022/";
-  static const webSocketUrl = "ws://182.70.127.254:11022/streaming/ws";
-  static const baseUrlForImage = "http://182.70.127.254:44346/uploads/";*/
+  // static const baseUrl = "http://182.70.127.254:44346/";
+  // static const marketApiBaseUrl = "http://182.70.127.254:11022/";
+  // static const webSocketUrl = "ws://182.70.127.254:11022/streaming/ws";
+  // static const baseUrlForImage = "http://182.70.127.254:44346/uploads/";
+  // static const transactionalWebSocketUrl = "ws://182.70.127.254:44346/ws";
 
   static const register = "api/authentication/register";
   static const login = "api/authentication/login";
@@ -70,8 +72,13 @@ class UriConstant {
   static const getBanner = "api/entity/banners";
   static const getEntity = "api/entity";
   static const getStatistics = "api/instrument/statistics/client";
-
-
+  static const getUserLiveStrategy = "api/strategies/signalStrategy/instances";
+  static const getFavouriteStrategies = "api/strategies/marketPlace/favorites";
+  static const getStrategiesPosition = "api/strategies/signalStrategy/instances/position";
+  static const placeOrder = "api/order/placeOrder";
+  static const getStrategiesStatistics = "api/strategies/statistics";
+  static const getTrades = "api/order/trades";
+  static const getOpenOrders = "api/order/openOrders";
 
   /// ===============================
   /// 🚀 Market Feed 🚀
@@ -80,11 +87,6 @@ class UriConstant {
   static const getMarketFeedHistorical = "md-api/marketfeed/historical";
 }
 
-
-
 // if netPosition is positive than multiply netPosition * avgBuy  --> Show in Investment
 //  netPosition * lastTradedPrice From Socket  --> Show in Current Value
 // Current Value - Investment  --> Show in Profit (P&L)
-
-
-

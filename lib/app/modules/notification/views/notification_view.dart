@@ -110,7 +110,7 @@ class NotificationView extends GetView<NotificationController> {
                                                 "Special Offer:",
                                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                                   fontWeight: FontWeight.w700,
-                                                  fontSize: 10.px,
+                                                  fontSize: 11.px,
                                                   color: ColorConstants.primary,
                                                 ),
                                               ),
@@ -121,7 +121,7 @@ class NotificationView extends GetView<NotificationController> {
                                                 overflow: TextOverflow.ellipsis,
                                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                                   fontWeight: FontWeight.w500,
-                                                  fontSize: 12.px,
+                                                  fontSize: 13.px,
                                                   color: ColorConstants.text,
                                                 ),
                                               ),

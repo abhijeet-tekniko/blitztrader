@@ -1,7 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
-import 'dart:convert';
+
 import 'package:blitz_trader/Utility/WebSocketService.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -35,14 +36,27 @@ class MarketWatchController extends GetxController {
   final marketWatchModal = Rxn<MarketWatchModel>();
 
   RxList<Instrument> dataList = <Instrument>[].obs;
+  var isFilter = true;
+
+// Sort A–Z
+  void sortByNameAscending() {
+    dataList
+        .sort((a, b) => a.instrumentName!.compareTo(b.instrumentName ?? ""));
+    dataList.refresh(); // Required to update UI
+  }
+
+// Sort Z–A
+  void sortByNameDescending() {
+    dataList
+        .sort((a, b) => b.instrumentName!.compareTo(a.instrumentName ?? ""));
+    dataList.refresh();
+  }
 
   final isLoading = false.obs;
   List<String> instrumentsIds = [];
 
   Future<void> getMarketFeedQuote() async {
     try {
-      isLoading.value = true;
-
       final result =
           await ApiService.getMarketFeedQuote(instrumentIds: instrumentsIds);
 
@@ -50,17 +64,16 @@ class MarketWatchController extends GetxController {
           Map<String, dynamic>.from(result?.data['data']);
 
       updateInstrumentsFromApiData(dataMap);
-
-      isLoading.value = false;
     } catch (e) {
       Utils.log(msg: "❌ Error: $e");
-      isLoading.value = false;
     }
   }
 
   Future<void> getMarketWatchApi() async {
     try {
-      isLoading.value = true;
+      if(dataList.isEmpty) {
+        isLoading.value = true;
+      }
       marketWatchModal.value = await ApiService.getMarketWatchApi();
 
       instrumentsIds = marketWatchModal.value?.data ?? [];
@@ -68,7 +81,7 @@ class MarketWatchController extends GetxController {
       dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
 
       dataList.value = await getInstrumentsByIds(instrumentsIds);
-      await getMarketFeedQuote();
+      getMarketFeedQuote();
       for (var data in dataList.value) {
         Utils.log(msg: "instrumentType::::   ${data.instrumentType}");
       }
@@ -90,6 +103,9 @@ class MarketWatchController extends GetxController {
   Future<List<Instrument>> getInstrumentsByIds(
       List<String> instrumentIds) async {
     try {
+
+      final stopwatch = Stopwatch()..start();
+
       final db = await InstrumentsDatabaseHelper().openDataBase();
       if (instrumentIds.isEmpty) return [];
 
@@ -101,6 +117,10 @@ class MarketWatchController extends GetxController {
         where: 'instrumentId IN ($placeholders)',
         whereArgs: instrumentIds,
       );
+
+
+      stopwatch.stop();
+      print('Query took: ${stopwatch.elapsedMilliseconds}ms');
 
 
       return result.map((e) => Instrument.fromJson(e)).toList();
@@ -254,7 +274,7 @@ class MarketWatchController extends GetxController {
   }
 
   void onViewTapped(int index) {
-    if (dataList.value[index].instrumentType == "Equity") {
+    if (dataList.value[index].instrumentType != "INDEX") {
       Get.toNamed(Routes.INSIDE_STOCK, arguments: [
         dataList.value[index].instrumentId,
         dataList.value[index].instrumentName,
@@ -268,5 +288,14 @@ class MarketWatchController extends GetxController {
         dataList.value[index].freezeQty,
       ]);
     }
+  }
+
+  void onFilterTap() {
+    if (isFilter) {
+      sortByNameAscending();
+    } else {
+      sortByNameDescending();
+    }
+    isFilter = !isFilter;
   }
 }

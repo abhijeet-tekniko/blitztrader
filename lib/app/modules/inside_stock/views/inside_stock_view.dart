@@ -361,13 +361,13 @@ class InsideStockView extends GetView<InsideStockController> {
                                 "Profit & Loss",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 10.px,
+                                  fontSize: 12.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),
                               Text(
-                               "RS. ${((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.stockData.value?.lTP ?? "0") ?? 0))
-                                    - ((controller.statistics.value?.netPosition ?? 0) * (controller.statistics.value?.avgBuy ?? 0))}" ,
+                               "RS. ${(((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.stockData.value?.lTP ?? "0") ?? 0))
+                                    - ((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0))).toStringAsFixed(2)}" ,
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 12.px,
@@ -381,21 +381,21 @@ class InsideStockView extends GetView<InsideStockController> {
                                 "Investment",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 10.px,
+                                  fontSize: 12.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),
                               Text(
-                                  "RS. ${(controller.statistics.value?.netPosition ?? 0) * (controller.statistics.value?.avgBuy ?? 0)}",
+                                  "RS. ${((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)).toStringAsFixed(2)}",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 12.px,
                                   color: ((controller.statistics.value?.netPosition ?? 0) *
-                                      (controller.statistics.value?.avgBuy ?? 0)) >
+                                      (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)) >
                                       0
                                       ? Colors.green
                                       : ((controller.statistics.value?.netPosition ?? 0) *
-                                      (controller.statistics.value?.avgBuy ?? 0)) <
+                                      (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)) <
                                       0
                                       ? Colors.red
                                       : ColorConstants.primaryText,
@@ -408,21 +408,21 @@ class InsideStockView extends GetView<InsideStockController> {
                                 "Current Value",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 10.px,
+                                  fontSize: 12.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),
                               Text(
-                                  "RS. ${(controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.stockData.value?.lTP ?? "0") ?? 0)}",
+                                  "RS. ${((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.stockData.value?.lTP ?? "0") ?? 0)).toStringAsFixed(2)}",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 12.px,
                                   color: ((controller.statistics.value?.netPosition ?? 0) *
-                                      (controller.statistics.value?.avgBuy ?? 0)) >
+                                      (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)) >
                                       0
                                       ? Colors.green
                                       : ((controller.statistics.value?.netPosition ?? 0) *
-                                      (controller.statistics.value?.avgBuy ?? 0)) <
+                                      (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)) <
                                       0
                                       ? Colors.red
                                       : ColorConstants.primaryText,
@@ -451,7 +451,7 @@ class InsideStockView extends GetView<InsideStockController> {
                         "Option Chain",
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w500,
-                          fontSize: 10.px,
+                          fontSize: 12.px,
                           color: ColorConstants.primary,
                         ),
                       ),
@@ -485,7 +485,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 12.px,
+                                    fontSize: 13.px,
                                     color: ColorConstants.subText,
                                   ),
                                 ),
@@ -496,7 +496,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 12.px,
+                                    fontSize: 13.px,
                                     color: ColorConstants.subText,
                                   ),
                                 ),
@@ -507,7 +507,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 12.px,
+                                    fontSize: 13.px,
                                     color: ColorConstants.subText,
                                   ),
                                 ),
@@ -518,7 +518,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 12.px,
+                                    fontSize: 13.px,
                                     color: ColorConstants.subText,
                                   ),
                                 ),
@@ -741,16 +741,16 @@ class InsideStockView extends GetView<InsideStockController> {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 12.px,
+                                        fontSize: 13.px,
                                         color: ColorConstants.subText,
                                       ),
                                     ),
                                     Text(
-                                     controller.stockData.value?.open ?? "0",
+                                      double.tryParse(controller.stockData.value?.open ?? '')?.toStringAsFixed(2) ?? '',
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 12.px,
+                                        fontSize: 13.px,
                                         color: ColorConstants.primaryText,
                                       ),
                                     ),
@@ -766,16 +766,17 @@ class InsideStockView extends GetView<InsideStockController> {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 12.px,
+                                        fontSize: 13.px,
                                         color: ColorConstants.subText,
                                       ),
                                     ),
                                     Text(
+
                                       double.tryParse(controller.stockData.value?.close ?? '')?.toStringAsFixed(2) ?? '',
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 12.px,
+                                        fontSize: 13.px,
                                         color: ColorConstants.primaryText,
                                       ),
                                     ),
@@ -796,7 +797,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                       ),
                                     ),
                                     Text(
-                                      controller.stockData.value?.high ?? "0",
+                                      double.tryParse(controller.stockData.value?.high ?? '')?.toStringAsFixed(2) ?? '',
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
@@ -821,7 +822,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                       ),
                                     ),
                                     Text(
-                                      controller.stockData.value?.low ?? "0",
+                                      double.tryParse(controller.stockData.value?.low ?? '')?.toStringAsFixed(2) ?? '',
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
@@ -1188,9 +1189,9 @@ class InsideStockView extends GetView<InsideStockController> {
           child: Row(
 
             children: [
-              Expanded(child: UIKit.commonEB(context, onPressed: () {}, text: "BUY")),
+              Expanded(child: UIKit.commonEB(context, onPressed: () {controller.onBuySellClick(isBuy:true);}, text: "BUY")),
               SizedBox(width: 32.px),
-              Expanded(child: UIKit.commonEB(context, onPressed: () {}, text: "SELL", buttonColor: Color(0xffFF3030))),
+              Expanded(child: UIKit.commonEB(context, onPressed: () {controller.onBuySellClick(isBuy:false);}, text: "SELL", buttonColor: Color(0xffFF3030))),
             ],
           ),
         ),

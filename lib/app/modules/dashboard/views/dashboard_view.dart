@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:blitz_trader/Utility/Constants.dart';
 import 'package:blitz_trader/Utility/DataBase/SavedData.dart';
 import 'package:blitz_trader/Utility/ImageConstants.dart';
@@ -28,8 +26,8 @@ class DashboardView extends GetView<DashboardController> {
       return Scaffold(
         extendBody: true,
         body:
-        // Inside the Stack of Scaffold
-        Stack(
+            // Inside the Stack of Scaffold
+            Stack(
           children: [
             // 📌 Main Content (Your App UI)
             AnimatedSwitcher(
@@ -40,9 +38,11 @@ class DashboardView extends GetView<DashboardController> {
             // 📌 Dim Background Overlay (Appears when Bottom Sheet is Open)
             if (controller.showBottomSheet.value)
               GestureDetector(
-                onTap: () => controller.showBottomSheet.value = false, // Dismiss when tapping outside
+                onTap: () => controller.showBottomSheet.value = false,
+                // Dismiss when tapping outside
                 child: Container(
-                  color: Colors.black.withOpacity(0.5), // Full-screen dim effect
+                  color: Colors.black.withOpacity(0.5),
+                  // Full-screen dim effect
                   width: double.infinity,
                   height: double.infinity,
                 ),
@@ -50,43 +50,49 @@ class DashboardView extends GetView<DashboardController> {
 
             // 📌 Animated Bottom Sheet
             AnimatedPositioned(
-              duration: Duration(milliseconds: 300), // Animation Speed
-              curve: Curves.easeInOut, // Smooth Animation
-              bottom: controller.showBottomSheet.value ? 0 : -400.px, // Slide Up or Down
+              duration: Duration(milliseconds: 300),
+              // Animation Speed
+              curve: Curves.easeInOut,
+              // Smooth Animation
+              bottom: controller.showBottomSheet.value ? 0 : -400.px,
+              // Slide Up or Down
               left: 0,
               right: 0,
               child: _bottomSheetOverlay(Get.context),
             ),
           ],
         ),
-
-
         bottomNavigationBar: Obx(() => CustomLineIndicatorBottomNavbar(
-          selectedColor: ColorConstants.primary,
-          unSelectedColor: ColorConstants.primaryText,
-          backgroundColor: ColorConstants.background,
-          currentIndex: selectedPage.value,
-          unselectedIconSize: 24.px,
-          selectedIconSize: 24.px,
-          selectedFontSize: 12.px,
-          unselectedFontSize: 12.px,
-          onTap: (value) => controller.onItemTapped(value),
-          enableLineIndicator: false,
-          lineIndicatorWidth: 3,
-          indicatorType: IndicatorType.Top,
-          customBottomBarItems: [
-            CustomBottomBarItems(label: Constants.dashboard, icon: ImageConstants.dashboard),
-            CustomBottomBarItems(label: Constants.marketWatch, icon: ImageConstants.marketWatch),
-            CustomBottomBarItems(label: Constants.strategies, icon: ImageConstants.strategies),
-            CustomBottomBarItems(
-              label: Constants.viewMore,
-              icon: controller.showBottomSheet.value
-                  ? ImageConstants.viewMoreSelected // 🔴 Change icon dynamically
-                  : ImageConstants.viewMore,
-            ),
-          ],
-        )),
-
+              selectedColor: ColorConstants.primary,
+              unSelectedColor: ColorConstants.primaryText,
+              backgroundColor: ColorConstants.background,
+              currentIndex: selectedPage.value,
+              unselectedIconSize: 24.px,
+              selectedIconSize: 24.px,
+              selectedFontSize: 12.px,
+              unselectedFontSize: 12.px,
+              onTap: (value) => controller.onItemTapped(value),
+              enableLineIndicator: false,
+              lineIndicatorWidth: 3,
+              indicatorType: IndicatorType.Top,
+              customBottomBarItems: [
+                CustomBottomBarItems(
+                    label: Constants.dashboard, icon: ImageConstants.dashboard),
+                CustomBottomBarItems(
+                    label: Constants.marketWatch,
+                    icon: ImageConstants.marketWatch),
+                CustomBottomBarItems(
+                    label: Constants.strategies,
+                    icon: ImageConstants.strategies),
+                CustomBottomBarItems(
+                  label: Constants.viewMore,
+                  icon: controller.showBottomSheet.value
+                      ? ImageConstants
+                          .viewMoreSelected // 🔴 Change icon dynamically
+                      : ImageConstants.viewMore,
+                ),
+              ],
+            )),
       );
     });
   }
@@ -132,13 +138,14 @@ class DashboardView extends GetView<DashboardController> {
                 Text(
                   "Change Password",
                   style: Theme.of(context!).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16.px,
-                    color: ColorConstants.text,
-                    letterSpacing: 1.px,
-                  ),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16.px,
+                        color: ColorConstants.text,
+                        letterSpacing: 1.px,
+                      ),
                 ),
-                Icon(Icons.arrow_forward_ios_rounded, size: 16.0, color: Colors.black),
+                Icon(Icons.arrow_forward_ios_rounded,
+                    size: 16.0, color: Colors.black),
               ],
             ),
           ),
@@ -152,13 +159,21 @@ class DashboardView extends GetView<DashboardController> {
             child: UIKit.commonEB(
               context,
               onPressed: () async {
-                await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
-                await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
-                await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
-                await SavedData.clearAll();
-                WebSocketService().disconnect();
-                Get.offAllNamed(Routes.LOGIN);
-                controller.showBottomSheet.value = false;
+                UIKit.logoutDialog(clickOnLeftBtn: () {
+                  Get.back();
+                }, clickOnRight: () async {
+                  await DataBaseHelper().deleteDataBase(
+                      tableName: DataBaseConstant.loginDataTable);
+                  await DataBaseHelper().deleteDataBase(
+                      tableName: DataBaseConstant.instrumentsTable);
+                  await DataBaseHelper().deleteDataBase(
+                      tableName: DataBaseConstant.userDetailTable);
+                  await SavedData.clearAll();
+                  WebSocketService().disconnect();
+                  Get.back();
+                  Get.offAllNamed(Routes.LOGIN);
+                  controller.showBottomSheet.value = false;
+                });
               },
               text: "Logout",
               buttonFontSize: 16.px,

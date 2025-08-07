@@ -65,6 +65,17 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                               color: ColorConstants.subText),
                         ),
                         SizedBox(height: 40.px),
+                        CustomTextField(
+                          hintText: "Enter UserId",
+                          heading: "UserId",
+                          controller: controller.userIdController,
+                          validator: (value) {
+                            return Validator.isEmpty(value: value);
+                          },
+                          focusNode: controller.userIdFocusNode,
+                          errorText: controller.userIdError,
+                        ),
+                        SizedBox(height: 12.px),
 
                         CustomTextField(
                           hintText: "Enter email address",

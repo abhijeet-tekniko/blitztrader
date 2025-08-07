@@ -1,0 +1,9 @@
+﻿namespace StrategyFBS;
+
+table StrategyInstanceAction {
+  StrategyId:string;
+  InstanceId:string;
+  Status:int;
+}
+
+root_type StrategyInstanceAction;

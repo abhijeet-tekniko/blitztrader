@@ -5,6 +5,7 @@ import '../../../../Networking/Models/AddInstrumentsModel.dart';
 import '../../../../Networking/Models/Instrument.dart';
 import '../../../../Utility/DataBase/InstrumentsDatabaseHelper.dart';
 import '../../../../Utility/Utils.dart';
+import '../../../routes/app_pages.dart';
 import '../../market_watch/controllers/market_watch_controller.dart';
 
 class AddMarketWatchController extends GetxController {
@@ -40,7 +41,7 @@ class AddMarketWatchController extends GetxController {
       return 0; // keep original order if both same
     });
 
-    Utils.showSnackBar(message: dataList.length.toString());
+    // Utils.showSnackBar(message: dataList.length.toString());
     isLoading.value = false;
   }
 
@@ -102,5 +103,22 @@ class AddMarketWatchController extends GetxController {
 
   onWillPop() {
     Get.back();
+  }
+
+  void onViewTapped(int index) {
+    if (dataList.value[index].instrumentType != "INDEX") {
+      Get.toNamed(Routes.INSIDE_STOCK, arguments: [
+        dataList.value[index].instrumentId,
+        dataList.value[index].instrumentName,
+        dataList.value[index].exchange,
+        dataList.value[index].instrumentType,
+        dataList.value[index].exchangeSegment,
+        dataList.value[index].lotSize,
+        dataList.value[index].priceBandHigh,
+        dataList.value[index].priceBandLow,
+        dataList.value[index].tickSize,
+        dataList.value[index].freezeQty,
+      ]);
+    }
   }
 }

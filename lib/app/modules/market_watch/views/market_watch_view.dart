@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../Utility/ColorConstants.dart';
 import '../../../../Utility/ModalProgress.dart';
@@ -23,20 +24,25 @@ class MarketWatchView extends GetView<MarketWatchController> {
           appBar: UIKit.commonAppBarView(title: "Market watch" ,backgroundColor: ColorConstants.background,isSearch: true,isSearchReadOnly : true, onSearchTap: () async {
             await Get.toNamed(Routes.ADD_MARKET_WATCH, arguments: [controller.instrumentsIds?.toList()]);
             controller.onInit();
-        }
+        },
+        onFilterTap: (){controller.onFilterTap();}
           ),
           backgroundColor: ColorConstants.background,
           body: ModalProgress(
-            isLoader: controller.isLoading.value,
-            inAsyncCall: true, child: Column(
+            isLoader: false,
+            inAsyncCall: true,
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child:
                 ListView.builder(
                   shrinkWrap: true,
-                  itemCount: controller.dataList.length,
+                  itemCount: controller.isLoading.value ? 10 :controller.dataList.length,
                   itemBuilder: (context, index) {
+                    if (controller.isLoading.value) {
+                      return shimmerMarketWatchItem(); // Show shimmer
+                    }
 
                     final instrument = controller.dataList[index];
 
@@ -126,4 +132,62 @@ class MarketWatchView extends GetView<MarketWatchController> {
     });
 
 }
+
+
+  Widget shimmerMarketWatchItem() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 25.px, vertical: 12.px),
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey.shade300,
+        highlightColor: Colors.grey.shade100,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Left Column (Instrument & Exchange)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      height: 14.px,
+                      width: 100.px,
+                      color: Colors.white,
+                    ),
+                    SizedBox(height: 5.px),
+                    Container(
+                      height: 14.px,
+                      width: 60.px,
+                      color: Colors.white,
+                    ),
+                  ],
+                ),
+
+                // Right Column (Price & Change)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      height: 14.px,
+                      width: 50.px,
+                      color: Colors.white,
+                    ),
+                    SizedBox(height: 5.px),
+                    Container(
+                      height: 14.px,
+                      width: 70.px,
+                      color: Colors.white,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: 12.px),
+            Divider(thickness: 1.px),
+          ],
+        ),
+      ),
+    );
+  }
 }

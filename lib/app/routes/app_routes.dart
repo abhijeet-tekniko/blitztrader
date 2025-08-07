@@ -26,6 +26,7 @@ abstract class Routes {
   static const SUBSCRIPTION_SETUP = _Paths.SUBSCRIPTION_SETUP;
   static const NOTIFICATION = _Paths.NOTIFICATION;
   static const ADD_MARKET_WATCH = _Paths.ADD_MARKET_WATCH;
+  static const BUY_SELL = _Paths.BUY_SELL;
 }
 
 abstract class _Paths {
@@ -53,4 +54,5 @@ abstract class _Paths {
   static const SUBSCRIPTION_SETUP = '/subscription-setup';
   static const NOTIFICATION = '/notification';
   static const ADD_MARKET_WATCH = '/add-market-watch';
+  static const BUY_SELL = '/buy-sell';
 }

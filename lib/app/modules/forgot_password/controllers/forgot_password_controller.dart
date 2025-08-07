@@ -16,11 +16,26 @@ class ForgotPasswordController extends GetxController {
 
    final emailController = TextEditingController();
    final emailFocusNode = FocusNode();
-
    var emailError = "".obs;
 
 
+   final userIdController = TextEditingController();
+   final userIdFocusNode = FocusNode();
+   var userIdError = "".obs;
+
+
    bool validation() {
+
+
+     if (Validator.isEmpty(value: userIdController.text.trim()) != null) {
+       userIdError.value =
+       Validator.isEmpty(value: userIdController.text.trim())!;
+       userIdFocusNode.requestFocus();
+       return false; // Exit the function early
+     } else {
+       userIdError.value = "";
+     }
+
      if (Validator.isEmailValid(value: emailController.text.trim()) != null) {
        emailError.value = Validator.isEmpty(value: emailController.text.trim())!;
        emailFocusNode.requestFocus();
@@ -28,6 +43,7 @@ class ForgotPasswordController extends GetxController {
      }else{
        emailError.value = "";
      }
+
      return true;  // Return true if validation is successful
    }
 
@@ -63,6 +79,7 @@ class ForgotPasswordController extends GetxController {
        forgotPassModal.value = await ApiService.forgotPasswordApi(
          bodyParams: {
            ApiParameters.email: emailController.text.trim().toString(),
+           ApiParameters.userId: userIdController.text.trim().toString(),
          },
        );
 

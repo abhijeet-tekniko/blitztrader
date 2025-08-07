@@ -64,6 +64,9 @@ class DashboardController extends GetxController {
   }*/
 
   Widget navigationBarBody() {
+    Get.put(MarketWatchController());
+    Get.put(StrategiesController());
+
     switch (selectedPage.value) {
       case 0:
         return const HomeView();
@@ -72,6 +75,7 @@ class DashboardController extends GetxController {
 
       case 2:
         return const StrategiesView();
+
 
       default:
         return const SizedBox();
@@ -102,10 +106,8 @@ class DashboardController extends GetxController {
             Get.find<MarketWatchController>().onInit();
             break;
           case 2:
-            Get.lazyPut<StrategiesController>(
-              () => StrategiesController(),
-            );
-            // Get.find<StrategiesController>().onInit();
+            Get.lazyPut<StrategiesController>(() => StrategiesController(),);
+
             break;
         }
       }

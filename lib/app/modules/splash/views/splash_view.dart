@@ -21,7 +21,7 @@ class SplashView extends GetView<SplashController> {
             alignment: Alignment.center,
             children: [
              // Container(color:Color(0xFFF9E5B2),),
-             Container(color:Color(0xFFfff9e4),),
+             // Container(color:Color(0xFFfff9e4),),
               Center( // This will center the Column
                 child: Column(
                   spacing: 25.px,
@@ -31,8 +31,8 @@ class SplashView extends GetView<SplashController> {
                     Image.asset(
                       ImageConstants.appIcon,
                       fit: BoxFit.fill,
-                      height: 200.px,
-                      width: 200.px,
+                      height: 350.px,
+                      width: 350.px,
                     ),
                     //
                     // Text(
@@ -71,3 +71,16 @@ class SplashView extends GetView<SplashController> {
     });
   }
 }
+/*==============================
+TS
+  // Convert ArrayBuffer to Buffer
+  const buf = Buffer.from(arrayBuffer)
+
+  const messageCode = buf.readInt32LE(0)
+  const userId = buf.slice(4, 40).toString('utf-8').replace(/\0/g, '')
+
+  // first 40 bytes are header, rest is the message
+  const temp = new ByteBuffer(new Uint8Array(buf.subarray(40).buffer));
+
+  console.log('MessageCode:', messageCode, 'UserId:', userId)
+=============================*/

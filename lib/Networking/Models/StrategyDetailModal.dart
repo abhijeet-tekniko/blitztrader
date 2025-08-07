@@ -37,6 +37,9 @@ class StrategyDetail {
   List<SpecificParameters>? specificParameters;
   List<String>? tags;
   int? averageRating;
+  int? fees;
+  bool isFavourite = false;
+
 
   StrategyDetail(
       {this.strategyId,
@@ -52,7 +55,8 @@ class StrategyDetail {
         this.genralParameters,
         this.specificParameters,
         this.tags,
-        this.averageRating});
+        this.averageRating,
+        this.fees});
 
   StrategyDetail.fromJson(Map<String, dynamic> json) {
     strategyId = json['strategyId'];
@@ -79,6 +83,7 @@ class StrategyDetail {
     }
     tags = json['tags'].cast<String>();
     averageRating = json['averageRating'];
+    fees = json['fees'];
   }
 
   Map<String, dynamic> toJson() {
@@ -103,6 +108,7 @@ class StrategyDetail {
     }
     data['tags'] = tags;
     data['averageRating'] = averageRating;
+    data['fees'] = fees;
     return data;
   }
 }

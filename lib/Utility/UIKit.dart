@@ -206,13 +206,14 @@ class UIKit {
     CrossAxisAlignment? crossAxisAlignment,
     MainAxisAlignment? mainAxisAlignment,
     GestureTapCallback? onSearchTap,  // Tap event when TextField is readonly
+    GestureTapCallback? onFilterTap,  // Tap event when TextField is readonly
     Function(String)? onChanged,
     Color? bellColor,
     bool isNotificationDot = true,
     bool isNotificationHigh = false,
   }) {
     return PreferredSize(
-      preferredSize: Size(double.infinity, isSearch ? 135.px : 65.px),
+      preferredSize: Size(double.infinity, isSearch ? 140.px : 70.px),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
@@ -236,6 +237,7 @@ class UIKit {
               child: Column(
                 children: [
                   AppBar(
+                    toolbarHeight: 60.px,
                     automaticallyImplyLeading: false,
                     backgroundColor: Colors.transparent,
                     scrolledUnderElevation: 0,
@@ -257,7 +259,7 @@ class UIKit {
 
                         if(!isBack) Padding(
                           padding:  EdgeInsets.only(right: 8.px),
-                          child: Image.asset(ImageConstants.toolbarLogo,height: 38.px,),
+                          child: Image.asset(ImageConstants.toolbarLogo,height: 50.px,),
                         ) else SizedBox(),
                         Text(
                           title,
@@ -387,17 +389,20 @@ class UIKit {
                                   ),
                                 ),
                               ),
-                              Container(
-                                height: 35.px,
-                                width: 35.px,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: ColorConstants.bolder, // Border color
-                                    width: 1.0, // Border width
+                              GestureDetector(
+                                onTap: onFilterTap,
+                                child: Container(
+                                  height: 35.px,
+                                  width: 35.px,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: ColorConstants.bolder, // Border color
+                                      width: 1.0, // Border width
+                                    ),
                                   ),
+                                  child: Icon(Icons.filter_list, color: ColorConstants.subText, size: 24.px),
                                 ),
-                                child: Icon(Icons.filter_list, color: ColorConstants.subText, size: 24.px),
                               ),
                             ],
                           ),
@@ -1294,7 +1299,7 @@ class UIKit {
         padding: EdgeInsets.only(bottom: bottomPadding ?? 12.px),
         child: SmoothPageIndicator(
           controller: pageController,
-          count: length,
+          count: length > 0 ? length : 1,
           axisDirection: Axis.horizontal,
           effect: ExpandingDotsEffect(
             activeDotColor: ColorConstants.primary,
@@ -1365,13 +1370,10 @@ class UIKit {
                   loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
                      if (loadingProgress == null) return child;
                      return UIKit.commonShimmerViewForImage(
-                         context: context,
-                         height: height,
-                         width: width,
-                         radius: radius,
-                         backgroundColor: shimmerBackgroundColor,
-                         duration: shimmerDuration,
-                         movementColor: shimmerMovementColor,
+                       context: Get.context!,
+                       height: height,
+                       backgroundColor: Colors.grey.withOpacity(.1),
+                       radius: 12.px,
                      );
                    },
                 ),

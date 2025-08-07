@@ -1,31 +1,28 @@
 // ignore_for_file: depend_on_referenced_packages
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
- import 'package:dio/dio.dart';
+import 'package:blitz_trader/app/routes/app_pages.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart' hide Response;
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:intl/intl.dart';
- import 'package:blitz_trader/app/routes/app_pages.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../Networking/ApiParameters.dart';
+import '../Networking/APIService.dart';
 import '../Networking/StatusCodeConstant.dart';
 import 'ColorConstants.dart';
 import 'DataBase/DataBaseConstant.dart';
 import 'DataBase/DataBaseHelper.dart';
-
-import 'dart:convert';
-import 'dart:io';
-import 'package:path_provider/path_provider.dart';
-import 'package:flutter/foundation.dart';
-
 import 'DataBase/SavedData.dart'; // For logging
 
 class Utils {
@@ -188,7 +185,6 @@ class Utils {
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
   }
 
-
   ///flutter pub add intl --FOR DateFormat
   static String dateTimeToAgo(String dateTime) {
     try {
@@ -244,23 +240,18 @@ class Utils {
     return MediaQuery.of(Get.context!).padding.top;
   }
 
-  static Future<void> handleApiError(dynamic error) async {
+  static Future<Exception> handleApiError(dynamic error) async {
     Utils.log(msg: 'An unexpected error occurred: ${error.toString()} ');
 
     if (error is DioException) {
-
       if (error.type == DioExceptionType.connectionTimeout) {
         showToast("Connection timeout. Please try again.");
       } else if (error.type == DioExceptionType.sendTimeout) {
         showToast("Request timed out. Please try again.");
       } else if (error.type == DioExceptionType.receiveTimeout) {
         showToast("Server took too long to respond.");
-      }
-      else if (error.type == DioExceptionType.badResponse) {
-
-
+      } else if (error.type == DioExceptionType.badResponse) {
         int statusCode = error.response?.statusCode ?? 0;
-
 
         Map<String, dynamic>? errorData = error.response?.data;
         String? errorMessage;
@@ -268,20 +259,92 @@ class Utils {
           errorMessage = errorData?['error'];
         } catch (e) {
           errorMessage = "An unexpected error occurred";
-          Utils.log(msg:"Error: $e");
+          Utils.log(msg: "Error: $e");
         }
-
 
         if (statusCode == StatusCodeConstant.BAD_REQUEST) {
           showToast(errorMessage ?? "Something went wrong.");
         } else if (statusCode == StatusCodeConstant.UNAUTHORIZED) {
-          showToast( "Unauthorized access. Please login again.");
-          Get.offAllNamed(Routes.LOGIN);
-          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
-          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
-          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
+          await DataBaseHelper()
+              .deleteDataBase(tableName: DataBaseConstant.loginDataTable);
+          await DataBaseHelper()
+              .deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
+          await DataBaseHelper()
+              .deleteDataBase(tableName: DataBaseConstant.userDetailTable);
           await SavedData.clearAll();
-          await SavedData.clearAll();
+          int countdown = 5;
+          Timer? countdownTimer;
+
+          showDialog(
+            context: Get.context!,
+            barrierDismissible: false,
+            useSafeArea: true,
+            builder: (context) {
+              return StatefulBuilder(
+                builder: (context, setState) {
+                  // Start timer only once
+                  countdownTimer ??= Timer.periodic(const Duration(seconds: 1), (timer) {
+                    if (countdown == 1) {
+                      timer.cancel();
+                      countdownTimer = null;
+                      Get.back(); // Close dialog
+                      Get.offAllNamed(Routes.LOGIN);
+                    } else {
+                      countdown--;
+                      setState(() {});
+                    }
+                  });
+
+                  return WillPopScope(
+                    onWillPop: () async => false,
+                    child: CupertinoAlertDialog(
+                      title: Text(
+                        "Session Expired",
+                        style: Theme.of(Get.context!)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontSize: 18.px, fontWeight: FontWeight.bold),
+                      ),
+                      content: Text(
+                        // "Your session has expired.\nLogging out in $countdown seconds...",
+                        "User is logged in to different device\nLogging out here in $countdown seconds..",
+                        style: Theme.of(Get.context!)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontSize: 14.px, fontWeight: FontWeight.bold),
+                      ),
+                      actions: [
+                        CupertinoDialogAction(
+                          isDefaultAction: true,
+                          onPressed: () {
+                            countdownTimer?.cancel();
+                            countdownTimer = null;
+                            Get.back();
+                            Get.offAllNamed(Routes.LOGIN);
+                          },
+                          child: Text(
+                            "Ok",
+                            style: Theme.of(Get.context!)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: ColorConstants.primary,
+                              fontSize: 14.px,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
+          );
+
+
+          // Throw the exception to stop other API calls
+          throw UnauthorizedException();
         } else if (statusCode == StatusCodeConstant.FORBIDDEN) {
           showToast("You don’t have permission to access this resource.");
         } else if (statusCode == StatusCodeConstant.NOT_FOUND) {
@@ -309,10 +372,12 @@ class Utils {
         showToast("Something went wrong. Please try again.");
       }
     } else {
-      Utils.log(msg:"An unexpected error occurred: ${error.toString()}" );
+      Utils.log(msg: "An unexpected error occurred: ${error.toString()}");
       showToast("An unexpected error occurred: ${error.toString()}");
     }
+    return Exception();
   }
+
   static Future<bool> checkResponses({
     Response? response,
     int? statusCode,
@@ -336,8 +401,7 @@ class Utils {
           return false;
         } else if (response.statusCode == StatusCodeConstant.CREATED) {
           return false;
-        }
-         else {
+        } else {
           Utils.showToast("Server Down");
           return false;
         }
@@ -347,7 +411,8 @@ class Utils {
           // if (kDebugMode) Utils.showToast(responseMap[ApiParametersConstant.message]);
           return true;
         } else if (statusCode == StatusCodeConstant.BAD_REQUEST) {
-          Utils.showToast(errorMsg ?? "Something went wrong!", color: ColorConstants.error);
+          Utils.showToast(errorMsg ?? "Something went wrong!",
+              color: ColorConstants.error);
           // Utils.showToast("Something went wrong!");
           return false;
         } else if (statusCode == StatusCodeConstant.BAD_GATEWAY) {
@@ -359,9 +424,12 @@ class Utils {
         } else if (statusCode == StatusCodeConstant.UNAUTHORIZED) {
           Utils.showToast(errorMsg ?? "Unauthorised User.");
           Get.offAllNamed(Routes.LOGIN);
-          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.loginDataTable);
-          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
-          await DataBaseHelper().deleteDataBase(tableName: DataBaseConstant.userDetailTable);
+          await DataBaseHelper()
+              .deleteDataBase(tableName: DataBaseConstant.loginDataTable);
+          await DataBaseHelper()
+              .deleteDataBase(tableName: DataBaseConstant.instrumentsTable);
+          await DataBaseHelper()
+              .deleteDataBase(tableName: DataBaseConstant.userDetailTable);
           await SavedData.clearAll();
           await SavedData.clearAll();
 
@@ -383,12 +451,8 @@ class Utils {
     if (kDebugMode) {
       // print(msg);
       debugPrint(msg, wrapWidth: 1024); // Adjust wrapWidth as needed
-
     }
   }
-
-
-
 
   /// Retrieves the local file reference where JSON data will be stored.
   ///
@@ -438,11 +502,9 @@ class Utils {
         return "{}"; // Return empty JSON object as a fallback
       }
     } catch (e, stackTrace) {
-      debugPrint("Error reading JSON from file: $e \n $stackTrace"); // ✅ Log error
+      debugPrint(
+          "Error reading JSON from file: $e \n $stackTrace"); // ✅ Log error
       return "{}"; // Return empty JSON on failure
     }
   }
-
-
-
 }

@@ -21,7 +21,6 @@ class AddMarketWatchView extends GetView<AddMarketWatchController> {
       return WillPopScope(
         onWillPop: () => controller.onWillPop(),
         child: Scaffold(
-          resizeToAvoidBottomInset: false, // Prevents UI from shifting
 
           appBar:PreferredSize(
             preferredSize: Size(double.infinity, 70.px),
@@ -111,7 +110,7 @@ class AddMarketWatchView extends GetView<AddMarketWatchController> {
                   itemBuilder: (context, index) {
 
                     return  InkWell(
-                      onTap: () { Get.toNamed(Routes.INSIDE_STOCK);},
+                      onTap: () {controller.onViewTapped(index);},
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

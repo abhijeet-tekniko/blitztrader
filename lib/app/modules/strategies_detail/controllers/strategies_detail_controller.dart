@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../../../Networking/APIService.dart';
 import '../../../../Networking/Models/StrategyDetailModal.dart';
 import '../../../../Utility/Utils.dart';
+import '../../../routes/app_pages.dart';
 
 class StrategiesDetailController extends GetxController {
   //TODO: Implement StrategiesDetailController
@@ -14,11 +15,13 @@ class StrategiesDetailController extends GetxController {
   var strategyDetailData = Rx<StrategyDetail>(StrategyDetail());
 
   var strategyName = "";
+  var isFavourite = false.obs;
   @override
   Future<void> onInit() async {
     super.onInit();
 
     strategyName = Get.arguments[0];
+    isFavourite.value = Get.arguments[1];
 
     getStrategiesDetails();
   }
@@ -70,6 +73,25 @@ class StrategiesDetailController extends GetxController {
   @override
   void onClose() {
     super.onClose();
+  }
+
+  Future<void> toggleFavorite({required String strategy}) async {
+    try {
+
+      final result = await ApiService.toggleFavorite(strategies: strategy);
+      strategyDetailData.value.isFavourite = !strategyDetailData.value.isFavourite;
+       isFavourite.value = !isFavourite.value;
+
+
+    } catch (e) {
+      Utils.log(msg: "❌ Error: $e");
+
+    }
+  }
+
+  void onSubscribeClick() {
+
+    Get.toNamed(Routes.SUBSCRIPTION_SETUP,arguments: [strategyDetailData]);
   }
 
  }

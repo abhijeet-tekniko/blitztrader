@@ -1,0 +1,41 @@
+﻿namespace StrategyFBS;
+
+table StrategyStatisticLog {
+    StrategyId: string;
+    StrategyName: string;
+    StrategyInstanceId: string;
+    StrategyInstanceName: string;
+    ExchangeClientId: string;
+    InstrumentId: ulong;
+    IVName: string;
+    ExchangeSegment: string;
+    InstrumentName: string;
+    NonAckBuyQuantity: int;
+    NonAckSellQuantity: int;
+    OpenBuyQuantity: int;
+    OpenSellQuantity: int;
+    ShortPosition: int;
+    LongPosition: int;
+    NetPosition: int;
+    NetPositionInLot: int;
+    OrderCount: int;
+    TradeCount: int;
+    PreviousNetPosition: int;
+    TradeBuyValue: double;
+    TradeSellValue: double;
+    TradeNetValue: double;
+    AvgBuy: double;
+    AvgSell: double;
+    AvgNet: double;
+    OPBuyPrice: double;
+    OPSellPrice: double;
+    Exposure: double;
+    UnRealized: double;
+    Realized: double;
+    LastTradedPrice: double;
+    OpenPositionTradeValue: double;
+    TurnoverValue: double;
+    TurnoverValueOptions: double;
+}
+
+root_type StrategyStatisticLog;

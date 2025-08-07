@@ -15,6 +15,7 @@ import '../../../../Networking/Models/InsideStocksDataModel.dart';
 import '../../../../Utility/DataBase/SavedData.dart';
 import '../../../../Utility/Utils.dart';
 import '../../../../protos/protos/message.pb.dart';
+import '../../../routes/app_pages.dart';
 
 class ChartData {
   final DateTime x;
@@ -26,46 +27,44 @@ class ChartData {
 class CustomSfThumbShape extends SfThumbShape {
   @override
   void paint(
-      PaintingContext context,
-      Offset center, {
-        required RenderBox parentBox,
-        required RenderBox? child,
-        required SfSliderThemeData themeData,
-        SfRangeValues? currentValues,
-        dynamic currentValue,
-        required Paint? paint,
-        required Animation<double> enableAnimation,
-        required TextDirection textDirection,
-        required SfThumb? thumb,
-      }) {
+    PaintingContext context,
+    Offset center, {
+    required RenderBox parentBox,
+    required RenderBox? child,
+    required SfSliderThemeData themeData,
+    SfRangeValues? currentValues,
+    dynamic currentValue,
+    required Paint? paint,
+    required Animation<double> enableAnimation,
+    required TextDirection textDirection,
+    required SfThumb? thumb,
+  }) {
     final Canvas canvas = context.canvas;
 
     // Offset to move thumb below the bar
-    final Offset newCenter = Offset(center.dx, center.dy + 10);
+    final Offset newCenter = Offset(center.dx, center.dy + 9);
 
     if (thumb == SfThumb.start) {
       // Open → Circle shape
       final Paint circlePaint = Paint()
         ..color = Colors.grey
         ..style = PaintingStyle.fill;
-      canvas.drawCircle(newCenter, 5, circlePaint);
+      canvas.drawCircle(newCenter, 4, circlePaint);
     } else if (thumb == SfThumb.end) {
       // LTP → Square shape
-      final Rect rect = Rect.fromCenter(center: newCenter, width: 8, height: 8);
+      final Rect rect = Rect.fromCenter(center: newCenter, width: 7, height: 7);
       final Paint boxPaint = Paint()
         ..color = Colors.grey
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.4;
+        ..strokeWidth = 1;
       canvas.drawRect(rect, boxPaint);
     }
   }
 }
 
-
-
 class InsideStockController extends GetxController {
   //TODO: Implement InsideStockController
-   final isLoading = false.obs;
+  final isLoading = false.obs;
   final instrumentId = "".obs;
   final instrumentName = "".obs;
   final exchange = "".obs;
@@ -77,44 +76,32 @@ class InsideStockController extends GetxController {
   final tickSize = "".obs;
   final freezeQty = "".obs;
   RxList<ChartData> chartData = <ChartData>[].obs;
-   final RxDouble minValue = 0.0.obs;
-   final RxDouble maxValue = 0.0.obs;
-   final Rx<SfRangeValues> values = SfRangeValues(0.0, 0.0).obs;
+  final RxDouble minValue = 0.0.obs;
+  final RxDouble maxValue = 0.0.obs;
+  final Rx<SfRangeValues> values = SfRangeValues(0.0, 0.0).obs;
 
-   final RxDouble difference = 0.0.obs;
-   final Rx<Color> differenceColor = Colors.green.obs;
-   final RxString formattedDiff = '0.00'.obs;
+  final RxDouble difference = 0.0.obs;
+  final Rx<Color> differenceColor = Colors.green.obs;
+  final RxString formattedDiff = '0.00'.obs;
+  void updateRange({
+    double openPrice = 8,
+    double ltp = 1,
+    double min = 0,
+    double max = 10,
+  }) {
+    // Set range bounds
+    minValue.value = min;
+    maxValue.value = max;
 
-   void updateRange({
-     required double openPrice,
-     required double ltp,
-     double targetPercentage = 0.7,
-   }) {
-     double range = (ltp - openPrice).abs();
+    // Set openPrice and ltp as the selected range
+    values.value = SfRangeValues(openPrice, ltp);
 
-     // If openPrice and ltp are the same, use fallback
-     if (range == 0) {
-       range = 10.0;
-       openPrice -= range / 2;
-       ltp += range / 2;
-     }
-
-     double totalSliderRange = range / targetPercentage;
-
-     double middle = (openPrice + ltp) / 2;
-     double min = (middle - totalSliderRange / 2).clamp(0, double.infinity);
-     double max = min + totalSliderRange;
-
-     minValue.value = min;
-     maxValue.value = max;
-     values.value = SfRangeValues(openPrice, ltp);
-
-     final diff = ltp - openPrice;
-     difference.value = diff;
-     differenceColor.value = diff >= 0 ? Colors.green : Colors.red;
-     formattedDiff.value = diff.toStringAsFixed(2);
-   }
-
+    // Price difference logic
+    final diff = ltp - openPrice;
+    difference.value = diff;
+    differenceColor.value = diff >= 0 ? Colors.green : Colors.red;
+    formattedDiff.value = diff.toStringAsFixed(2);
+  }
 
   final count = 0.obs;
   final Rxn<InsideStocksDataModel> stockData = Rxn<InsideStocksDataModel>();
@@ -155,11 +142,26 @@ class InsideStockController extends GetxController {
     }
   }
 
+
+  Timer? _marketFeedTimer;
+
+  void startMarketFeedTimer() {
+    _marketFeedTimer?.cancel(); // cancel existing timer if any
+    getMarketFeedHistorical();
+
+    _marketFeedTimer = Timer.periodic(Duration(minutes: 1), (timer) {
+      getMarketFeedHistorical();
+    });
+  }
+
+  void stopMarketFeedTimer() {
+    _marketFeedTimer?.cancel();
+  }
+
   @override
   void onInit() {
     super.onInit();
-     updateRange(openPrice: 1427.4, ltp: 1472.0);
-
+    updateRange();
     // Ensure Get.arguments contains expected values
     if (Get.arguments == null ||
         Get.arguments is! List ||
@@ -181,7 +183,7 @@ class InsideStockController extends GetxController {
     freezeQty.value = args[9];
 
     getMarketFeedQuote();
-    getMarketFeedHistorical();
+    startMarketFeedTimer();
     getStatistics();
 
     WebSocketService().onConnect = () {
@@ -240,6 +242,8 @@ class InsideStockController extends GetxController {
   @override
   void onClose() {
     super.onClose();
+    WebSocketService().disconnect();
+    stopMarketFeedTimer();
   }
 
   void increment() => count.value++;
@@ -276,9 +280,9 @@ class InsideStockController extends GetxController {
               element.instrumentId.toString() == instrumentId.value)
           .toList();
 
-      statistics.value = filteredList?[0];
+      statistics.value = filteredList?.first;
     } catch (e) {
-      Utils.log(msg: "❌ Error: $e");
+      Utils.log(msg: "❌ Error getStatistics : $e");
     }
   }
 
@@ -296,7 +300,11 @@ class InsideStockController extends GetxController {
       final updatedModel = InsideStocksDataModel.fromJson(instrument.value);
       stockData.value = updatedModel;
 
-      updateRange(openPrice: double.tryParse(stockData.value?.open ?? "0.0") ?? 0.0, ltp: double.tryParse(stockData.value?.lTP ?? '0.0') ?? 0);
+      updateRange(
+          openPrice: double.tryParse(stockData.value?.open ?? "0.0") ?? 0.0,
+          ltp: double.tryParse(stockData.value?.lTP ?? '0.0') ?? 0,
+          min: double.tryParse(stockData.value?.low ?? "0.0") ?? 0.0,
+          max: double.tryParse(stockData.value?.high ?? "0.0") ?? 0.0);
 
       Utils.log(msg: "🎯 InsideStocksDataModel updated: $updatedModel");
     } else {
@@ -336,8 +344,28 @@ class InsideStockController extends GetxController {
     );
 
     stockData.value = updatedModel;
-    updateRange(openPrice: double.tryParse(stockData.value?.open ?? "0.0") ?? 0.0, ltp: double.tryParse(stockData.value?.lTP ?? '0.0') ?? 0);
+    updateRange(
+        openPrice: double.tryParse(stockData.value?.open ?? "0.0") ?? 0.0,
+        ltp: double.tryParse(stockData.value?.lTP ?? '0.0') ?? 0,
+        min: double.tryParse(stockData.value?.low ?? "0.0") ?? 0.0,
+        max: double.tryParse(stockData.value?.high ?? "0.0") ?? 0.0);
+  }
 
+  void onBuySellClick({required bool isBuy}) {
+     Get.toNamed(Routes.BUY_SELL, arguments: [
+       instrumentId.value,
+       instrumentName.value,
+       exchange.value,
+       instrumentType.value,
+       exchangeSegment.value,
+       lotSize.value,
+       priceBandHigh.value,
+       priceBandLow.value,
+       tickSize.value,
+       freezeQty.value,
+       stockData.value,
+       isBuy
+     ]);
   }
 }
 

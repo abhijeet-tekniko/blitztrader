@@ -42,6 +42,7 @@ class Strategies {
   Null? specificParameters;
   Null? tags;
   int? averageRating;
+  bool isFavourite = false;
 
   Strategies(
       {this.strategyId,

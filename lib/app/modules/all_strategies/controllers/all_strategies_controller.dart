@@ -58,17 +58,21 @@ class AllStrategiesController extends GetxController {
   void onInit() {
     super.onInit();
     Utils.log(msg: "Implement AllStrategiesController ::::   onInit Called");
+    refreshData();
   }
 
-  void refreshData() {
-    getAllStrategies();
+  Future<void> refreshData() async {
+    await getAllStrategies();
+    getFavouriteStrategies();
   }
 
   void increment() => count.value++;
 
   Future<void> getAllStrategies() async {
     try {
-      isLoading.value = true;
+      if(dataList.value.isEmpty) {
+        isLoading.value = true;
+      }
 
       final result = await ApiService.getAllStrategies();
 
@@ -84,7 +88,42 @@ class AllStrategiesController extends GetxController {
     }
   }
 
-  void onStrategyTapped(String? strategyName) {
-    Get.toNamed(Routes.STRATEGIES_DETAIL, arguments: [strategyName]);
+  Future<void> toggleFavorite({required String strategy}) async {
+    try {
+
+      final result = await ApiService.toggleFavorite(strategies: strategy);
+
+      dataList.value.where((element) => element.strategyName == strategy).forEach((element) {
+        element.isFavourite = !element.isFavourite;
+      });
+      dataList.refresh(); // Refresh the list to update UI if it's an observable
+
+
+    } catch (e) {
+      Utils.log(msg: "❌ Error: $e");
+
+    }
+  }
+
+  Future<void> getFavouriteStrategies() async {
+    try {
+
+      final result = await ApiService.getFavouriteStrategies();
+
+      List<String> favStrategyNames = result!.data!;
+
+      for (var element in dataList) {
+        element.isFavourite = favStrategyNames.contains(element.strategyName);
+      }
+      dataList.refresh();
+
+    } catch (e) {
+      Utils.log(msg: "❌ Error: $e");
+
+    }
+  }
+
+  void onStrategyTapped(String? strategyName, bool isFavourite) {
+    Get.toNamed(Routes.STRATEGIES_DETAIL, arguments: [strategyName,isFavourite]);
   }
 }

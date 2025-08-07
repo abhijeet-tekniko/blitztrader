@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:blitz_trader/Networking/Models/LoginModel.dart';
 import 'package:blitz_trader/Utility/Utils.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import '../../../../Networking/APIService.dart';
 import '../../../../Networking/ApiParameters.dart';
@@ -63,17 +64,18 @@ class LoginController extends GetxController {
   }
 
   Future<void> clickOnSubmit() async {
+    if (kDebugMode && userIdController.text.isEmpty){
+        userIdController.text = "jhondoe";
+        passwordController.text = "Jhon@123";
+      // userIdController.text = "nehav";
+      // passwordController.text = "Neha@1997";
+    }
+
     if (validation()) {
       loginApiTask();
     }
-    if (userIdController.text.isEmpty){
-      userIdController.text = "jhondoe";
-      passwordController.text = "Test@123";
-    }
-    // if (userIdController.text.isEmpty){
-    //   userIdController.text = "nehav";
-    //   passwordController.text = "Neha@1997";
-    // }
+
+
   }
 
   Future<void> loginApiTask() async {
@@ -93,6 +95,7 @@ class LoginController extends GetxController {
 
         SavedData.saveString(
             key: 'token', value: userDataModal.value!.data!.accessToken!);
+        Utils.log(msg: "token::::::    ${userDataModal.value!.data!.accessToken!}");
         // SavedData.saveString(
         //     key: ApiParameters.marketDataApiKey,
         //     value: userDataModal.value!.data!.marketDataApiKey!);
@@ -100,7 +103,7 @@ class LoginController extends GetxController {
             key: ApiParameters.userName,
             value: userIdController.text.trim().toString());
 
-        Utils.showToast('Login successfully');
+        // Utils.showToast('Login successfully');
         selectedPage.value = 0;
         Get.offAllNamed(Routes.DASHBOARD);
       }

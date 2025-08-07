@@ -1,0 +1,15 @@
+﻿namespace StrategyFBS;
+
+table ContainerMTMFBS
+{
+	Id: string;
+	ExchangeClientId: string;
+	Realized: double;
+	Unrealized: double;
+	UsedMargin: double;
+	AvailableMargin: double;
+	IsStrategyTag: bool;
+	IsTradeTag: bool;
+}
+
+root_type ContainerMTMFBS;

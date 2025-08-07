@@ -6,6 +6,8 @@ import '../modules/add_market_watch/bindings/add_market_watch_binding.dart';
 import '../modules/add_market_watch/views/add_market_watch_view.dart';
 import '../modules/all_strategies/bindings/all_strategies_binding.dart';
 import '../modules/all_strategies/views/all_strategies_view.dart';
+import '../modules/buy_sell/bindings/buy_sell_binding.dart';
+import '../modules/buy_sell/views/buy_sell_view.dart';
 import '../modules/change_password/bindings/change_password_binding.dart';
 import '../modules/change_password/views/change_password_view.dart';
 import '../modules/dashboard/bindings/dashboard_binding.dart';
@@ -185,6 +187,11 @@ class AppPages {
       name: _Paths.ADD_MARKET_WATCH,
       page: () => const AddMarketWatchView(),
       binding: AddMarketWatchBinding(),
+    ),
+    GetPage(
+      name: _Paths.BUY_SELL,
+      page: () => const BuySellView(),
+      binding: BuySellBinding(),
     ),
   ];
 }

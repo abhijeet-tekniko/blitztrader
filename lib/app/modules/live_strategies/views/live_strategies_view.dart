@@ -23,7 +23,7 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
               child: ListView(
 
                 children: [
-                  Padding(
+               /*   Padding(
                     padding:  EdgeInsets.all(8.px),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -58,14 +58,15 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                         ),
                       ],
                     ),
-                  ),
+                  ),*/
                   ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: 10,
+                    itemCount: controller.userLiveStrategy.length,
                     itemBuilder: (context, index) {
+                      var data = controller.userLiveStrategy.value[index];
                       return InkWell(
-                        onTap: () => Get.toNamed(Routes.STRATEGIES_INSIDE),
+                        onTap: () => Get.toNamed(Routes.STRATEGIES_INSIDE,arguments: [data.name,data.multipler]),
                         child: Padding(
                           padding: EdgeInsets.all( 8.px),
                           child: Container(
@@ -118,7 +119,7 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                       children: [
                         
                                         Text(
-                                          "NIFTY 50 Riders",
+                                          data.name ?? "",
                                           style: Theme.of(context)
                                               .textTheme
                                               .titleLarge
@@ -128,11 +129,49 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                                 color: ColorConstants.primaryText,
                                               ),
                                         ),
-                                        Icon(
-                                          Icons.more_vert,
-                                          size: 20.px,
-                                          color: ColorConstants.primaryText,
+                                        SizedBox(
+                                          height: 24.px,
+                                          width: 24.px,
+                                          child: PopupMenuButton<String>(
+                                            onSelected: (value) {
+                                              if (value == 'edit') {
+                                                controller.goFlatOrderCommand(data.name);
+                                              }
+                                            },
+                                            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                                              PopupMenuItem<String>(
+                                                value: 'edit',
+                                                child: Row(
+                                                  spacing: 6.px,
+                                                  children: [
+                                                    Icon(
+                                                      Icons.login,
+                                                      size: 20.px,
+                                                      color: ColorConstants.primaryText,
+                                                    ),
+                                                    Text(
+                                                       "GO Flat",
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .titleLarge
+                                                          ?.copyWith(
+                                                        fontWeight: FontWeight.w500,
+                                                        fontSize: 14.px,
+                                                        color: ColorConstants.primaryText,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                            icon: Icon(
+                                              Icons.more_vert,
+                                              size: 20.px,
+                                              color: ColorConstants.primaryText,
+                                            ),
+                                          ),
                                         )
+
                                       ],
                                     ),
                                     SizedBox(
@@ -161,15 +200,15 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                                     ),
                                               ),
                                               Text(
-                                                "2,453.53",
+                                                data.realizedMTM ?? "0",
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .titleLarge
                                                     ?.copyWith(
                                                       fontWeight: FontWeight.w600,
                                                       fontSize: 14.px,
-                                                      color: ColorConstants
-                                                          .green,
+                                                      color: double.tryParse(data.realizedMTM ?? "0.0")! >= 0 ?ColorConstants
+                                                          .green :ColorConstants.error,
                                                     ),
                                               ),
                                             ],
@@ -191,15 +230,15 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                                     ),
                                               ),
                                               Text(
-                                                "25000",
+                                                data.unRealizedMTM ?? "0",
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .titleLarge
                                                     ?.copyWith(
                                                       fontWeight: FontWeight.w600,
                                                       fontSize: 14.px,
-                                                      color: ColorConstants
-                                                          .error,
+                                                      color: double.tryParse(data.unRealizedMTM ?? "0.0")! >= 0 ?ColorConstants
+                                                          .green :ColorConstants.error,
                                                     ),
                                               ),
                                             ],
@@ -222,45 +261,23 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                                     ),
                                               ),
                                               Row(
-                                                spacing: 2.px,
-                                                children: [
-                                                  Container(
+                                                children: List.generate(5, (i) {
+                                                  final pnlValue = data.pnl?[i] ?? 0;
+                                                  final color = pnlValue == 0
+                                                      ? ColorConstants.text.withAlpha((0.10 * 255).toInt())
+                                                      : pnlValue > 0
+                                                      ? ColorConstants.green.withAlpha((0.10 * 255).toInt())
+                                                      : ColorConstants.error.withAlpha((0.10 * 255).toInt());
+
+                                                  return Container(
+                                                    margin: EdgeInsets.only(left: i == 0 ? 0 : 2.px),
                                                     decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.all(Radius.circular(1.px)),
-                                                      color: ColorConstants.error.withAlpha((0.10 * 255).toInt()),
+                                                      borderRadius: BorderRadius.circular(1.px),
+                                                      color: color,
                                                     ),
-                                                    padding: EdgeInsets.symmetric(horizontal: 8.px, vertical: 4.px),
-                        
-                                                  ),    Container(
-                                                    decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.all(Radius.circular(1.px)),
-                                                      color: ColorConstants.green.withAlpha((0.10 * 255).toInt()),
-                                                    ),
-                                                    padding: EdgeInsets.symmetric(horizontal: 8.px, vertical: 4.px),
-                        
-                                                  ),    Container(
-                                                    decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.all(Radius.circular(1.px)),
-                                                      color: ColorConstants.green.withAlpha((0.10 * 255).toInt()),
-                                                    ),
-                                                    padding: EdgeInsets.symmetric(horizontal: 8.px, vertical: 4.px),
-                        
-                                                  ),    Container(
-                                                    decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.all(Radius.circular(1.px)),
-                                                      color: ColorConstants.error.withAlpha((0.10 * 255).toInt()),
-                                                    ),
-                                                    padding: EdgeInsets.symmetric(horizontal: 8.px, vertical: 4.px),
-                        
-                                                  ),    Container(
-                                                    decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.all(Radius.circular(1.px)),
-                                                      color: ColorConstants.error.withAlpha((0.10 * 255).toInt()),
-                                                    ),
-                                                    padding: EdgeInsets.symmetric(horizontal: 8.px, vertical: 4.px),
-                        
-                                                  ),
-                                                ],
+                                                    padding: EdgeInsets.symmetric(horizontal: 7.px, vertical: 4.px),
+                                                  );
+                                                }),
                                               ),
                                             ],
                                           ),
@@ -279,21 +296,26 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                         Row(
                                           spacing: 12.px,
                                           children: [
-                                            Container(
-                                              height: 40.px,
-                                              width: 130.px,
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.all(Radius.circular(4.px)),
-                                                color: ColorConstants.primary,
-                                              ),
-                                              padding: EdgeInsets.symmetric(horizontal: 8.px, vertical: 4.px),
-                                              child: Center(
-                                                child: Text(
-                                                  "START",
-                                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                                    fontWeight: FontWeight.w700,
-                                                    fontSize: 14.px,
-                                                    color: Colors.white,
+                                            GestureDetector(
+                                              onTap: (){
+                                                controller.toggleStrategy(strategyName: data.name ?? "", action: data.isRunning != 0 ? "start" :"stop");
+                                              },
+                                              child: Container(
+                                                height: 40.px,
+                                                width: 130.px,
+                                                decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.px)),
+                                                  color: ColorConstants.primary,
+                                                ),
+                                                padding: EdgeInsets.symmetric(horizontal: 8.px, vertical: 4.px),
+                                                child: Center(
+                                                  child: Text(
+                                                  data.isRunning != 0 ? "START" :"STOP",
+                                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                                      fontWeight: FontWeight.w700,
+                                                      fontSize: 14.px,
+                                                      color: Colors.white,
+                                                    ),
                                                   ),
                                                 ),
                                               ),
