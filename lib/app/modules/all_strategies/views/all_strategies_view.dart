@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../Utility/ColorConstants.dart';
 import '../../../../Utility/ModalProgress.dart';
@@ -67,8 +68,11 @@ class AllStrategiesView extends GetView<AllStrategiesController> {
                 ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  itemCount: controller.dataList.length,
+                  itemCount: controller.isLoading.value ? 5 : controller.dataList.length,
                   itemBuilder: (context, index) {
+                    if (controller.isLoading.value) {
+                      return allStrategiesCardShimmerPlaceholder();
+                    }
                     final data  =  controller.dataList[index];
                     return Padding(
                       padding: EdgeInsets.all( 8.px),
@@ -336,4 +340,103 @@ class AllStrategiesView extends GetView<AllStrategiesController> {
       );
     });
   }
+
+  Widget allStrategiesCardShimmerPlaceholder() {
+    return Padding(
+      padding: EdgeInsets.all(8.px),
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey.shade300,
+        highlightColor: Colors.grey.shade100,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(4.px)),
+            border: Border.all(color: ColorConstants.bolder, width: 1.px),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha((0.05 * 255).toInt()),
+                blurRadius: 20,
+                spreadRadius: 1,
+                offset: Offset(3, 3),
+              )
+            ],
+          ),
+          child: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Colors.grey.shade200,
+                  Colors.grey.shade300,
+                ],
+                begin: Alignment.bottomCenter,
+                end: Alignment.topRight,
+              ),
+              borderRadius: BorderRadius.all(Radius.circular(4.px)),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Title Row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            height: 30.px,
+                            width: 30.px,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.grey.shade400,
+                            ),
+                          ),
+                          SizedBox(width: 10.px),
+                          Container(height: 14.px, width: 100.px, color: Colors.grey.shade400),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Container(height: 20.px, width: 20.px, color: Colors.grey.shade400),
+                          SizedBox(width: 8.px),
+                          Container(height: 20.px, width: 20.px, color: Colors.grey.shade400),
+                        ],
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15.px),
+                  // 3 Columns of text placeholders
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(
+                      3,
+                          (index) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(height: 12.px, width: 80.px, color: Colors.grey.shade400),
+                          SizedBox(height: 6.px),
+                          Container(height: 14.px, width: 60.px, color: Colors.grey.shade400),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 12.px),
+                  // Bottom Row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(height: 20.px, width: 80.px, color: Colors.grey.shade400),
+                      Container(height: 24.px, width: 60.px, color: Colors.grey.shade400),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
 }

@@ -23,6 +23,8 @@ class DashboardController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
+    Get.put(MarketWatchController());
+    Get.put(StrategiesController());
   }
 
   void increment() => count.value++;
@@ -64,9 +66,6 @@ class DashboardController extends GetxController {
   }*/
 
   Widget navigationBarBody() {
-    Get.put(MarketWatchController());
-    Get.put(StrategiesController());
-
     switch (selectedPage.value) {
       case 0:
         return const HomeView();

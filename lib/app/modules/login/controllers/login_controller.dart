@@ -65,10 +65,10 @@ class LoginController extends GetxController {
 
   Future<void> clickOnSubmit() async {
     if (kDebugMode && userIdController.text.isEmpty){
-        userIdController.text = "jhondoe";
-        passwordController.text = "Jhon@123";
-      // userIdController.text = "nehav";
-      // passwordController.text = "Neha@1997";
+        // userIdController.text = "jhondoe";
+        // passwordController.text = "Jhon@123";
+      userIdController.text = "nehav";
+      passwordController.text = "Neha@1997";
     }
 
     if (validation()) {

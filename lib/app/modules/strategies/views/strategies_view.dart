@@ -26,7 +26,7 @@ class StrategiesView extends GetView<StrategiesController> {
         });
 
         return WillPopScope(
-          onWillPop: () async => true,
+          onWillPop: () => controller.onWillPop(),
           child: Scaffold(
             appBar: PreferredSize(
               preferredSize: Size(double.infinity, controller.selectedTabIndex.value == 1 ? 161.px : 110.px), // Adjust height dynamically
@@ -117,18 +117,20 @@ class StrategiesView extends GetView<StrategiesController> {
                                   ),
                                 ),
                               ),
-                              Container(
-
-                                  height: 35.px,
-                                  width: 35.px,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: ColorConstants.bolder,  // Border color
-                                      width: 1.0,          // Border width
+                              GestureDetector(
+                                onTap: (){Get.find<AllStrategiesController>().onFilterTap();},
+                                child: Container(
+                                    height: 35.px,
+                                    width: 35.px,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: ColorConstants.bolder,  // Border color
+                                        width: 1.0,          // Border width
+                                      ),
                                     ),
-                                  ),
-                                  child: Icon(Icons.filter_list, color: ColorConstants.subText, size: 24.px)),
+                                    child: Icon(Icons.filter_list, color: ColorConstants.subText, size: 24.px)),
+                              ),
                             ],
                           ),
 

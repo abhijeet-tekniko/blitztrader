@@ -19,6 +19,7 @@ import '../../../../Utility/Utils.dart';
 import '../../../../main.dart';
 import '../../../../protos/protos/message.pb.dart';
 import '../../../routes/app_pages.dart';
+import '../../home/controllers/home_controller.dart';
 
 class Debouncer {
   final int milliseconds;
@@ -78,13 +79,16 @@ class MarketWatchController extends GetxController {
 
       instrumentsIds = marketWatchModal.value?.data ?? [];
 
-      dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
+      if(ALL_DATA.isEmpty) {
+        ALL_DATA.value = await InstrumentsDatabaseHelper().getAllInstruments();
+        dataList.value = await getInstrumentsByIds(instrumentsIds);
+      }else{
+        dataList.value = ALL_DATA.where((e) => instrumentsIds.contains(e.instrumentId)).toList();
 
-      dataList.value = await getInstrumentsByIds(instrumentsIds);
-      getMarketFeedQuote();
-      for (var data in dataList.value) {
-        Utils.log(msg: "instrumentType::::   ${data.instrumentType}");
       }
+
+      getMarketFeedQuote();
+
 
       WebSocketService().disconnect();
       WebSocketService().connect(

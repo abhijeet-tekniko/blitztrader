@@ -582,6 +582,7 @@ class StrategiesInsideView extends GetView<StrategiesInsideController> {
                                               ),
                                             ],
                                           ),
+                                          if(controller.selectedTabIndex.value == 2)
                                           Text(
                                             "-3.44 ( -1.03%)",
                                             style: Theme.of(context).textTheme.titleLarge?.copyWith(

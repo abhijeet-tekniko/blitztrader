@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:blitz_trader/app/modules/live_strategies/controllers/live_strategies_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
+import '../../../../Utility/UIKit.dart';
 import '../../../../Utility/Utils.dart';
 import '../../all_strategies/controllers/all_strategies_controller.dart';
 int selectedStrategyTab = 0;
@@ -9,11 +13,18 @@ int selectedStrategyTab = 0;
 class StrategiesController extends GetxController with GetTickerProviderStateMixin {
   late TabController tabController;
   RxInt selectedTabIndex = 0.obs;
-
+  onWillPop() {
+    UIKit.commonIosExitAppDialog(
+      clickOnCancel: () => Get.back(),
+      clickOnExit: () {
+        Fluttertoast.cancel();
+        exit(0); /*SystemNavigator.pop()*/
+      },
+    );
+  }
   @override
   void onInit() {
     super.onInit();
-    Utils.log(msg: "onInit:::::::   StrategiesController");
 
     tabController = TabController(length: 2, vsync: this);
 

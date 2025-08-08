@@ -126,4 +126,29 @@ class AllStrategiesController extends GetxController {
   void onStrategyTapped(String? strategyName, bool isFavourite) {
     Get.toNamed(Routes.STRATEGIES_DETAIL, arguments: [strategyName,isFavourite]);
   }
+
+  var isFilter = true;
+// Sort A–Z
+  void sortByNameAscending() {
+    dataList
+        .sort((a, b) => a.strategyName!.compareTo(b.strategyName ?? ""));
+    dataList.refresh(); // Required to update UI
+  }
+
+// Sort Z–A
+  void sortByNameDescending() {
+    dataList
+        .sort((a, b) => b.strategyName!.compareTo(a.strategyName ?? ""));
+    dataList.refresh();
+  }
+  void onFilterTap() {
+    if (isFilter) {
+      sortByNameAscending();
+    } else {
+      sortByNameDescending();
+    }
+    isFilter = !isFilter;
+  }
+
+
 }

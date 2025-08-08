@@ -1,3 +1,4 @@
+import 'package:blitz_trader/app/modules/home/controllers/home_controller.dart';
 import 'package:get/get.dart';
 import '../../../../Networking/APIService.dart';
 import '../../../../Networking/ApiParameters.dart';
@@ -28,8 +29,11 @@ class AddMarketWatchController extends GetxController {
       selectedIds.clear();
       selectedIds.addAll((Get.arguments[0] as List<String>).toSet());
     }
-
-    dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
+    dataList.value = ALL_DATA;
+    if(ALL_DATA.isEmpty) {
+      ALL_DATA.value = await InstrumentsDatabaseHelper().getAllInstruments();
+      dataList.value = ALL_DATA;
+    }
     allDataList = dataList.toList(); // ✅ Copy, don't assign
 
     dataList.sort((a, b) {

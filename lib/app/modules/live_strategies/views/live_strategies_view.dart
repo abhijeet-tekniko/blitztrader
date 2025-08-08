@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../Utility/ColorConstants.dart';
 import '../../../../Utility/UIKit.dart';
@@ -62,8 +63,12 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                   ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: controller.userLiveStrategy.length,
+                    itemCount: controller.isLoading.value ? 5 : controller.userLiveStrategy.length,
                     itemBuilder: (context, index) {
+                      if (controller.isLoading.value) {
+                        return shimmerStrategyCard();
+                      }
+
                       var data = controller.userLiveStrategy.value[index];
                       return InkWell(
                         onTap: () => Get.toNamed(Routes.STRATEGIES_INSIDE,arguments: [data.name,data.multipler]),
@@ -117,7 +122,7 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       spacing: 16.px,
                                       children: [
-                        
+
                                         Text(
                                           data.name ?? "",
                                           style: Theme.of(context)
@@ -134,13 +139,13 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                           width: 24.px,
                                           child: PopupMenuButton<String>(
                                             onSelected: (value) {
-                                              if (value == 'edit') {
+                                              if (value == 'GO Flat') {
                                                 controller.goFlatOrderCommand(data.name);
                                               }
                                             },
                                             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
                                               PopupMenuItem<String>(
-                                                value: 'edit',
+                                                value: 'GO Flat',
                                                 child: Row(
                                                   spacing: 6.px,
                                                   children: [
@@ -281,14 +286,14 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
                                               ),
                                             ],
                                           ),
-                        
+
                                         ],
                                       ),
                                     ),
                                     SizedBox(
                                       height: 12.px,
                                     ),
-                        
+
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       crossAxisAlignment:CrossAxisAlignment.center,
@@ -359,4 +364,142 @@ class LiveStrategiesView extends GetView<LiveStrategiesController> {
           );
         });
   }
+
+  Widget shimmerStrategyCard() {
+    return Padding(
+      padding: EdgeInsets.all(8.px),
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey.shade300,
+        highlightColor: Colors.grey.shade100,
+        child: Container(
+          decoration: BoxDecoration(
+             borderRadius: BorderRadius.all(Radius.circular(4.px)),
+            border: Border.all(color: ColorConstants.bolder, width: 1.px),
+          ),
+          padding: EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Title row with menu icon
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    height: 16.px,
+                    width: 120.px,
+                    color: Colors.grey.shade400,
+                  ),
+                  Container(
+                    height: 24.px,
+                    width: 24.px,
+                    color: Colors.grey.shade400,
+                  ),
+                ],
+              ),
+              SizedBox(height: 15.px),
+
+              // Realized / Unrealized / Last 5 days row
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Realized MTM
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          height: 12.px,
+                          width: 80.px,
+                          color: Colors.grey.shade400,
+                        ),
+                        SizedBox(height: 6.px),
+                        Container(
+                          height: 14.px,
+                          width: 50.px,
+                          color: Colors.grey.shade400,
+                        ),
+                      ],
+                    ),
+                    SizedBox(width: 24.px),
+
+                    // Unrealized MTM
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          height: 12.px,
+                          width: 80.px,
+                          color: Colors.grey.shade400,
+                        ),
+                        SizedBox(height: 6.px),
+                        Container(
+                          height: 14.px,
+                          width: 50.px,
+                          color: Colors.grey.shade400,
+                        ),
+                      ],
+                    ),
+                    SizedBox(width: 24.px),
+
+                    // Last 5 day blocks
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          height: 12.px,
+                          width: 60.px,
+                          color: Colors.grey.shade400,
+                        ),
+                        SizedBox(height: 4.px),
+                        Row(
+                          children: List.generate(5, (i) {
+                            return Container(
+                              margin: EdgeInsets.only(left: i == 0 ? 0 : 2.px),
+                              width: 14.px,
+                              height: 8.px,
+                              color: Colors.grey.shade400,
+                            );
+                          }),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 12.px),
+
+              // Buttons row
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        height: 40.px,
+                        width: 130.px,
+                        color: Colors.grey.shade400,
+                      ),
+                      SizedBox(width: 12.px),
+                      Container(
+                        height: 20.px,
+                        width: 100.px,
+                        color: Colors.grey.shade400,
+                      ),
+                    ],
+                  ),
+                  Container(
+                    height: 20.px,
+                    width: 40.px,
+                    color: Colors.grey.shade400,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
 }

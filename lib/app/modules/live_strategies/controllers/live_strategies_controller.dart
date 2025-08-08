@@ -28,6 +28,7 @@ class LiveStrategiesController extends GetxController {
   
   
   final count = 0.obs;
+  final isLoading = true.obs;
   @override
   void onInit() {
     super.onInit();
@@ -105,11 +106,17 @@ class LiveStrategiesController extends GetxController {
 
   Future<void> getUserLiveStrategy() async {
     try {
+      if(userLiveStrategy.isEmpty) {
+        isLoading.value = true;
+      }
       final result = await ApiService.getUserLiveStrategy();
       userLiveStrategy.value = result!.data!;
       getStrategiesStatistics();
+      isLoading.value = false;
 
     } catch (e) {
+      isLoading.value = false;
+
       Utils.log(msg: "❌ Error: $e");
       // Only rethrow if it's Unauthorized
       if (e is UnauthorizedException) {
@@ -296,6 +303,7 @@ class LiveStrategiesController extends GetxController {
         );
 
         data.realized = realized.toStringAsFixed(2);
+        data.unRealized = unRealized.toStringAsFixed(2);
         data.MTM = (realized + unRealized).toStringAsFixed(2);
 
         // Update strategy level MTMs

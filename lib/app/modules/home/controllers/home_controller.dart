@@ -10,7 +10,7 @@ import 'package:blitz_trader/Networking/ApiParameters.dart';
 import 'package:blitz_trader/Networking/Models/StrategiesModel.dart';
 import 'package:blitz_trader/main.dart';
 import 'package:dio/dio.dart' as dio;
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
@@ -37,6 +37,7 @@ import '../../../../protos/protos/message.pb.dart';
 import '../../../routes/app_pages.dart';
 
 final CopyTradeID = "38480F83-84B4-477C-BB2F-9A505C91A035";
+RxList<Instrument> ALL_DATA = <Instrument>[].obs;
 
 class HomeController extends GetxController {
   final count = 0.obs;
@@ -117,7 +118,7 @@ class HomeController extends GetxController {
 
   void onWebSocketDataReceived(IndexData marketData) {
     int index = dataList.indexWhere((instrument) =>
-        instrument.instrumentId == marketData.instrumentID.toString());
+    instrument.instrumentId == marketData.instrumentID.toString());
 
     if (index != -1) {
       Instrument updatedInstrument = dataList[index];
@@ -157,43 +158,6 @@ class HomeController extends GetxController {
     dataList.refresh(); // 🔄 UI update after all
   }
 
-  Future<void> getCheckSum() async {
-    try {
-      if (instrumentsIds.isEmpty) {
-        isLoading.value = true;
-      }
-      final result = await ApiService.getCheckSum();
-
-
-      if (result['isChanged']) {
-        final newChecksum = result['newCheckSum'];
-         downloadAndExtractJson(newChecksum);
-
-        // Proceed to download
-      } else {
-        dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
-        Utils.log(
-            msg:
-                "dataList.value:::::::      ${jsonEncode(dataList[0].toJson())}");
-        await getFavouriteApi(); // Stops here if fails
-
-        isLoading.value = false;
-
-        // No need to update
-      }
-
-      /*  if (await ApiService.getCheckSum()) {
-        await downloadAndExtractJson();
-      } else {
-        dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
-      }
-*/
-     } catch (e) {
-      isLoading.value = false;
-
-      Utils.log(msg: "❌ Error: $e");
-     }
-  }
 
   Future<void> getBanner() async {
     try {
@@ -207,43 +171,6 @@ class HomeController extends GetxController {
     }
   }
 
-/*
-  Future<void> getCheckSum() async {
-    try {
-      isLoading.value = true;
-
-      final result = await ApiService.getCheckSum();
-
-      if (result['isChanged']) {
-        final newChecksum = result['newCheckSum'];
-        await downloadAndExtractJson();
-        await SavedData.saveString(key: Constants.checkSum, value: newChecksum);
-
-        // Proceed to download
-      } else {
-        dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
-        Utils.log(
-            msg:
-                "dataList.value:::::::      ${jsonEncode(dataList[0].toJson())}");
-
-        // No need to update
-      }
-
-      */
-/*  if (await ApiService.getCheckSum()) {
-        await downloadAndExtractJson();
-      } else {
-        dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
-      }
-*/ /*
-
-      isLoading.value = false;
-    } catch (e) {
-      Utils.log(msg: "❌ Error: $e");
-      isLoading.value = false;
-    }
-  }
-*/
 
   String getFirstCharacters(String input) {
     List<String> words = input.trim().split(' ');
@@ -271,20 +198,22 @@ class HomeController extends GetxController {
   Future<void> getMarketFeedQuote() async {
     try {
       final result =
-          await ApiService.getMarketFeedQuote(instrumentIds: instrumentsIds);
+      await ApiService.getMarketFeedQuote(instrumentIds: instrumentsIds);
 
       final Map<String, dynamic> dataMap =
-          Map<String, dynamic>.from(result?.data['data']);
+      Map<String, dynamic>.from(result?.data['data']);
 
       updateInstrumentsFromApiData(dataMap);
     } catch (e) {
       Utils.log(msg: "❌ Error: $e");
-     }
+    }
   }
 
   Future<void> getTopStrategies() async {
     try {
-      isTopStrategiesLoading.value = true;
+      if(topStrategies.isEmpty) {
+        isTopStrategiesLoading.value = true;
+      }
       final result = await ApiService.getTopStrategies();
       topStrategies.value = result!.data!;
       isTopStrategiesLoading.value = false;
@@ -300,7 +229,9 @@ class HomeController extends GetxController {
   }
   Future<void> getUserLiveStrategy() async {
     try {
-      isUserStrategiesLoading.value = true;
+      if(userLiveStrategy.isEmpty) {
+        isUserStrategiesLoading.value = true;
+      }
       final result = await ApiService.getUserLiveStrategy();
       userLiveStrategy.value = result!.data!;
 
@@ -319,30 +250,103 @@ class HomeController extends GetxController {
     }
   }
 
+  Future<void> getCheckSum() async {
+    try {
+      if (instrumentsIds.isEmpty) isLoading.value = true;
+
+      final result = await ApiService.getCheckSum();
+
+      if (result['isChanged']) {
+      // if (true) {
+        final newChecksum = result['newCheckSum'];
+        downloadAndExtractJson(newChecksum); // ✅ Await here
+      } else {
+        ALL_DATA.value = await InstrumentsDatabaseHelper().getAllInstruments();
+        getFavouriteApi(); // ✅ Only once and awaited
+      }
+
+    } catch (e) {
+      isLoading.value = false;
+      Utils.log(msg: "❌ Error: $e");
+    }
+  }
+
+  Future<void> downloadAndExtractJson(String newChecksum) async {
+    try {
+      Utils.log(msg: "⏳ Starting download...");
+
+      // Paths
+      Directory appDocDir = await getApplicationDocumentsDirectory();
+      String gzFilePath = "${appDocDir.path}/instruments.gz";
+
+      // Download
+      dio.Dio httpClient = dio.Dio();
+      await httpClient.download(
+        "${UriConstant.baseUrl}api/instruments/gz/download",
+        gzFilePath,
+        onReceiveProgress: (received, total) {
+          Utils.log(
+              msg:
+              "⬇️ Download Progress: ${(received / total * 100).toStringAsFixed(2)}%");
+        },
+      );
+
+      // Read and decompress
+      File gzFile = File(gzFilePath);
+      if (!gzFile.existsSync()) return;
+
+      List<int> decompressedBytes = GZipDecoder().decodeBytes(await gzFile.readAsBytes());
+      String jsonString = utf8.decode(decompressedBytes);
+
+      // Parse JSON
+      List<dynamic> jsonData = jsonDecode(jsonString);
+      ALL_DATA.value = jsonData.map((e) => Instrument.fromJson(e)).toList();
+      getFavouriteApi(); // ✅ Only once
+      // Save to DB
+      await InstrumentsDatabaseHelper().insertInstrumentsBulk(jsonData);
+      await SavedData.saveString(key: Constants.checkSum, value: newChecksum);
+
+      // Now fetch favourites and filter
+      getFavouriteApi(); // ✅ Only once
+    } catch (e) {
+      Utils.log(msg: "❌ Error in downloadAndExtractJson: $e");
+    }
+  }
+
   Future<void> getFavouriteApi() async {
     try {
-      if(instrumentsIds.isEmpty) {
+      if (marketWatchModal.value == null || marketWatchModal.value!.data!.isEmpty) {
         marketWatchModal.value = await ApiService.getFavouriteApi();
       }
+
       instrumentsIds = marketWatchModal.value?.data ?? [];
 
-      dataList.value = await getInstrumentsByIds(instrumentsIds);
+      if(ALL_DATA.isEmpty){
+        dataList.value = await getInstrumentsByIds(instrumentsIds);
+      }else {
+        dataList.value = ALL_DATA
+            .where((e) => instrumentsIds.contains(e.instrumentId))
+            .toList();
+      }
+      isLoading.value = false;
+
       Utils.log(msg: "✅ Filtered Data Count: ${dataList.length}");
       getMarketFeedQuote();
 
-       WebSocketService().disconnect();
+      // ✅ WebSocket
+      WebSocketService().disconnect();
       WebSocketService().connect(
         key: SavedData.getString(key: ApiParameters.token)!,
       );
     } catch (e) {
       Utils.log(msg: "❌ Error in getFavouriteApi: $e");
 
-      // Only rethrow if it's Unauthorized
       if (e is UnauthorizedException) {
         rethrow;
       }
     }
   }
+
 
   Future<void> getDashboard() async {
     try {
@@ -494,8 +498,6 @@ class HomeController extends GetxController {
           instrumentIds: instrumentIds,
         );
 
-
-
         userLiveStrategy.refresh();
       }
     } catch (e) {
@@ -527,72 +529,6 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> downloadAndExtractJson(newChecksum) async {
-    try {
-      Utils.log(msg: "⏳ Starting download...");
-
-      // 📌 Get storage paths
-      Directory appDocDir = await getApplicationDocumentsDirectory();
-      String gzFilePath =
-          "${appDocDir.path}/instruments.gz"; // Ensure it's `.gz`
-
-      // ✅ Step 1: Download the GZ file
-      dio.Dio httpClient = dio.Dio();
-      await httpClient.download(
-        "${UriConstant.baseUrl}api/instruments/gz/download",
-        gzFilePath,
-        onReceiveProgress: (received, total) {
-          Utils.log(
-              msg:
-                  "⬇️ Download Progress: ${(received / total * 100).toStringAsFixed(2)}%");
-        },
-      );
-
-      // ✅ Step 2: Check if the file exists
-      File gzFile = File(gzFilePath);
-      if (!gzFile.existsSync()) {
-        Utils.log(msg: "❌ GZ file not found at: $gzFilePath");
-        return;
-      }
-
-      List<int> gzBytes = await gzFile.readAsBytes();
-      Utils.log(msg: "✅ GZ file size: ${gzBytes.length} bytes");
-
-      // ✅ Step 3: Decompress the GZ file
-      Utils.log(msg: "⏳ Decompressing GZ file...");
-      List<int> decompressedBytes = GZipDecoder().decodeBytes(gzBytes);
-      Utils.log(
-          msg:
-              "✅ GZ decompressed successfully. Bytes: ${decompressedBytes.length}");
-
-      // ✅ Step 4: Convert decompressed data into a string
-      String jsonString = utf8.decode(decompressedBytes);
-      Utils.log(msg: "📂 JSON extracted successfully!");
-
-      // ✅ Step 5: Parse JSON (Ensure it’s a List!)
-      List<dynamic> jsonData;
-      try {
-        jsonData = jsonDecode(jsonString);
-      } catch (e) {
-        Utils.log(msg: "❌ JSON format error: $e");
-        return;
-      }
-      Utils.log(msg: "jsonData::::   ${jsonData[0]}");
-
-      // // ✅ Step 6: Store JSON using `storeJsonData`
-      // await storeJsonData(jsonData);  // 🔥 Store JSON using the proper method
-
-      await InstrumentsDatabaseHelper().insertInstrumentsBulk(jsonData);
-      dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
-
-      await SavedData.saveString(key: Constants.checkSum, value: newChecksum);
-      await getFavouriteApi(); // Stops here if fails
-isLoading.value = false;
-// Utils.log(msg: "dataList.value:::::::      ${dataList.value}");
-    } catch (e) {
-      Utils.log(msg: "❌ Error: $e");
-    }
-  }
 
   void setUpWebSocket() {
     WebSocketService().onConnect = () {
@@ -601,6 +537,7 @@ isLoading.value = false;
           subscribe: true,
           instrumentIds: instrumentsIds,
         );
+
         final instrumentIds = userLiveStrategy
             .expand((a) => a.strategiesStatistics ?? []) // flatten all strategies from all strategies
             .map((e) => e.instrumentId)
@@ -655,7 +592,7 @@ isLoading.value = false;
           switch (protoMsg.messageCode) {
             case 1502:
               final md = protoMsg.marketDepthMessage;
-               onMarketDepthDataReceived(md); // 👈 Add this line to update UI
+              onMarketDepthDataReceived(md); // 👈 Add this line to update UI
 
               break;
 
@@ -721,6 +658,8 @@ isLoading.value = false;
 
 
         data.realized = realized.toStringAsFixed(2);
+        data.unRealized = unRealized.toStringAsFixed(2);
+
         data.MTM = (realized + unRealized).toStringAsFixed(2);
 
 
@@ -845,18 +784,18 @@ isLoading.value = false;
           break;
 
         case 10005:
-          // final obj = OutputVariableResponse(payloadBytes);
-          // Utils.log(msg:'✅ OutputVariableResponse: $obj');
+        // final obj = OutputVariableResponse(payloadBytes);
+        // Utils.log(msg:'✅ OutputVariableResponse: $obj');
           break;
 
         case 50000:
-          // final obj = StrategyLogResponse(payloadBytes);
-          // Utils.log(msg:'✅ StrategyLogResponse: $obj');
+        // final obj = StrategyLogResponse(payloadBytes);
+        // Utils.log(msg:'✅ StrategyLogResponse: $obj');
           break;
 
         case 70000:
-          // final obj = OrderLogResponse(payloadBytes);
-          // Utils.log(msg:'✅ OrderLogResponse: $obj');
+        // final obj = OrderLogResponse(payloadBytes);
+        // Utils.log(msg:'✅ OrderLogResponse: $obj');
           break;
 
         case 80000:
@@ -888,8 +827,8 @@ isLoading.value = false;
           break;
 
         case 10011:
-          // final obj = StrategyInstanceStat(payloadBytes);
-          // Utils.log(msg:'✅ StrategyInstanceStat: $obj');
+        // final obj = StrategyInstanceStat(payloadBytes);
+        // Utils.log(msg:'✅ StrategyInstanceStat: $obj');
           break;
 
         case 40010:
@@ -905,8 +844,8 @@ isLoading.value = false;
           break;
 
         case 90000:
-          // final obj = InstrumentStatisticLog(payloadBytes);
-          // Utils.log(msg:'✅ InstrumentStatisticLog: $obj');
+        // final obj = InstrumentStatisticLog(payloadBytes);
+        // Utils.log(msg:'✅ InstrumentStatisticLog: $obj');
           break;
 
         default:
@@ -916,159 +855,12 @@ isLoading.value = false;
     };
   }
 
-//
-// void readMarketWatch() async {
-//   String jsonString = await Utils.readJsonFromFile(); // Read from file
-//   Map<String, dynamic> jsonData = jsonDecode(
-//       jsonString); // Convert JSON string to Map
-//
-//   if (jsonData.containsKey("data") && jsonData["data"] is List) {
-//     List<dynamic> dataList = jsonData["data"]; // Extract the array
-//
-//     if (dataList.isNotEmpty) {
-//       this.dataList.value = dataList;
-//       Utils.log(msg: "First Item: ${dataList[0]}"); // ✅ Print first item
-//     } else {
-//       Utils.log(msg: "Data list is empty.");
-//     }
-//   } else {
-//     Utils.log(msg: "Key 'data' not found or not a list");
-//   }
-// }
-//
-//
-//
-// Future<void> getInstrumentsApiTask() async {
-//   try {
-//     isLoading.value = true;
-//
-//     // Retrieve last API call date from SavedData
-//     String lastRunDate = SavedData.getString( key: 'last_api_call') ?? '';
-//
-//     // Get today's date as a string (YYYY-MM-DD)
-//     String today = DateTime.now().toIso8601String().substring(0, 10);
-//
-//     if (lastRunDate == today) {
-//       Utils.log(msg:"✅ API already called today. Skipping request.");
-//       isLoading.value = false;
-//       readMarketWatch();
-//       return;
-//     }
-//
-//     // Call API
-//     bool isData = await ApiService.getInstrumentsApi();
-//     if (isData) {
-//       readMarketWatch();
-//     }
-//
-//     // Save today's date in SavedData
-//     await SavedData.saveString( key: 'last_api_call', value:  today);
-//
-//     isLoading.value = false;
-//   } catch (e) {
-//     Utils.log(msg:"❌ Error: $e");
-//     isLoading.value = false;
-//   }
-// }
-//
-
-// Future<void> getInstrumentsApiTask() async {
-//   try {
-//     isLoading.value = true;
-//
-//     // Retrieve last API call date from SavedData
-//     String lastRunDate = SavedData.getString(key: 'last_api_call') ?? '';
-//
-//     // Get today's date as a string (YYYY-MM-DD)
-//     String today = DateTime.now().toIso8601String().substring(0, 10);
-//
-//     if (lastRunDate == today) {
-//       Utils.log(msg: "✅ API already called today. Skipping request.");
-//       //  readExtractedJson();
-//       dataList.value = await InstrumentsDatabaseHelper().getAllInstruments();
-//       isLoading.value = false;
-//
-//       // Utils.log(msg: "dataList.value:::::::      ${dataList.value}");
-//
-//       return;
-//     }
-//
-//     downloadAndExtractJson();
-//     // Save today's date in SavedData
-//     await SavedData.saveString(key: 'last_api_call', value: today);
-//
-//     isLoading.value = false;
-//   } catch (e) {
-//     Utils.log(msg: "❌ Error: $e");
-//     isLoading.value = false;
-//   }
-// }
-
-// Future<void> storeJsonData(List<dynamic> jsonData) async {
-//   try {
-//     Utils.log(msg: "⏳ Storing JSON Data...");
-//
-//     Directory appDocDir = await getApplicationDocumentsDirectory();
-//     String extractedFilePath = "${appDocDir.path}/extracted/instruments.json";
-//
-//     File jsonFile = File(extractedFilePath);
-//     await jsonFile.create(recursive: true);
-//     await jsonFile
-//         .writeAsString(jsonEncode(jsonData)); // ✅ Ensure correct format
-//
-//     Utils.log(msg: "✅ JSON Stored Successfully: ${jsonFile.path}");
-//
-//     // 🔍 Verify if the file exists immediately
-//     if (await jsonFile.exists()) {
-//       Utils.log(msg: "✅ File exists after writing! Reading...");
-//       await readExtractedJson(); // ✅ Now read the stored JSON
-//     } else {
-//       Utils.log(msg: "❌ File not found after writing!");
-//     }
-//   } catch (e) {
-//     Utils.log(msg: "❌ Error Storing JSON: $e");
-//   }
-// }
-//
-// Future<void> readExtractedJson() async {
-//   try {
-//     // 📌 Get the correct storage path
-//     Directory appDocDir = await getApplicationDocumentsDirectory();
-//     String extractedFilePath = "${appDocDir.path}/extracted/instruments.json";
-//
-//     // ✅ Check if file exists before reading
-//     File extractedFile = File(extractedFilePath);
-//     if (!await extractedFile.exists()) {
-//       Utils.log(msg: "❌ JSON file not found at: $extractedFilePath");
-//       return;
-//     }
-//
-//     // ✅ Read JSON file
-//     Utils.log(msg: "⏳ Reading JSON file...");
-//     String jsonString = await extractedFile.readAsString();
-//
-//     // ✅ Parse JSON data (as List)
-//     List<dynamic> jsonData = jsonDecode(jsonString);
-//     Utils.log(
-//         msg: "🎉 JSON Loaded Successfully! Total Items: ${jsonData.length}");
-//
-//     // ✅ Access the first item if available
-//     if (jsonData.isNotEmpty) {
-//       // dataList.value = jsonData;
-//       Utils.log(msg: "🔹 First Item: ${jsonData[0]}");
-//     } else {
-//       Utils.log(msg: "❌ JSON List is empty!");
-//     }
-//   } catch (e) {
-//     Utils.log(msg: "❌ Error reading JSON: $e");
-//   }
-// }
 }
 
 class TransactionalWebSocketService {
   // Singleton pattern
   static final TransactionalWebSocketService _instance =
-      TransactionalWebSocketService._internal();
+  TransactionalWebSocketService._internal();
 
   factory TransactionalWebSocketService() => _instance;
 
@@ -1091,13 +883,13 @@ class TransactionalWebSocketService {
     if (_isConnected) return;
     // _url = 'ws://103.177.180.141:11022/ws?key=$key';
     _url =
-        '${UriConstant.transactionalWebSocketUrl}?access_token=$access_token';
+    '${UriConstant.transactionalWebSocketUrl}?access_token=$access_token';
     _lastUsedKey = access_token;
 
     try {
       Utils.log(
           msg:
-              "Transactional_WEB_SOCKET  ::  🌐 Trying to connect to WebSocket...");
+          "Transactional_WEB_SOCKET  ::  🌐 Trying to connect to WebSocket...");
       _channel = WebSocketChannel.connect(Uri.parse(_url!));
 
 
@@ -1112,7 +904,7 @@ class TransactionalWebSocketService {
       }
 
       _channel.stream.listen(
-        (message) {
+            (message) {
           if (message is Uint8List) {
             onMessageReceived!(message);
           } else if (message is String) {
@@ -1128,7 +920,7 @@ class TransactionalWebSocketService {
         onDone: () {
           Utils.log(
               msg:
-                  "Transactional_WEB_SOCKET  ::  🔌 WebSocket Disconnected (done)");
+              "Transactional_WEB_SOCKET  ::  🔌 WebSocket Disconnected (done)");
           _handleDisconnection();
         },
         cancelOnError: true,
@@ -1156,7 +948,7 @@ class TransactionalWebSocketService {
     if (error != null) {
       Utils.log(
           msg:
-              "Transactional_WEB_SOCKET  ::  📉 WebSocket closed due to error: $error");
+          "Transactional_WEB_SOCKET  ::  📉 WebSocket closed due to error: $error");
     }
 
     if (onDisconnect != null) {
@@ -1172,7 +964,7 @@ class TransactionalWebSocketService {
     if (_reconnectAttempts >= _maxReconnectAttempts) {
       Utils.log(
           msg:
-              "Transactional_WEB_SOCKET  ::  ❗ Max reconnect attempts ($_maxReconnectAttempts) reached. No more retries.");
+          "Transactional_WEB_SOCKET  ::  ❗ Max reconnect attempts ($_maxReconnectAttempts) reached. No more retries.");
       return;
     }
 
@@ -1180,7 +972,7 @@ class TransactionalWebSocketService {
 
     Utils.log(
         msg:
-            "Transactional_WEB_SOCKET  ::  🔁 Attempt $_reconnectAttempts of $_maxReconnectAttempts in 5 seconds...");
+        "Transactional_WEB_SOCKET  ::  🔁 Attempt $_reconnectAttempts of $_maxReconnectAttempts in 5 seconds...");
 
     _reconnectTimer = Timer(Duration(seconds: 5), () {
       if (_lastUsedKey != null && !_manuallyDisconnected) {
@@ -1200,7 +992,7 @@ class TransactionalWebSocketService {
     } else {
       Utils.log(
           msg:
-              "Transactional_WEB_SOCKET  ::  ⚠️ Not connected. Message not sent.");
+          "Transactional_WEB_SOCKET  ::  ⚠️ Not connected. Message not sent.");
     }
   }
 

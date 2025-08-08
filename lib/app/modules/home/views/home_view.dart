@@ -843,14 +843,23 @@ class HomeView extends GetView<HomeController> {
                 SizedBox(height: 2.px),
                 Row(
                   children: [
-                    Text(
-                      ((double.tryParse(data.realizedMTM ?? "0") ?? 0) + (double.tryParse(data.unRealizedMTM ?? "0") ?? 0)).toString(),
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12.px,
-                        color: double.tryParse(((double.tryParse(data.realizedMTM ?? "0") ?? 0) + (double.tryParse(data.unRealizedMTM ?? "0") ?? 0)).toString() ?? '0')! >= 0
-                            ? ColorConstants.green
-                            : ColorConstants.error,
+                    ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: 55.px),
+                      child: Text(
+                        ((double.tryParse(data.realizedMTM ?? "0") ?? 0) +
+                            (double.tryParse(data.unRealizedMTM ?? "0") ?? 0))
+                            .toString(),
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12.px,
+                          color: double.tryParse(
+                              ((double.tryParse(data.realizedMTM ?? "0") ?? 0) +
+                                  (double.tryParse(data.unRealizedMTM ?? "0") ?? 0))
+                                  .toString())! >=
+                              0
+                              ? ColorConstants.green
+                              : ColorConstants.error,
+                        ),
                       ),
                     ),
 

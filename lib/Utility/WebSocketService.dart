@@ -160,6 +160,7 @@ class WebSocketService {
     required bool subscribe,
   }) {
     if (instrumentIds.isEmpty) {
+      Utils.log(msg: "WEB_SOCKET  ::  ${instrumentIds}");
       Utils.log(msg: "WEB_SOCKET  ::  ⚠️ Cannot ${subscribe ? "subscribe" : "unsubscribe"}. instrumentIds list is empty.");
       return;
     }

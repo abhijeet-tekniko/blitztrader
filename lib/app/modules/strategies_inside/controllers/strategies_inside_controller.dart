@@ -223,6 +223,7 @@ class StrategiesInsideController extends GetxController with GetSingleTickerProv
           (instrument) => instrument.instrumentId == md.instrumentID.toString(),
     );
 
+
      if (index != -1) {
       var data = userLiveStrategyStatistics[index];
 
@@ -232,6 +233,10 @@ class StrategiesInsideController extends GetxController with GetSingleTickerProv
       final realised = getRealizedMTM(buyPosition: double.tryParse(data.longPosition ?? "0") ?? 0.0, sellPosition: double.tryParse(data.shortPosition ?? "0") ?? 0.0,  buyValue: double.tryParse(data.tradeBuyValue ?? "0") ?? 0.0, sellValue: double.tryParse(data.tradeSellValue ?? "0") ?? 0.0);
 
       final unRealised =  getUnrealizedMTM(netPosition: double.tryParse(data.netPosition ?? "0") ?? 0.0, buyValue: double.tryParse(data.tradeBuyValue ?? "0") ?? 0.0, longPosition: double.tryParse(data.longPosition ?? "0") ?? 0.0, sellValue: double.tryParse(data.tradeSellValue ?? "0") ?? 0.0, shortPosition: double.tryParse(data.shortPosition ?? "0") ?? 0.0, ltp: md.lTP);
+
+      data.realized = realised.toStringAsFixed(2);
+      data.unRealized = unRealised.toStringAsFixed(2);
+
 
       data.MTM = (realised + unRealised).toStringAsFixed(2);
       userLiveStrategyStatistics.refresh();
