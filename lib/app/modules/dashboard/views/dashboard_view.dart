@@ -62,37 +62,39 @@ class DashboardView extends GetView<DashboardController> {
             ),
           ],
         ),
-        bottomNavigationBar: Obx(() => CustomLineIndicatorBottomNavbar(
-              selectedColor: ColorConstants.primary,
-              unSelectedColor: ColorConstants.primaryText,
-              backgroundColor: ColorConstants.background,
-              currentIndex: selectedPage.value,
-              unselectedIconSize: 24.px,
-              selectedIconSize: 24.px,
-              selectedFontSize: 12.px,
-              unselectedFontSize: 12.px,
-              onTap: (value) => controller.onItemTapped(value),
-              enableLineIndicator: false,
-              lineIndicatorWidth: 3,
-              indicatorType: IndicatorType.Top,
-              customBottomBarItems: [
-                CustomBottomBarItems(
-                    label: Constants.dashboard, icon: ImageConstants.dashboard),
-                CustomBottomBarItems(
-                    label: Constants.marketWatch,
-                    icon: ImageConstants.marketWatch),
-                CustomBottomBarItems(
-                    label: Constants.strategies,
-                    icon: ImageConstants.strategies),
-                CustomBottomBarItems(
-                  label: Constants.viewMore,
-                  icon: controller.showBottomSheet.value
-                      ? ImageConstants
-                          .viewMoreSelected // 🔴 Change icon dynamically
-                      : ImageConstants.viewMore,
-                ),
-              ],
-            )),
+        bottomNavigationBar: Obx(() {
+
+          return CustomLineIndicatorBottomNavbar(
+          selectedColor: ColorConstants.primary,
+          unSelectedColor: ColorConstants.primaryText,
+          backgroundColor: ColorConstants.background,
+          currentIndex: selectedPage.value,
+          unselectedIconSize: 24.px,
+          selectedIconSize: 24.px,
+          selectedFontSize: 12.px,
+          unselectedFontSize: 12.px,
+          onTap: (value) => controller.onItemTapped(value),
+          enableLineIndicator: false,
+          lineIndicatorWidth: 3,
+          indicatorType: IndicatorType.Top,
+          customBottomBarItems: [
+            CustomBottomBarItems(
+                label: Constants.dashboard, icon: ImageConstants.dashboard),
+            CustomBottomBarItems(
+                label: Constants.marketWatch,
+                icon: ImageConstants.marketWatch),
+            CustomBottomBarItems(
+                label: Constants.strategies,
+                icon: ImageConstants.strategies),
+            CustomBottomBarItems(
+              label: Constants.viewMore,
+              icon: controller.showBottomSheet.value
+                  ? ImageConstants
+                  .viewMoreSelected // 🔴 Change icon dynamically
+                  : ImageConstants.viewMore,
+            ),
+          ],
+        );}),
       );
     });
   }

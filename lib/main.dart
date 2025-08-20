@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'Networking/Models/Instrument.dart';
 import 'Networking/Models/LoginModel.dart';
 import 'Utility/AppThemes.dart';
 import 'Utility/DataBase/DataBaseConstant.dart';
@@ -17,6 +18,8 @@ import 'Utility/Utils.dart';
 import 'app/routes/app_pages.dart';
 
 final selectedPage = 0.obs;
+RxList<Instrument> ALL_DATA = <Instrument>[].obs;
+
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

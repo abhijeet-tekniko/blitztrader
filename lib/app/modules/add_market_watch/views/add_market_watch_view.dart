@@ -110,7 +110,7 @@ class AddMarketWatchView extends GetView<AddMarketWatchController> {
                   itemBuilder: (context, index) {
 
                     return  InkWell(
-                      onTap: () {controller.onViewTapped(index);},
+                      onTap: () {/*controller.onViewTapped(index);*/},
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

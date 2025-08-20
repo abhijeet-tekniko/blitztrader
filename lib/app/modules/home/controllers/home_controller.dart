@@ -37,7 +37,6 @@ import '../../../../protos/protos/message.pb.dart';
 import '../../../routes/app_pages.dart';
 
 final CopyTradeID = "38480F83-84B4-477C-BB2F-9A505C91A035";
-RxList<Instrument> ALL_DATA = <Instrument>[].obs;
 
 class HomeController extends GetxController {
   final count = 0.obs;
@@ -92,19 +91,17 @@ class HomeController extends GetxController {
   @override
   void onClose() {
     super.onClose();
-
     WebSocketService().disconnect();
-    TransactionalWebSocketService().disconnect();
-
   }
 
 
   Future<void> loadDashboardData() async {
     try {
-      await getCheckSum(); // Stops here if fails
+      await ApiService.getEntity(); // Stops here if fails
+
 
       await Future.wait([
-        ApiService.getEntity(),
+        getCheckSum(),
         getBanner(),
         getUserLiveStrategy(),
         getTopStrategies(),
@@ -743,9 +740,8 @@ class HomeController extends GetxController {
 
   void setUpTransactionalWebSocket() {
 
-    TransactionalWebSocketService().disconnect();
-    TransactionalWebSocketService().connect(
-      access_token:
+     TransactionalWebSocketService().connect(
+      accessToken:
       SavedData.getString(key: ApiParameters.token)!.trim(),
     );
 
@@ -833,7 +829,7 @@ class HomeController extends GetxController {
 
         case 40010:
           final obj = ContainerMtmfbs(payloadBytes);
-          Utils.log(msg:'✅ ContainerMTMFBS: $obj');
+          // Utils.log(msg:'✅ ContainerMTMFBS: $obj');
           if(obj.id == obj.exchangeClientId) {
             dashboardData.value?.data?.usedMargin = obj.usedMargin.toStringAsFixed(2)  ;
             dashboardData.value?.data?.availableMargin = obj.availableMargin.toStringAsFixed(2) ;
@@ -857,6 +853,94 @@ class HomeController extends GetxController {
 
 }
 
+class TransactionalWebSocketService {
+  // Singleton pattern
+  static final TransactionalWebSocketService _instance =
+  TransactionalWebSocketService._internal();
+
+  factory TransactionalWebSocketService() => _instance;
+
+  TransactionalWebSocketService._internal();
+
+  late WebSocketChannel _channel;
+  String? _url;
+  String? _lastUsedKey;
+  bool _isConnected = false;
+  int _reconnectAttempts = 0;
+  final int _maxReconnectAttempts = 5;
+
+  Function(Uint8List message)? onMessageReceived;
+  Function()? onConnect;
+  Function()? onDisconnect;
+
+
+  void connect({required String accessToken, bool isReconnect = false}) {
+    if (_isConnected) return;
+
+    _url = '${UriConstant.transactionalWebSocketUrl}?access_token=$accessToken';
+    _lastUsedKey = accessToken;
+
+    try {
+      Utils.log(msg: "TransactionalWebSocketService:::::   🌐 Trying to connect...");
+      _channel = WebSocketChannel.connect(Uri.parse(_url!));
+      _isConnected = true;
+
+      // ✅ Reset ONLY on a fresh, successful connection (not reconnect attempt)
+      if (!isReconnect) {
+        _reconnectAttempts = 0;
+      }
+
+      Utils.log(msg: "TransactionalWebSocketService:::::   ✅ Connected to $_url");
+      onConnect?.call();
+
+      _channel.stream.listen(
+            (message) {
+          if (message is Uint8List) {
+            onMessageReceived?.call(message);
+          } else if (message is String) {
+            Utils.log(msg: "TransactionalWebSocketService:::::   Received non-binary: $message");
+          }
+        },
+        onError: (error) {
+          Utils.log(msg: "TransactionalWebSocketService:::::   ❌ Error: $error");
+          _handleDisconnection();
+        },
+        onDone: () {
+          Utils.log(msg: "TransactionalWebSocketService:::::   🔌 Disconnected");
+          _handleDisconnection();
+        },
+        cancelOnError: true,
+      );
+    } catch (e) {
+      Utils.log(msg: "TransactionalWebSocketService:::::   🚫 Exception: $e");
+      _handleDisconnection();
+    }
+  }
+
+  void _handleDisconnection({dynamic error}) {
+    _isConnected = false;
+    _channel.sink.close();
+
+    if (_reconnectAttempts < _maxReconnectAttempts) {
+      _reconnectAttempts++; // ✅ Increment here
+      _scheduleReconnect();
+    } else {
+      Utils.log(msg: "TransactionalWebSocketService:::::   ⚠️ Max reconnect attempts reached");
+    }
+  }
+
+  void _scheduleReconnect() {
+    final delay = Duration(seconds: 5);
+    Utils.log(msg: "TransactionalWebSocketService:::::   🔁 Reconnect attempt $_reconnectAttempts in ${delay.inSeconds} seconds...");
+    Future.delayed(delay, () {
+      connect(accessToken: _lastUsedKey ?? "", isReconnect: true); // ✅ Flag to prevent reset
+    });
+  }
+
+}
+
+
+/*
 class TransactionalWebSocketService {
   // Singleton pattern
   static final TransactionalWebSocketService _instance =
@@ -1018,3 +1102,4 @@ class TransactionalWebSocketService {
 
   bool get isConnected => _isConnected;
 }
+*/

@@ -365,34 +365,39 @@ class HomeView extends GetView<HomeController> {
                                      color: ColorConstants.subText,
                                    ),
                                  ),
-                                 DottedBorder(
-                                   color: ColorConstants.primary,
-                                   strokeWidth: 1.5,
-                                   dashPattern: [4, 3], // 6px dash, 3px gap
-                                   borderType: BorderType.RRect, // Rounded rectangle
-                                   radius: Radius.circular(4),
-                                   child: Padding(
-                                     padding:  EdgeInsets.only(left: 50.px,right: 50.px,top: 2.px,bottom: 2.px),
-                                     child: Row(
-                                       spacing: 6.px,
-                                       children: [
-                                         Image.asset(
-                                           colorBlendMode: BlendMode.srcIn, // Blend mode for tinting
-                                           color: ColorConstants.primary,
-                                           ImageConstants.plusCircle,
-                                           height: 14.px,
-                                           width: 14.px,
-                                         ),
-                                         Text(
-                                           "Add",
-                                           style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                                             fontWeight: FontWeight.w500,
-                                             fontSize: 12.px,
+                                 GestureDetector(
+                                   onTap: (){
+                                     selectedStrategyTab = 0;
+                                     selectedPage.value = 2;},
+                                   child: DottedBorder(
+                                     color: ColorConstants.primary,
+                                     strokeWidth: 1.5,
+                                     dashPattern: [4, 3], // 6px dash, 3px gap
+                                     borderType: BorderType.RRect, // Rounded rectangle
+                                     radius: Radius.circular(4),
+                                     child: Padding(
+                                       padding:  EdgeInsets.only(left: 50.px,right: 50.px,top: 2.px,bottom: 2.px),
+                                       child: Row(
+                                         spacing: 6.px,
+                                         children: [
+                                           Image.asset(
+                                             colorBlendMode: BlendMode.srcIn, // Blend mode for tinting
                                              color: ColorConstants.primary,
+                                             ImageConstants.plusCircle,
+                                             height: 14.px,
+                                             width: 14.px,
                                            ),
-                                         ),
+                                           Text(
+                                             "Add",
+                                             style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
+                                               fontWeight: FontWeight.w500,
+                                               fontSize: 12.px,
+                                               color: ColorConstants.primary,
+                                             ),
+                                           ),
 
-                                       ],
+                                         ],
+                                       ),
                                      ),
                                    ),
                                  ),
@@ -677,71 +682,81 @@ class HomeView extends GetView<HomeController> {
     bool isPositive = change >= 0;
 
 
-    return SizedBox(
-      width: 170.px,
-      child: Padding(
-        padding: EdgeInsets.only(left: index == 0 ? 16 : 8),
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                ColorConstants.bGF.withAlpha((0.15 * 255).toInt()), // 15% opacity
-                Color(0xff9AD9CD).withAlpha((0.15 * 255).toInt()), // 15% opacity
-              ],
-              begin: Alignment.bottomCenter,  // Start point
-              end: Alignment.topRight, // End point
-            ),
-            border: Border.all(
-              color: ColorConstants.bolder,  // Border color
-              width: 1.0,          // Border width
-            ),
-            borderRadius: BorderRadius.all(Radius.circular(8.px)),
-          ),
+    return Row(
+      children: [
+        if(index == 0)
+          SizedBox(width: 20.px,),
+        SizedBox(
+          width: 190.px,
           child: Padding(
-            padding:  EdgeInsets.only(left: 20),
-            child: Column(
-              spacing: 5.px,
-              mainAxisSize: MainAxisSize.max,  // Keep column size minimal
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  controller.dataList[index].instrumentName ?? "",
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 12.px,
-                    color: ColorConstants.primaryText,
-                  ),
-                ),
-                Text(
-                  lastPrice.toStringAsFixed(2),
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16.px,
-                    color: isPositive ? Colors.green : Colors.red,
-                  ),
-                ),
-                Text(
-                  "${change >= 0 ? "+" : ""}${change.toStringAsFixed(2)} (${changePercent.toStringAsFixed(2)}%)",
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14.px,
-                    color: ColorConstants.text,
-                  ),
-                ),
-              ],
+            padding: EdgeInsets.only(
+              right: 12.px,
             ),
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    ColorConstants.bGF.withAlpha((0.15 * 255).toInt()), // 15% opacity
+                    Color(0xff9AD9CD).withAlpha((0.15 * 255).toInt()), // 15% opacity
+                  ],
+                  begin: Alignment.bottomCenter,  // Start point
+                  end: Alignment.topRight, // End point
+                ),
+                border: Border.all(
+                  color: ColorConstants.bolder,  // Border color
+                  width: 1.0,          // Border width
+                ),
+                borderRadius: BorderRadius.all(Radius.circular(8.px)),
+              ),
+              child: Padding(
+                padding:  EdgeInsets.only(left: 20),
+                child: Column(
+                  spacing: 5.px,
+                  mainAxisSize: MainAxisSize.max,  // Keep column size minimal
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      controller.dataList[index].instrumentName ?? "",
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14.px,
+                        color: ColorConstants.primaryText,
+                      ),
+                    ),
+                    Text(
+                      lastPrice.toStringAsFixed(2),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 17.px,
+                        color: isPositive ? Colors.green : Colors.red,
+                      ),
+                    ),
+                    Text(
+                      "${change >= 0 ? "+" : ""}${change.toStringAsFixed(2)} (${changePercent.toStringAsFixed(2)}%)",
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14.px,
+                        color: ColorConstants.text,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
           ),
         ),
-
-      ),
+        if(index == controller.dataList.length - 1)
+          SizedBox(width: 20.px,)
+      ],
     );
 
   }
 
   Widget shimmerCardView({required int index}) {
     return SizedBox(
-      width: 170.px,
+      width: 190.px,
       child: Padding(
         padding: EdgeInsets.only(left: index == 0 ? 16 : 8),
         child: Shimmer.fromColors(

@@ -6,6 +6,7 @@ import '../../../../Networking/Models/AddInstrumentsModel.dart';
 import '../../../../Networking/Models/Instrument.dart';
 import '../../../../Utility/DataBase/InstrumentsDatabaseHelper.dart';
 import '../../../../Utility/Utils.dart';
+import '../../../../main.dart';
 import '../../../routes/app_pages.dart';
 import '../../market_watch/controllers/market_watch_controller.dart';
 

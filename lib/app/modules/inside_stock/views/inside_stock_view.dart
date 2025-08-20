@@ -125,6 +125,22 @@ class InsideStockView extends GetView<InsideStockController> {
         end: Alignment.topCenter,       // End at top
       );
 
+    DateFormat getDateFormatForDuration(String duration) {
+      switch (duration) {
+        case "1D":
+          return DateFormat.Hm(); // HH:mm
+        case "1W":
+          return DateFormat('MMM d, HH:mm'); // e.g., Aug 11, 14:30
+        case "1M":
+          return DateFormat('MMM d'); // e.g., Aug 11
+        case "6M":
+        case "1Y":
+          return DateFormat('d MMM yyyy'); // e.g., Aug 2025
+        default:
+          return DateFormat.Hm();
+      }
+    }
+
     return Obx(() => Scaffold(
       backgroundColor: ColorConstants.background,
       appBar: PreferredSize(
@@ -280,45 +296,104 @@ class InsideStockView extends GetView<InsideStockController> {
                   color: ColorConstants.background,
                   borderRadius: BorderRadius.all(Radius.circular(4.px)),
                 ),
-                height: 250,
-                child:
-                 charts.SfCartesianChart(
-                  backgroundColor: Colors.transparent,
-                  plotAreaBorderWidth: 0,
-                  zoomPanBehavior: charts.ZoomPanBehavior(
-                    maximumZoomLevel: 0.1,
-                    enablePinching: true,
-                    zoomMode: charts.ZoomMode.x,
-                    enablePanning: true,
-                  ),
-                  primaryXAxis: charts.DateTimeAxis(
-                    edgeLabelPlacement: charts.EdgeLabelPlacement.shift,
-                    dateFormat: DateFormat.Hm(),
-                    majorGridLines: const charts.MajorGridLines(width: 0),
-                  ),
-                   primaryYAxis: NumericAxis(
-                     labelFormat: '{value}',
-                     axisLine: const AxisLine(width: 0),
-                     majorTickLines: const MajorTickLines(size: 0),
-                     opposedPosition: true,
-                     labelStyle: TextStyle(
-                       color: ColorConstants.green, // 🔴 Change this to your desired color
-                       fontSize: 12,      // Optional
-                       fontWeight: FontWeight.w600, // Optional
-                     ),
-                   ),
+                 child:
+                 Column(
+                   children: [
+                     SizedBox(
+                       height: 250.px,
+                       child: charts.SfCartesianChart(
 
-                   series: <CartesianSeries>[
-                    AreaSeries<ChartData, DateTime>(
-                      dataSource: controller.chartData.toList(),
-                      xValueMapper: (ChartData data, _) => data.x,
-                      yValueMapper: (ChartData data, _) => data.y,
-                      color: Colors.green.withOpacity(0.5),
-                      borderColor: Colors.green,
-                      borderWidth: 2,
-                    )
-                  ],
-                )
+                         backgroundColor: Colors.transparent,
+                         plotAreaBorderWidth: 0,
+
+                         zoomPanBehavior: charts.ZoomPanBehavior(
+                           maximumZoomLevel: 0.1,
+                           enablePinching: true,
+                           zoomMode: charts.ZoomMode.x,
+                           enablePanning: true,
+                         ),
+                         crosshairBehavior: charts.CrosshairBehavior(
+                           enable: true,
+                           activationMode: charts.ActivationMode.longPress,
+                           lineType: charts.CrosshairLineType.both,
+                           lineWidth: 1,
+                           lineColor: Colors.grey,
+                         ),
+
+                         primaryXAxis: charts.DateTimeAxis(
+                           edgeLabelPlacement: charts.EdgeLabelPlacement.shift,
+                           dateFormat: getDateFormatForDuration(controller.selectedRange.value),
+                           majorGridLines: const charts.MajorGridLines(width: 0),
+                         ),
+
+                         primaryYAxis: NumericAxis(
+                           labelFormat: '{value}',
+                           axisLine: const AxisLine(width: 0),
+                           majorTickLines: const MajorTickLines(size: 0),
+                           opposedPosition: true,
+                           labelStyle: TextStyle(
+                             color: ColorConstants.green,
+                             fontSize: 12,
+                             fontWeight: FontWeight.w600,
+                           ),
+                         ),
+
+                         series: <CartesianSeries>[
+                           AreaSeries<ChartData, DateTime>(
+                             dataSource: controller.chartData.toList(),
+                             xValueMapper: (ChartData data, _) => data.x,
+                             yValueMapper: (ChartData data, _) => data.y,
+                             color: Colors.green.withOpacity(0.5),
+                             borderColor: Colors.green,
+                             gradient: LinearGradient(
+                               begin: Alignment.topCenter,
+                               end: Alignment.bottomCenter,
+                               colors: [
+                                 Colors.green.withOpacity(0.5), // top
+                                 Colors.green.withOpacity(0.2), // bottom
+                               ],
+                             ),
+                             borderWidth: 2,
+                           )
+                         ],
+                       ),
+                     ),UIKit.commonDivider(thickness: .5),
+                     Padding(
+                       padding: EdgeInsets.all(16.px),
+                       child: SingleChildScrollView(
+                         scrollDirection: Axis.horizontal,
+                         child: Row(
+                           children: List.generate(controller.ranges.length, (index) {
+                             bool isSelected = controller.selectedRange.value == controller.ranges[index];
+
+                             return GestureDetector(
+                               onTap: () {
+                                 controller.selectedRange.value = controller.ranges[index];
+                                 controller.getMarketFeedHistorical(duration: controller.selectedRange.value,);
+                               },
+                               child: Container(
+                                 color: ColorConstants.background,
+                                 padding: EdgeInsets.only(right: 50.px),
+                                 child: Text(
+                                   controller.ranges[index],
+                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                                     fontSize: isSelected ? 14.px : 12.px,
+                                     color: isSelected
+                                         ? ColorConstants.primary
+                                         : ColorConstants.primaryText,
+                                   ),
+                                 ),
+                               ),
+                             );
+                           }),
+                         ),
+                       ),
+                     )
+
+
+                   ],
+                 )
               ),
             ),
             Padding(
@@ -1164,6 +1239,112 @@ class InsideStockView extends GetView<InsideStockController> {
                     ),
                   ),
                   SizedBox(height: 24.px,),
+                  Text(
+                    "Historical Performance",
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16.px,
+                      color: ColorConstants.primaryText,
+                    ),
+                  ),
+                  SizedBox(height: 12.px,),
+                  Container(
+                    decoration: BoxDecoration(
+                        color: ColorConstants.background,
+                        borderRadius: BorderRadius.all(Radius.circular(4.px)),
+
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withAlpha((0.07 * 255).toInt()), // Shadow color with opacity
+                            blurRadius: 20, // Softness of the shadow
+                            spreadRadius: 1, // How much the shadow spreads
+                            offset: Offset(3, 3), // Position of the shadow (X, Y)
+                          )
+                        ]
+                    ),
+                    child: Column(
+                      children: List.generate(5, (index) {
+                        return Padding(
+                          padding: EdgeInsets.fromLTRB(16.px, 12.px, 16.px, 0.px),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${index + 1} Year",
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14.px,
+                                  color: ColorConstants.primaryText,
+                                ),
+                              ),
+                              SizedBox(height: 8.px),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Column(
+                                    spacing: 4.px,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "High Price",
+                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 12.px,
+                                          color: ColorConstants.subText,
+                                        ),
+                                      ),
+                                      Text(
+                                        "RS. ${(((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.stockData.value?.lTP ?? "0") ?? 0))
+                                            - ((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0))).toStringAsFixed(2)}",
+                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 12.px,
+                                          color: ColorConstants.green,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(width: 45.px),
+                                  Column(
+                                    spacing: 4.px,
+
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Low Price",
+                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 12.px,
+                                          color: ColorConstants.subText,
+                                        ),
+                                      ),
+                                      Text(
+                                        "RS. ${((controller.statistics.value?.netPosition ?? 0) * (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)).toStringAsFixed(2)}",
+                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 12.px,
+                                          color: ((controller.statistics.value?.netPosition ?? 0) *
+                                              (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)) > 0
+                                              ? Colors.green
+                                              : ((controller.statistics.value?.netPosition ?? 0) *
+                                              (double.tryParse(controller.statistics.value?.avgBuy ?? "0") ?? 0)) < 0
+                                              ? Colors.red
+                                              : ColorConstants.primaryText,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 12.px,),
+                              UIKit.commonDivider(color: ColorConstants.bolder,thickness: .7,indent: 0,endIndent: 0)
+                            ],
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+                  SizedBox(height: 40.px,),
 
                 ],
               ),

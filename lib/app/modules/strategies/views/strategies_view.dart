@@ -20,10 +20,6 @@ class StrategiesView extends GetView<StrategiesController> {
 
     return GetBuilder<StrategiesController>(
       builder: (controller) {
-        // Listen to tab changes and update state
-        controller.tabController.addListener(() {
-          controller.updateSelectedTabIndex(controller.tabController.index);
-        });
 
         return WillPopScope(
           onWillPop: () => controller.onWillPop(),

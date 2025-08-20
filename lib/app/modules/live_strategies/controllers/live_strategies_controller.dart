@@ -389,7 +389,7 @@ class LiveStrategiesController extends GetxController {
 
     // TransactionalWebSocketService().disconnect();
     TransactionalWebSocketService().connect(
-      access_token:
+      accessToken:
       SavedData.getString(key: ApiParameters.token)!.trim(),
     );
 
@@ -525,7 +525,7 @@ class LiveStrategiesController extends GetxController {
   @override
   void onClose() {
     super.onClose();
-    TransactionalWebSocketService().disconnect();
+    // TransactionalWebSocketService().disconnect();
     WebSocketService().disconnect();
   }
 

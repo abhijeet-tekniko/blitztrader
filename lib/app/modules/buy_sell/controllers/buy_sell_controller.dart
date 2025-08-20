@@ -133,9 +133,8 @@ class BuySellController extends GetxController {
     freezeQty.value = args[9];
     stockData.value = args[10];
     isBuy.value = args[11];
-    WebSocketService().onMessageReceived = (message) {
-      // Utils.log(msg: "WEB_SOCKET  ::  📥 Message : Market Watch Controller $message");
-      try {
+    WebSocketService().onMessageReceivedBuySell = (message) {
+       try {
         // 1. Clean the message if it has invalid characters
         String cleaned = message;
         final index = message.indexOf('{');
@@ -211,6 +210,7 @@ class BuySellController extends GetxController {
   @override
   void onClose() {
     super.onClose();
+    WebSocketService().onMessageReceivedBuySell = null;
   }
 
   void increment() => count.value++;

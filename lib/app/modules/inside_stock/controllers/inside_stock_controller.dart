@@ -83,6 +83,10 @@ class InsideStockController extends GetxController {
   final RxDouble difference = 0.0.obs;
   final Rx<Color> differenceColor = Colors.green.obs;
   final RxString formattedDiff = '0.00'.obs;
+  final selectedRange = "1m".obs;
+  final List<String> ranges = ["1D", "1W", "1M", "6M", "1Y"];
+
+
   void updateRange({
     double openPrice = 8,
     double ltp = 1,
@@ -117,26 +121,66 @@ class InsideStockController extends GetxController {
     chartData.value = parsedData;
   }
 
-  Future<void> getMarketFeedHistorical() async {
+
+  Future<void> getMarketFeedHistorical({String duration = "default"}) async {
     try {
       final DateTime now = DateTime.now();
-      final String formattedDate =
+
+      // Decide fromDate based on duration
+      DateTime fromDate;
+      String interval;
+
+      switch (duration) {
+        case "1D":
+          fromDate = now;
+          interval = "15m"; // 15 minutes
+          break;
+
+        case "1W":
+          fromDate = now.subtract(Duration(days: 7));
+          interval = "1h"; // 1 hour
+          break;
+
+        case "1M":
+          fromDate = now.subtract(Duration(days: 30));
+          interval = "1d";
+          break;
+
+        case "6M":
+          fromDate = now.subtract(Duration(days: 180));
+          interval = "1d";
+          break;
+
+        case "1Y":
+          fromDate = now.subtract(Duration(days: 365));
+          interval = "1d";
+          break;
+
+        default:
+          fromDate = now;
+          interval = "1m";
+      }
+
+
+      String formattedFromDate =
+          "${fromDate.year.toString().padLeft(4, '0')}-${fromDate.month.toString().padLeft(2, '0')}-${fromDate.day.toString().padLeft(2, '0')}";
+      String formattedToDate =
           "${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
 
       final Map<String, dynamic> payload = {
         "InstrumentId": int.tryParse(instrumentId.value),
         "exchangeSegment": exchangeSegment.value,
-        "fromDate": formattedDate,
-        "toDate": formattedDate,
-        "interval": "1m"
+        "fromDate": formattedFromDate,
+        "toDate": formattedToDate,
+        "interval": interval
       };
 
       final result =
-          await ApiService.getMarketFeedHistorical(bodyParams: payload);
+      await ApiService.getMarketFeedHistorical(bodyParams: payload);
 
       final List<dynamic> dataMap = List<dynamic>.from(result?.data['data']);
-
       updateChartDataFromApi(dataMap);
+
     } catch (e) {
       Utils.log(msg: "❌ Error: $e");
     }
@@ -150,7 +194,7 @@ class InsideStockController extends GetxController {
     getMarketFeedHistorical();
 
     _marketFeedTimer = Timer.periodic(Duration(minutes: 1), (timer) {
-      getMarketFeedHistorical();
+      getMarketFeedHistorical(duration : selectedRange.value);
     });
   }
 
@@ -201,8 +245,7 @@ class InsideStockController extends GetxController {
     };
 
     WebSocketService().onMessageReceived = (message) {
-      // Utils.log(msg: "WEB_SOCKET  ::  📥 Message : Market Watch Controller $message");
-      try {
+       try {
         // 1. Clean the message if it has invalid characters
         String cleaned = message;
         final index = message.indexOf('{');
@@ -387,6 +430,7 @@ class WebSocketService {
   final int _maxReconnectAttempts = 5;
 
   Function(String message)? onMessageReceived;
+  Function(String message)? onMessageReceivedBuySell;
   Function()? onConnect;
   Function()? onDisconnect; // <-- ADD THIS
 
@@ -412,6 +456,9 @@ class WebSocketService {
         (message) {
           if (onMessageReceived != null) {
             onMessageReceived!(message);
+          }
+          if (onMessageReceivedBuySell != null) {
+            onMessageReceivedBuySell!(message);
           }
         },
         onError: (error) {

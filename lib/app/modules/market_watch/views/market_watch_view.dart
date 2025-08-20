@@ -43,9 +43,7 @@ class MarketWatchView extends GetView<MarketWatchController> {
                     if (controller.isLoading.value) {
                       return shimmerMarketWatchItem(); // Show shimmer
                     }
-
                     final instrument = controller.dataList[index];
-
                     double lastPrice = instrument.lastPrice ?? 0;
                     double closePrice = instrument.closePrice ?? 0;
                     double change = lastPrice - closePrice;
