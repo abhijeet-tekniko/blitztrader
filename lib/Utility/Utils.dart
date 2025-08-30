@@ -240,6 +240,97 @@ class Utils {
     return MediaQuery.of(Get.context!).padding.top;
   }
 
+  // keep at the top of your file
+  static bool _isSessionDialogShowing = false;
+
+  static Future<void> showSessionExpiredDialog() async {
+    int countdown = 5;
+    Timer? countdownTimer;
+
+    // 🚫 Don't show if already on Login page
+    if (Get.currentRoute == Routes.LOGIN) return;
+
+    // 🚫 Prevent duplicate dialogs
+    if (_isSessionDialogShowing) return;
+
+    _isSessionDialogShowing = true;
+
+    await showDialog(
+      context: Get.context!,
+      barrierDismissible: false,
+      useSafeArea: true,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            countdownTimer ??= Timer.periodic(const Duration(seconds: 1), (timer) {
+              if (countdown == 1) {
+                timer.cancel();
+                countdownTimer = null;
+                _isSessionDialogShowing = false; // reset flag
+                if (Get.isDialogOpen == true) {
+                  Get.back(); // Close dialog
+                }
+                if (Get.currentRoute != Routes.LOGIN) {
+                  Get.offAllNamed(Routes.LOGIN);
+                }
+              } else {
+                countdown--;
+                setState(() {});
+              }
+            });
+
+            return WillPopScope(
+              onWillPop: () async => false,
+              child: CupertinoAlertDialog(
+                title: Text(
+                  "Session Expired",
+                  style: Theme.of(Get.context!)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontSize: 18.px, fontWeight: FontWeight.bold),
+                ),
+                content: Text(
+                  "User is logged in to different device\nLogging out here in $countdown seconds..",
+                  style: Theme.of(Get.context!)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontSize: 14.px, fontWeight: FontWeight.bold),
+                ),
+                actions: [
+                  CupertinoDialogAction(
+                    isDefaultAction: true,
+                    onPressed: () {
+                      countdownTimer?.cancel();
+                      countdownTimer = null;
+                      _isSessionDialogShowing = false; // reset flag
+                      if (Get.isDialogOpen == true) {
+                        Get.back();
+                      }
+                      if (Get.currentRoute != Routes.LOGIN) {
+                        Get.offAllNamed(Routes.LOGIN);
+                      }
+                    },
+                    child: Text(
+                      "Ok",
+                      style: Theme.of(Get.context!).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: ColorConstants.primary,
+                        fontSize: 14.px,
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            );
+          },
+        );
+      },
+    ).then((_) {
+      // Reset flag if dialog closed unexpectedly
+      _isSessionDialogShowing = false;
+    });
+  }
+
   static Future<Exception> handleApiError(dynamic error) async {
     Utils.log(msg: 'An unexpected error occurred: ${error.toString()} ');
 
@@ -253,9 +344,10 @@ class Utils {
       } else if (error.type == DioExceptionType.badResponse) {
         int statusCode = error.response?.statusCode ?? 0;
 
-        Map<String, dynamic>? errorData = error.response?.data;
         String? errorMessage;
         try {
+          Map<String, dynamic>? errorData = error.response?.data;
+
           errorMessage = errorData?['error'];
         } catch (e) {
           errorMessage = "An unexpected error occurred";
@@ -272,76 +364,10 @@ class Utils {
           await DataBaseHelper()
               .deleteDataBase(tableName: DataBaseConstant.userDetailTable);
           await SavedData.clearAll();
-          int countdown = 5;
-          Timer? countdownTimer;
-
-          showDialog(
-            context: Get.context!,
-            barrierDismissible: false,
-            useSafeArea: true,
-            builder: (context) {
-              return StatefulBuilder(
-                builder: (context, setState) {
-                  // Start timer only once
-                  countdownTimer ??= Timer.periodic(const Duration(seconds: 1), (timer) {
-                    if (countdown == 1) {
-                      timer.cancel();
-                      countdownTimer = null;
-                      Get.back(); // Close dialog
-                      Get.offAllNamed(Routes.LOGIN);
-                    } else {
-                      countdown--;
-                      setState(() {});
-                    }
-                  });
-
-                  return WillPopScope(
-                    onWillPop: () async => false,
-                    child: CupertinoAlertDialog(
-                      title: Text(
-                        "Session Expired",
-                        style: Theme.of(Get.context!)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontSize: 18.px, fontWeight: FontWeight.bold),
-                      ),
-                      content: Text(
-                        // "Your session has expired.\nLogging out in $countdown seconds...",
-                        "User is logged in to different device\nLogging out here in $countdown seconds..",
-                        style: Theme.of(Get.context!)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontSize: 14.px, fontWeight: FontWeight.bold),
-                      ),
-                      actions: [
-                        CupertinoDialogAction(
-                          isDefaultAction: true,
-                          onPressed: () {
-                            countdownTimer?.cancel();
-                            countdownTimer = null;
-                            Get.back();
-                            Get.offAllNamed(Routes.LOGIN);
-                          },
-                          child: Text(
-                            "Ok",
-                            style: Theme.of(Get.context!)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: ColorConstants.primary,
-                              fontSize: 14.px,
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  );
-                },
-              );
-            },
-          );
-
+          // ✅ only show if not already on login & no dialog
+          if (Get.currentRoute != Routes.LOGIN && !_isSessionDialogShowing) {
+            await showSessionExpiredDialog();
+          }
 
           // Throw the exception to stop other API calls
           throw UnauthorizedException();
