@@ -339,7 +339,7 @@ class StrategiesDetailView extends GetView<StrategiesDetailController> {
                               "Description",
                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w700,
-                                fontSize: 12.px,
+                                fontSize: 14.px,
                                 color: ColorConstants.primaryText,
                               ),
                             ),
@@ -348,7 +348,7 @@ class StrategiesDetailView extends GetView<StrategiesDetailController> {
                               text:  controller.strategyDetailData.value.description ?? "",
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontWeight: FontWeight.w500,
-                                fontSize: 12.px,
+                                fontSize: 14.px,
                                 color: ColorConstants.subText,
                               ),
                             ),
@@ -386,7 +386,7 @@ class StrategiesDetailView extends GetView<StrategiesDetailController> {
                               "General Parameter",
                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w700,
-                                fontSize: 12.px,
+                                fontSize: 14.px,
                                 color: ColorConstants.primaryText,
                               ),
                             ),
@@ -409,7 +409,7 @@ class StrategiesDetailView extends GetView<StrategiesDetailController> {
                                           textAlign: TextAlign.center,
                                           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                             fontWeight: FontWeight.w500,
-                                            fontSize: 10.px,
+                                            fontSize: 14.px,
                                             color: ColorConstants.subText,
                                           ),
                                         ),
@@ -421,7 +421,7 @@ class StrategiesDetailView extends GetView<StrategiesDetailController> {
                                             overflow: TextOverflow.visible,
                                             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                               fontWeight: FontWeight.w500,
-                                              fontSize: 10.px,
+                                              fontSize: 12.px,
                                               color: ColorConstants.text,
                                             ),
                                           ),

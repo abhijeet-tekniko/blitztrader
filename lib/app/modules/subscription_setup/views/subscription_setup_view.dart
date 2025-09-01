@@ -88,7 +88,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                           "by Bull8 ALGO",
                           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w500,
-                            fontSize: 10.px,
+                            fontSize: 14.px,
                             color: ColorConstants.subText,
                           ),
                         ),
@@ -98,7 +98,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                             text:  controller.strategyDetailData.value.description ?? "",
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w500,
-                              fontSize: 12.px,
+                              fontSize: 14.px,
                               color: ColorConstants.subText,
                             ),
                           ),
@@ -130,7 +130,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                                     "Capital in Wallet",
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w700,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -159,7 +159,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                             text: TextSpan(
                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w400,
-                                fontSize: 7.px,
+                                fontSize: 12.px,
                                 color: ColorConstants.primaryText, // Default text color
                               ),
                               children: [
@@ -168,7 +168,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                                   text: "evertitur adipiscing ei eos.",
                                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w400,
-                                    fontSize: 7.px,
+                                    fontSize: 12.px,
                                     color: ColorConstants.primary, // Default text color
                                   ),
                                   recognizer: TapGestureRecognizer()
@@ -249,7 +249,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                                             textAlign: TextAlign.center,
                                             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                               fontWeight: FontWeight.w500,
-                                              fontSize: 10.px,
+                                              fontSize: 12.px,
                                               color: ColorConstants.subText,
                                             ),
                                           ),
@@ -307,7 +307,7 @@ class SubscriptionSetupView extends GetView<SubscriptionSetupController> {
                                 "Trading foreign exchange on margin carries a high level of risk, and may not be suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade foreign exchange you should carefully consider your investment objectives, level of experience, and risk appetite. The possibility exists that you could sustain a loss of some or all of your initial investment and therefore you should not invest money that you cannot afford to lose. You should be aware of all the risks associated with foreign exchange trading, and seek advice from an independent financial advisor if you have any doubts.",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12.px,
+                                  fontSize: 14.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),

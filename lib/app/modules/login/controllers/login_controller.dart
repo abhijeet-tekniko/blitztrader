@@ -65,10 +65,10 @@ class LoginController extends GetxController {
 
   Future<void> clickOnSubmit() async {
     if (kDebugMode && userIdController.text.isEmpty){
-        // userIdController.text = "jhondoe";
-        // passwordController.text = "Jhon@123";
-      userIdController.text = "nehav";
-      passwordController.text = "Neha@1997";
+        userIdController.text = "jhondoe";
+        passwordController.text = "Jhon@123";
+      // userIdController.text = "nehav";
+      // passwordController.text = "Neha@1997";
     }
 
     if (validation()) {
@@ -83,7 +83,7 @@ class LoginController extends GetxController {
       submitButtonValue.value = true;
       userDataModal.value = await ApiService.loginApi(
         bodyParams: {
-          ApiParameters.userName: userIdController.text.trim().toString(),
+          ApiParameters.userId: userIdController.text.trim().toString(),
           ApiParameters.password: passwordController.text.trim().toString(),
         },
       );
@@ -100,7 +100,7 @@ class LoginController extends GetxController {
         //     key: ApiParameters.marketDataApiKey,
         //     value: userDataModal.value!.data!.marketDataApiKey!);
         SavedData.saveString(
-            key: ApiParameters.userName,
+            key: ApiParameters.userId,
             value: userIdController.text.trim().toString());
 
         // Utils.showToast('Login successfully');

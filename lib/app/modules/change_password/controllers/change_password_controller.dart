@@ -109,7 +109,7 @@ class ChangePasswordController extends GetxController {
 
       changePasswordModal.value = await ApiService.changePasswordApi(
         bodyParams: {
-          ApiParameters.userName: SavedData.getString(key: ApiParameters.userName),
+          ApiParameters.userId: SavedData.getString(key: ApiParameters.userId),
           ApiParameters.currentPassword: currentPasswordController.text.trim(),
           ApiParameters.newPassword: newPasswordController.text.trim(),
           ApiParameters.confirmNewPassword: confirmPasswordController.text.trim(),

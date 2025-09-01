@@ -318,8 +318,8 @@ class UIKit {
                             ),
                             child: Center(
                               child: Text(
-                                (SavedData.getString(key: ApiParameters.userName) ?? "").isNotEmpty
-                                    ? SavedData.getString(key: ApiParameters.userName)![0].toUpperCase()
+                                (SavedData.getString(key: ApiParameters.userId) ?? "").isNotEmpty
+                                    ? SavedData.getString(key: ApiParameters.userId)![0].toUpperCase()
                                     : "",
                                 style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,

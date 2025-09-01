@@ -18,8 +18,7 @@ class ApiParameters {
   /// ===============================
   /// 🚀 Login Fields 🚀
   /// ===============================
-  static const userName = "userName";
-  static const password = "password";
+   static const password = "password";
 
   /// ===============================
   /// 🚀 Reset Password Fields 🚀
@@ -41,11 +40,11 @@ class UriConstant {
   /// ===============================
   /// 🚀 BASEURL LIVE 🚀
   /// ===============================
-  static const baseUrlForImage = "http://49.248.217.138:44346/uploads/";
-  static const baseUrl = "http://49.248.217.138:44346/";
-  static const marketApiBaseUrl = "http://49.248.217.138:11022/";
-  static const webSocketUrl = "ws://49.248.217.138:11022/md-streaming/ws";
-  static const transactionalWebSocketUrl = "ws://49.248.217.138:44346/ws";
+  static const baseUrlForImage = "http://49.248.175.12:44346/uploads/";
+  static const baseUrl = "http://49.248.175.12:44346/";
+  static const marketApiBaseUrl = "http://49.248.175.12:11022/";
+  static const webSocketUrl = "ws://49.248.175.12:11022/md-streaming/ws";
+  static const transactionalWebSocketUrl = "ws://49.248.175.12:44346/ws";
   /// ===============================
   /// 🚀 BASEURL LOCAL 🚀
   /// ===============================

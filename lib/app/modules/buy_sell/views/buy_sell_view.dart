@@ -84,7 +84,7 @@ class BuySellView extends GetView<BuySellController> {
                                           .titleLarge
                                           ?.copyWith(
                                             fontWeight: FontWeight.w500,
-                                            fontSize: 10.px,
+                                            fontSize: 12.px,
                                             color: ColorConstants.subText,
                                           ),
                                     ),
@@ -339,7 +339,6 @@ class BuySellView extends GetView<BuySellController> {
                                     Listener(
                                       onPointerDown: (_) {
                                         controller.updateQuantity(isAdd: false); // Call once
-
                                         _holdTimer?.cancel(); // Just in case
                                         _holdTimer = Timer.periodic(Duration(milliseconds: 150), (timer) {
                                           controller.updateQuantity(isAdd: false);
@@ -437,7 +436,7 @@ class BuySellView extends GetView<BuySellController> {
                                                       ?.copyWith(
                                                         fontWeight:
                                                             FontWeight.w500,
-                                                        fontSize: 12.px,
+                                                        fontSize: 13.px,
                                                         color: ColorConstants
                                                             .primary,
                                                       ),
@@ -527,7 +526,7 @@ class BuySellView extends GetView<BuySellController> {
                                   .titleLarge
                                   ?.copyWith(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 12.px,
+                                    fontSize: 14.px,
                                     color: ColorConstants.primary,
                                   ),
                             ),
@@ -702,7 +701,7 @@ class BuySellView extends GetView<BuySellController> {
                                   .titleLarge
                                   ?.copyWith(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 10.px,
+                                    fontSize: 12.px,
                                     color: ColorConstants.subText,
                                   ),
                             ),
@@ -729,7 +728,7 @@ class BuySellView extends GetView<BuySellController> {
                                   .titleLarge
                                   ?.copyWith(
                                     fontWeight: FontWeight.w500,
-                                    fontSize: 10.px,
+                                    fontSize: 12.px,
                                     color: ColorConstants.subText,
                                   ),
                             ),

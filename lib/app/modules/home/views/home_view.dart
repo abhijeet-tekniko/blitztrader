@@ -333,7 +333,7 @@ class HomeView extends GetView<HomeController> {
                                  "View all",
                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                    fontWeight: FontWeight.w700,
-                                   fontSize: 10.px,
+                                   fontSize: 12.px,
                                    color: ColorConstants.subText,
                                  ),
                                ),
@@ -406,6 +406,7 @@ class HomeView extends GetView<HomeController> {
                            ],
                          ),
                        ),
+                        if(controller.isUserStrategiesLoading.value)
                         SizedBox(
                          height: 80.px,
                          child: ListView.builder(
@@ -414,9 +415,24 @@ class HomeView extends GetView<HomeController> {
                            itemBuilder: (context, index) {
                              return GestureDetector(
                                onTap:() => {},
-                               child: controller.isUserStrategiesLoading.value ?
-                               liveStrategiesCardShimmer(index: index, length: controller.userLiveStrategy.length):
-                               liveStrategiesCard(index: index, context: context,length : controller.userLiveStrategy.length),
+                               child:
+                               liveStrategiesCardShimmer(index: index, length: controller.userLiveStrategy.length)
+                             );
+                           },
+                         ),
+                       ),
+
+                       if(!controller.isUserStrategiesLoading.value &&  controller.userLiveStrategy.isNotEmpty)
+                       SizedBox(
+                         height: 80.px,
+                         child: ListView.builder(
+                           itemCount: controller.isUserStrategiesLoading.value ?5:controller.userLiveStrategy.length,
+                           scrollDirection: Axis.horizontal,
+                           itemBuilder: (context, index) {
+                             return GestureDetector(
+                               onTap:() => {},
+                               child:
+                                liveStrategiesCard(index: index, context: context,length : controller.userLiveStrategy.length),
                              );
                            },
                          ),
@@ -453,7 +469,7 @@ class HomeView extends GetView<HomeController> {
                                    "Show all",
                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                      fontWeight: FontWeight.w700,
-                                     fontSize: 10.px,
+                                     fontSize: 12.px,
                                      color: ColorConstants.subText,
                                    ),
                                  ),

@@ -186,7 +186,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                 controller.exchangeSegment.value,
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 10.px,
+                                  fontSize: 12.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),
@@ -436,7 +436,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                 "Profit & Loss",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12.px,
+                                  fontSize: 14.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),
@@ -456,7 +456,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                 "Investment",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12.px,
+                                  fontSize: 14.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),
@@ -483,7 +483,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                 "Current Value",
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 12.px,
+                                  fontSize: 14.px,
                                   color: ColorConstants.subText,
                                 ),
                               ),
@@ -816,7 +816,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 13.px,
+                                        fontSize: 14.px,
                                         color: ColorConstants.subText,
                                       ),
                                     ),
@@ -841,7 +841,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 13.px,
+                                        fontSize: 14.px,
                                         color: ColorConstants.subText,
                                       ),
                                     ),
@@ -867,7 +867,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 12.px,
+                                        fontSize: 14.px,
                                         color: ColorConstants.subText,
                                       ),
                                     ),
@@ -892,7 +892,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        fontSize: 12.px,
+                                        fontSize: 14.px,
                                         color: ColorConstants.subText,
                                       ),
                                     ),
@@ -938,6 +938,7 @@ class InsideStockView extends GetView<InsideStockController> {
 
                             ],
                           ),
+                          SizedBox(height: 12.px,),
                           Column(
                             spacing: 8.px,
                             children: [
@@ -949,7 +950,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -958,7 +959,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -973,7 +974,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -982,7 +983,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -997,7 +998,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1006,7 +1007,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1021,7 +1022,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1030,7 +1031,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1045,7 +1046,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1055,7 +1056,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1070,7 +1071,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1079,7 +1080,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1094,7 +1095,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1104,7 +1105,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1119,7 +1120,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1128,7 +1129,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1143,7 +1144,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1152,7 +1153,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1167,7 +1168,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1176,7 +1177,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1191,7 +1192,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1200,7 +1201,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1215,7 +1216,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1224,7 +1225,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 12.px,
+                                      fontSize: 14.px,
                                       color: ColorConstants.subText,
                                     ),
                                   ),
@@ -1289,7 +1290,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                         "High Price",
                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                           fontWeight: FontWeight.w500,
-                                          fontSize: 12.px,
+                                          fontSize: 14.px,
                                           color: ColorConstants.subText,
                                         ),
                                       ),
@@ -1314,7 +1315,7 @@ class InsideStockView extends GetView<InsideStockController> {
                                         "Low Price",
                                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                           fontWeight: FontWeight.w500,
-                                          fontSize: 12.px,
+                                          fontSize: 14.px,
                                           color: ColorConstants.subText,
                                         ),
                                       ),

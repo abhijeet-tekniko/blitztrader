@@ -34,12 +34,13 @@ class AllStrategiesController extends GetxController {
   String getFirstCharacters(String input) {
     List<String> words = input.trim().split(' ');
     if (words.length >= 2) {
-      return words[0][0] + words[1][0];
+      return (words[0][0] + words[1][0]).replaceAll(RegExp(r'[^a-zA-Z0-9 ]'), '').toUpperCase();
     } else if (words.isNotEmpty) {
-      return words[0][0];
+      return words[0][0].replaceAll(RegExp(r'[^a-zA-Z0-9 ]'), '').toUpperCase();
     }
     return '';
   }
+
 
   Color getRiskColor(String? riskLevel) {
     switch (riskLevel?.toLowerCase()) {
