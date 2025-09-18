@@ -17,6 +17,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import '../../../../FlatBuffer/InstrumentStatisticLog_strategy_fbs_generated.dart';
 import '../../../../FlatBuffer/StrategyInstanceAction_strategy_fbs_generated.dart';
 import '../../../../Networking/APIService.dart';
 import '../../../../Networking/Models/BannerDataModel.dart';
@@ -841,8 +842,8 @@ class HomeController extends GetxController {
           break;
 
         case 90000:
-        // final obj = InstrumentStatisticLog(payloadBytes);
-        // Utils.log(msg:'✅ InstrumentStatisticLog: $obj');
+        final obj = InstrumentStatisticLog(payloadBytes);
+        Utils.log(msg:'✅ InstrumentStatisticLog: $obj');
           break;
 
         default:

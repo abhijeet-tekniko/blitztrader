@@ -41,10 +41,10 @@ class UriConstant {
   /// 🚀 BASEURL LIVE 🚀
   /// ===============================
   static const baseUrlForImage = "http://49.248.175.12:44346/uploads/";
-  static const baseUrl = "http://49.248.175.12:44346/";
-  static const marketApiBaseUrl = "http://49.248.175.12:11022/";
-  static const webSocketUrl = "ws://49.248.175.12:11022/md-streaming/ws";
-  static const transactionalWebSocketUrl = "ws://49.248.175.12:44346/ws";
+  static const baseUrl = "https://app.bull8.ai/v1/";
+  static const marketApiBaseUrl = "https://app.bull8.ai/";
+  static const webSocketUrl = "wss://app.bull8.ai/md-streaming/ws";
+  static const transactionalWebSocketUrl = "wss://app.bull8.ai/v1/ws";
   /// ===============================
   /// 🚀 BASEURL LOCAL 🚀
   /// ===============================

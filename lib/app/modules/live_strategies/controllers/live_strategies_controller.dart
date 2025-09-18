@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
- import '../../../../FlatBuffer/StrategyInstanceAction_strategy_fbs_generated.dart';
+ import '../../../../FlatBuffer/InstrumentStatisticLog_strategy_fbs_generated.dart';
+import '../../../../FlatBuffer/StrategyInstanceAction_strategy_fbs_generated.dart';
 import '../../../../FlatBuffer/StrategyStatisticLog_strategy_fbs_generated.dart';
 import '../../../../Networking/APIService.dart';
 import '../../../../Networking/ApiParameters.dart';
@@ -488,8 +489,8 @@ class LiveStrategiesController extends GetxController {
           break;
 
         case 90000:
-        // final obj = InstrumentStatisticLog(payloadBytes);
-        // Utils.log(msg:'✅ InstrumentStatisticLog: $obj');
+        final obj = InstrumentStatisticLog(payloadBytes);
+        Utils.log(msg:'✅ InstrumentStatisticLog: $obj');
           break;
 
         default:

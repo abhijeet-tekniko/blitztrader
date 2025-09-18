@@ -1,6 +1,7 @@
 ﻿namespace StrategyFBS;
 
 table StrategyStatisticLog {
+    EntityId: string;
     StrategyId: string;
     StrategyName: string;
     StrategyInstanceId: string;

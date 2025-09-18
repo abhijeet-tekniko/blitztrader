@@ -19,45 +19,46 @@ class StrategyStatisticLog {
   final fb.BufferContext _bc;
   final int _bcOffset;
 
-  String? get strategyId => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 4);
-  String? get strategyName => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 6);
-  String? get strategyInstanceId => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 8);
-  String? get strategyInstanceName => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 10);
-  String? get exchangeClientId => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 12);
-  int get instrumentId => const fb.Uint64Reader().vTableGet(_bc, _bcOffset, 14, 0);
-  String? get ivname => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 16);
-  String? get exchangeSegment => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 18);
-  String? get instrumentName => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 20);
-  int get nonAckBuyQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 22, 0);
-  int get nonAckSellQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 24, 0);
-  int get openBuyQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 26, 0);
-  int get openSellQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 28, 0);
-  int get shortPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 30, 0);
-  int get longPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 32, 0);
-  int get netPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 34, 0);
-  int get netPositionInLot => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 36, 0);
-  int get orderCount => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 38, 0);
-  int get tradeCount => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 40, 0);
-  int get previousNetPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 42, 0);
-  double get tradeBuyValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 44, 0.0);
-  double get tradeSellValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 46, 0.0);
-  double get tradeNetValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 48, 0.0);
-  double get avgBuy => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 50, 0.0);
-  double get avgSell => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 52, 0.0);
-  double get avgNet => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 54, 0.0);
-  double get opbuyPrice => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 56, 0.0);
-  double get opsellPrice => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 58, 0.0);
-  double get exposure => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 60, 0.0);
-  double get unRealized => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 62, 0.0);
-  double get realized => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 64, 0.0);
-  double get lastTradedPrice => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 66, 0.0);
-  double get openPositionTradeValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 68, 0.0);
-  double get turnoverValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 70, 0.0);
-  double get turnoverValueOptions => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 72, 0.0);
+  String? get entityId => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 4);
+  String? get strategyId => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 6);
+  String? get strategyName => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 8);
+  String? get strategyInstanceId => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 10);
+  String? get strategyInstanceName => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 12);
+  String? get exchangeClientId => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 14);
+  int get instrumentId => const fb.Uint64Reader().vTableGet(_bc, _bcOffset, 16, 0);
+  String? get ivname => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 18);
+  String? get exchangeSegment => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 20);
+  String? get instrumentName => const fb.StringReader().vTableGetNullable(_bc, _bcOffset, 22);
+  int get nonAckBuyQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 24, 0);
+  int get nonAckSellQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 26, 0);
+  int get openBuyQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 28, 0);
+  int get openSellQuantity => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 30, 0);
+  int get shortPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 32, 0);
+  int get longPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 34, 0);
+  int get netPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 36, 0);
+  int get netPositionInLot => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 38, 0);
+  int get orderCount => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 40, 0);
+  int get tradeCount => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 42, 0);
+  int get previousNetPosition => const fb.Int32Reader().vTableGet(_bc, _bcOffset, 44, 0);
+  double get tradeBuyValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 46, 0.0);
+  double get tradeSellValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 48, 0.0);
+  double get tradeNetValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 50, 0.0);
+  double get avgBuy => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 52, 0.0);
+  double get avgSell => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 54, 0.0);
+  double get avgNet => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 56, 0.0);
+  double get opbuyPrice => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 58, 0.0);
+  double get opsellPrice => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 60, 0.0);
+  double get exposure => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 62, 0.0);
+  double get unRealized => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 64, 0.0);
+  double get realized => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 66, 0.0);
+  double get lastTradedPrice => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 68, 0.0);
+  double get openPositionTradeValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 70, 0.0);
+  double get turnoverValue => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 72, 0.0);
+  double get turnoverValueOptions => const fb.Float64Reader().vTableGet(_bc, _bcOffset, 74, 0.0);
 
   @override
   String toString() {
-    return 'StrategyStatisticLog{strategyId: ${strategyId}, strategyName: ${strategyName}, strategyInstanceId: ${strategyInstanceId}, strategyInstanceName: ${strategyInstanceName}, exchangeClientId: ${exchangeClientId}, instrumentId: ${instrumentId}, ivname: ${ivname}, exchangeSegment: ${exchangeSegment}, instrumentName: ${instrumentName}, nonAckBuyQuantity: ${nonAckBuyQuantity}, nonAckSellQuantity: ${nonAckSellQuantity}, openBuyQuantity: ${openBuyQuantity}, openSellQuantity: ${openSellQuantity}, shortPosition: ${shortPosition}, longPosition: ${longPosition}, netPosition: ${netPosition}, netPositionInLot: ${netPositionInLot}, orderCount: ${orderCount}, tradeCount: ${tradeCount}, previousNetPosition: ${previousNetPosition}, tradeBuyValue: ${tradeBuyValue}, tradeSellValue: ${tradeSellValue}, tradeNetValue: ${tradeNetValue}, avgBuy: ${avgBuy}, avgSell: ${avgSell}, avgNet: ${avgNet}, opbuyPrice: ${opbuyPrice}, opsellPrice: ${opsellPrice}, exposure: ${exposure}, unRealized: ${unRealized}, realized: ${realized}, lastTradedPrice: ${lastTradedPrice}, openPositionTradeValue: ${openPositionTradeValue}, turnoverValue: ${turnoverValue}, turnoverValueOptions: ${turnoverValueOptions}}';
+    return 'StrategyStatisticLog{entityId: ${entityId}, strategyId: ${strategyId}, strategyName: ${strategyName}, strategyInstanceId: ${strategyInstanceId}, strategyInstanceName: ${strategyInstanceName}, exchangeClientId: ${exchangeClientId}, instrumentId: ${instrumentId}, ivname: ${ivname}, exchangeSegment: ${exchangeSegment}, instrumentName: ${instrumentName}, nonAckBuyQuantity: ${nonAckBuyQuantity}, nonAckSellQuantity: ${nonAckSellQuantity}, openBuyQuantity: ${openBuyQuantity}, openSellQuantity: ${openSellQuantity}, shortPosition: ${shortPosition}, longPosition: ${longPosition}, netPosition: ${netPosition}, netPositionInLot: ${netPositionInLot}, orderCount: ${orderCount}, tradeCount: ${tradeCount}, previousNetPosition: ${previousNetPosition}, tradeBuyValue: ${tradeBuyValue}, tradeSellValue: ${tradeSellValue}, tradeNetValue: ${tradeNetValue}, avgBuy: ${avgBuy}, avgSell: ${avgSell}, avgNet: ${avgNet}, opbuyPrice: ${opbuyPrice}, opsellPrice: ${opsellPrice}, exposure: ${exposure}, unRealized: ${unRealized}, realized: ${realized}, lastTradedPrice: ${lastTradedPrice}, openPositionTradeValue: ${openPositionTradeValue}, turnoverValue: ${turnoverValue}, turnoverValueOptions: ${turnoverValueOptions}}';
   }
 }
 
@@ -75,147 +76,151 @@ class StrategyStatisticLogBuilder {
   final fb.Builder fbBuilder;
 
   void begin() {
-    fbBuilder.startTable(35);
+    fbBuilder.startTable(36);
   }
 
-  int addStrategyIdOffset(int? offset) {
+  int addEntityIdOffset(int? offset) {
     fbBuilder.addOffset(0, offset);
     return fbBuilder.offset;
   }
-  int addStrategyNameOffset(int? offset) {
+  int addStrategyIdOffset(int? offset) {
     fbBuilder.addOffset(1, offset);
     return fbBuilder.offset;
   }
-  int addStrategyInstanceIdOffset(int? offset) {
+  int addStrategyNameOffset(int? offset) {
     fbBuilder.addOffset(2, offset);
     return fbBuilder.offset;
   }
-  int addStrategyInstanceNameOffset(int? offset) {
+  int addStrategyInstanceIdOffset(int? offset) {
     fbBuilder.addOffset(3, offset);
     return fbBuilder.offset;
   }
-  int addExchangeClientIdOffset(int? offset) {
+  int addStrategyInstanceNameOffset(int? offset) {
     fbBuilder.addOffset(4, offset);
     return fbBuilder.offset;
   }
+  int addExchangeClientIdOffset(int? offset) {
+    fbBuilder.addOffset(5, offset);
+    return fbBuilder.offset;
+  }
   int addInstrumentId(int? instrumentId) {
-    fbBuilder.addUint64(5, instrumentId);
+    fbBuilder.addUint64(6, instrumentId);
     return fbBuilder.offset;
   }
   int addIvnameOffset(int? offset) {
-    fbBuilder.addOffset(6, offset);
-    return fbBuilder.offset;
-  }
-  int addExchangeSegmentOffset(int? offset) {
     fbBuilder.addOffset(7, offset);
     return fbBuilder.offset;
   }
-  int addInstrumentNameOffset(int? offset) {
+  int addExchangeSegmentOffset(int? offset) {
     fbBuilder.addOffset(8, offset);
     return fbBuilder.offset;
   }
+  int addInstrumentNameOffset(int? offset) {
+    fbBuilder.addOffset(9, offset);
+    return fbBuilder.offset;
+  }
   int addNonAckBuyQuantity(int? nonAckBuyQuantity) {
-    fbBuilder.addInt32(9, nonAckBuyQuantity);
+    fbBuilder.addInt32(10, nonAckBuyQuantity);
     return fbBuilder.offset;
   }
   int addNonAckSellQuantity(int? nonAckSellQuantity) {
-    fbBuilder.addInt32(10, nonAckSellQuantity);
+    fbBuilder.addInt32(11, nonAckSellQuantity);
     return fbBuilder.offset;
   }
   int addOpenBuyQuantity(int? openBuyQuantity) {
-    fbBuilder.addInt32(11, openBuyQuantity);
+    fbBuilder.addInt32(12, openBuyQuantity);
     return fbBuilder.offset;
   }
   int addOpenSellQuantity(int? openSellQuantity) {
-    fbBuilder.addInt32(12, openSellQuantity);
+    fbBuilder.addInt32(13, openSellQuantity);
     return fbBuilder.offset;
   }
   int addShortPosition(int? shortPosition) {
-    fbBuilder.addInt32(13, shortPosition);
+    fbBuilder.addInt32(14, shortPosition);
     return fbBuilder.offset;
   }
   int addLongPosition(int? longPosition) {
-    fbBuilder.addInt32(14, longPosition);
+    fbBuilder.addInt32(15, longPosition);
     return fbBuilder.offset;
   }
   int addNetPosition(int? netPosition) {
-    fbBuilder.addInt32(15, netPosition);
+    fbBuilder.addInt32(16, netPosition);
     return fbBuilder.offset;
   }
   int addNetPositionInLot(int? netPositionInLot) {
-    fbBuilder.addInt32(16, netPositionInLot);
+    fbBuilder.addInt32(17, netPositionInLot);
     return fbBuilder.offset;
   }
   int addOrderCount(int? orderCount) {
-    fbBuilder.addInt32(17, orderCount);
+    fbBuilder.addInt32(18, orderCount);
     return fbBuilder.offset;
   }
   int addTradeCount(int? tradeCount) {
-    fbBuilder.addInt32(18, tradeCount);
+    fbBuilder.addInt32(19, tradeCount);
     return fbBuilder.offset;
   }
   int addPreviousNetPosition(int? previousNetPosition) {
-    fbBuilder.addInt32(19, previousNetPosition);
+    fbBuilder.addInt32(20, previousNetPosition);
     return fbBuilder.offset;
   }
   int addTradeBuyValue(double? tradeBuyValue) {
-    fbBuilder.addFloat64(20, tradeBuyValue);
+    fbBuilder.addFloat64(21, tradeBuyValue);
     return fbBuilder.offset;
   }
   int addTradeSellValue(double? tradeSellValue) {
-    fbBuilder.addFloat64(21, tradeSellValue);
+    fbBuilder.addFloat64(22, tradeSellValue);
     return fbBuilder.offset;
   }
   int addTradeNetValue(double? tradeNetValue) {
-    fbBuilder.addFloat64(22, tradeNetValue);
+    fbBuilder.addFloat64(23, tradeNetValue);
     return fbBuilder.offset;
   }
   int addAvgBuy(double? avgBuy) {
-    fbBuilder.addFloat64(23, avgBuy);
+    fbBuilder.addFloat64(24, avgBuy);
     return fbBuilder.offset;
   }
   int addAvgSell(double? avgSell) {
-    fbBuilder.addFloat64(24, avgSell);
+    fbBuilder.addFloat64(25, avgSell);
     return fbBuilder.offset;
   }
   int addAvgNet(double? avgNet) {
-    fbBuilder.addFloat64(25, avgNet);
+    fbBuilder.addFloat64(26, avgNet);
     return fbBuilder.offset;
   }
   int addOpbuyPrice(double? opbuyPrice) {
-    fbBuilder.addFloat64(26, opbuyPrice);
+    fbBuilder.addFloat64(27, opbuyPrice);
     return fbBuilder.offset;
   }
   int addOpsellPrice(double? opsellPrice) {
-    fbBuilder.addFloat64(27, opsellPrice);
+    fbBuilder.addFloat64(28, opsellPrice);
     return fbBuilder.offset;
   }
   int addExposure(double? exposure) {
-    fbBuilder.addFloat64(28, exposure);
+    fbBuilder.addFloat64(29, exposure);
     return fbBuilder.offset;
   }
   int addUnRealized(double? unRealized) {
-    fbBuilder.addFloat64(29, unRealized);
+    fbBuilder.addFloat64(30, unRealized);
     return fbBuilder.offset;
   }
   int addRealized(double? realized) {
-    fbBuilder.addFloat64(30, realized);
+    fbBuilder.addFloat64(31, realized);
     return fbBuilder.offset;
   }
   int addLastTradedPrice(double? lastTradedPrice) {
-    fbBuilder.addFloat64(31, lastTradedPrice);
+    fbBuilder.addFloat64(32, lastTradedPrice);
     return fbBuilder.offset;
   }
   int addOpenPositionTradeValue(double? openPositionTradeValue) {
-    fbBuilder.addFloat64(32, openPositionTradeValue);
+    fbBuilder.addFloat64(33, openPositionTradeValue);
     return fbBuilder.offset;
   }
   int addTurnoverValue(double? turnoverValue) {
-    fbBuilder.addFloat64(33, turnoverValue);
+    fbBuilder.addFloat64(34, turnoverValue);
     return fbBuilder.offset;
   }
   int addTurnoverValueOptions(double? turnoverValueOptions) {
-    fbBuilder.addFloat64(34, turnoverValueOptions);
+    fbBuilder.addFloat64(35, turnoverValueOptions);
     return fbBuilder.offset;
   }
 
@@ -225,6 +230,7 @@ class StrategyStatisticLogBuilder {
 }
 
 class StrategyStatisticLogObjectBuilder extends fb.ObjectBuilder {
+  final String? _entityId;
   final String? _strategyId;
   final String? _strategyName;
   final String? _strategyInstanceId;
@@ -262,6 +268,7 @@ class StrategyStatisticLogObjectBuilder extends fb.ObjectBuilder {
   final double? _turnoverValueOptions;
 
   StrategyStatisticLogObjectBuilder({
+    String? entityId,
     String? strategyId,
     String? strategyName,
     String? strategyInstanceId,
@@ -298,7 +305,8 @@ class StrategyStatisticLogObjectBuilder extends fb.ObjectBuilder {
     double? turnoverValue,
     double? turnoverValueOptions,
   })
-      : _strategyId = strategyId,
+      : _entityId = entityId,
+        _strategyId = strategyId,
         _strategyName = strategyName,
         _strategyInstanceId = strategyInstanceId,
         _strategyInstanceName = strategyInstanceName,
@@ -337,6 +345,8 @@ class StrategyStatisticLogObjectBuilder extends fb.ObjectBuilder {
   /// Finish building, and store into the [fbBuilder].
   @override
   int finish(fb.Builder fbBuilder) {
+    final int? entityIdOffset = _entityId == null ? null
+        : fbBuilder.writeString(_entityId!);
     final int? strategyIdOffset = _strategyId == null ? null
         : fbBuilder.writeString(_strategyId!);
     final int? strategyNameOffset = _strategyName == null ? null
@@ -353,42 +363,43 @@ class StrategyStatisticLogObjectBuilder extends fb.ObjectBuilder {
         : fbBuilder.writeString(_exchangeSegment!);
     final int? instrumentNameOffset = _instrumentName == null ? null
         : fbBuilder.writeString(_instrumentName!);
-    fbBuilder.startTable(35);
-    fbBuilder.addOffset(0, strategyIdOffset);
-    fbBuilder.addOffset(1, strategyNameOffset);
-    fbBuilder.addOffset(2, strategyInstanceIdOffset);
-    fbBuilder.addOffset(3, strategyInstanceNameOffset);
-    fbBuilder.addOffset(4, exchangeClientIdOffset);
-    fbBuilder.addUint64(5, _instrumentId);
-    fbBuilder.addOffset(6, ivnameOffset);
-    fbBuilder.addOffset(7, exchangeSegmentOffset);
-    fbBuilder.addOffset(8, instrumentNameOffset);
-    fbBuilder.addInt32(9, _nonAckBuyQuantity);
-    fbBuilder.addInt32(10, _nonAckSellQuantity);
-    fbBuilder.addInt32(11, _openBuyQuantity);
-    fbBuilder.addInt32(12, _openSellQuantity);
-    fbBuilder.addInt32(13, _shortPosition);
-    fbBuilder.addInt32(14, _longPosition);
-    fbBuilder.addInt32(15, _netPosition);
-    fbBuilder.addInt32(16, _netPositionInLot);
-    fbBuilder.addInt32(17, _orderCount);
-    fbBuilder.addInt32(18, _tradeCount);
-    fbBuilder.addInt32(19, _previousNetPosition);
-    fbBuilder.addFloat64(20, _tradeBuyValue);
-    fbBuilder.addFloat64(21, _tradeSellValue);
-    fbBuilder.addFloat64(22, _tradeNetValue);
-    fbBuilder.addFloat64(23, _avgBuy);
-    fbBuilder.addFloat64(24, _avgSell);
-    fbBuilder.addFloat64(25, _avgNet);
-    fbBuilder.addFloat64(26, _opbuyPrice);
-    fbBuilder.addFloat64(27, _opsellPrice);
-    fbBuilder.addFloat64(28, _exposure);
-    fbBuilder.addFloat64(29, _unRealized);
-    fbBuilder.addFloat64(30, _realized);
-    fbBuilder.addFloat64(31, _lastTradedPrice);
-    fbBuilder.addFloat64(32, _openPositionTradeValue);
-    fbBuilder.addFloat64(33, _turnoverValue);
-    fbBuilder.addFloat64(34, _turnoverValueOptions);
+    fbBuilder.startTable(36);
+    fbBuilder.addOffset(0, entityIdOffset);
+    fbBuilder.addOffset(1, strategyIdOffset);
+    fbBuilder.addOffset(2, strategyNameOffset);
+    fbBuilder.addOffset(3, strategyInstanceIdOffset);
+    fbBuilder.addOffset(4, strategyInstanceNameOffset);
+    fbBuilder.addOffset(5, exchangeClientIdOffset);
+    fbBuilder.addUint64(6, _instrumentId);
+    fbBuilder.addOffset(7, ivnameOffset);
+    fbBuilder.addOffset(8, exchangeSegmentOffset);
+    fbBuilder.addOffset(9, instrumentNameOffset);
+    fbBuilder.addInt32(10, _nonAckBuyQuantity);
+    fbBuilder.addInt32(11, _nonAckSellQuantity);
+    fbBuilder.addInt32(12, _openBuyQuantity);
+    fbBuilder.addInt32(13, _openSellQuantity);
+    fbBuilder.addInt32(14, _shortPosition);
+    fbBuilder.addInt32(15, _longPosition);
+    fbBuilder.addInt32(16, _netPosition);
+    fbBuilder.addInt32(17, _netPositionInLot);
+    fbBuilder.addInt32(18, _orderCount);
+    fbBuilder.addInt32(19, _tradeCount);
+    fbBuilder.addInt32(20, _previousNetPosition);
+    fbBuilder.addFloat64(21, _tradeBuyValue);
+    fbBuilder.addFloat64(22, _tradeSellValue);
+    fbBuilder.addFloat64(23, _tradeNetValue);
+    fbBuilder.addFloat64(24, _avgBuy);
+    fbBuilder.addFloat64(25, _avgSell);
+    fbBuilder.addFloat64(26, _avgNet);
+    fbBuilder.addFloat64(27, _opbuyPrice);
+    fbBuilder.addFloat64(28, _opsellPrice);
+    fbBuilder.addFloat64(29, _exposure);
+    fbBuilder.addFloat64(30, _unRealized);
+    fbBuilder.addFloat64(31, _realized);
+    fbBuilder.addFloat64(32, _lastTradedPrice);
+    fbBuilder.addFloat64(33, _openPositionTradeValue);
+    fbBuilder.addFloat64(34, _turnoverValue);
+    fbBuilder.addFloat64(35, _turnoverValueOptions);
     return fbBuilder.endTable();
   }
 

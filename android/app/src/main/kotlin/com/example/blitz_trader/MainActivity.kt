@@ -1,4 +1,4 @@
-package com.example.blitz_trader
+package com.bull8
 
 import io.flutter.embedding.android.FlutterActivity
 
