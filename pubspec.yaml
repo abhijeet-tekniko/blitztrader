@@ -2,7 +2,7 @@ name: blitz_trader
 description: "A new Flutter project."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.0+2
+version: 1.0.0+5
 
 environment:
   sdk: ^3.6.0
@@ -14,14 +14,14 @@ dependencies:
   get:
   cupertino_icons:
   responsive_sizer:
-  connectivity_plus: ^4.0.2
+  connectivity_plus: ^7.0.0
   dio:
   path_provider:
   archive:
   pretty_dio_logger: any
   device_info_plus: ^11.2.2
   internet_connection_checker: ^1.0.0+1
-  fluttertoast:
+  fluttertoast: ^9.0.0
   intl: any
   shared_preferences:
   sqflite:
@@ -38,9 +38,9 @@ dependencies:
   syncfusion_flutter_charts:
   syncfusion_flutter_sliders:
   workmanager:
-  web_socket_channel: ^2.4.0
+  web_socket_channel: ^3.0.3
   protobuf: ^4.0.0
-  flat_buffers: ^2.0.5
+  flat_buffers: ^23.5.26
   flutter_swipe_button:
 
 

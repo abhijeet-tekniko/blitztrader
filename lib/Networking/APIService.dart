@@ -347,7 +347,7 @@ class ApiService {
       instrumentIds.map((id) => int.tryParse(id)).whereType<int>().toList();
 
       if (parsedIds.isEmpty) {
-        Utils.showToast("No valid instrument IDs provided.");
+        Utils.log(msg: "No valid instrument IDs provided.");
         return null;
       }
 

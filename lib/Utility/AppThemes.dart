@@ -44,7 +44,7 @@ class AppThemes {
           decoration: TextDecoration.none,
         ),
       ),
-      cardTheme: CardTheme(color: ColorConstants.bGF),
+      cardTheme: CardThemeData(color: ColorConstants.bGF),
       textTheme: LATT().textStyle(fontFamily: fontFamily),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
