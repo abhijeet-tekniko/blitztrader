@@ -103,7 +103,7 @@ class SetPasswordView extends GetView<SetPasswordController> {
                             children: [
                               Image.asset(
                                 ImageConstants.appIcon,
-                                fit: BoxFit.fill,
+                                fit: BoxFit.contain,
                                 height: 25.px,
                                 width: 25.px,
                               ),

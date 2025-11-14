@@ -532,23 +532,17 @@ class HomeView extends GetView<HomeController> {
                                              Row(
                                                spacing: 10.px,
                                                children: [
-                                                 Container(
-                                                   height: 40.px,
-                                                   width: 40.px,
-                                                   decoration: BoxDecoration(
-                                                     shape: BoxShape.circle,
-                                                     color: ColorConstants.primary.withAlpha((0.15 * 255).toInt()),
+                                                 controller.buildSvgOrInitials(
+                                                   base64Icon: data.icon,                 // API icon
+                                                   name: data.strategyName ?? "",         // For initials fallback
+                                                   bgColor: ColorConstants.primary.withAlpha((0.15 * 255).toInt()),
+                                                   textStyle: Theme.of(Get.context!).textTheme.titleLarge!.copyWith(
+                                                     fontWeight: FontWeight.w600,
+                                                     fontSize: 14.px,
+                                                     color: ColorConstants.primaryText,
                                                    ),
-                                                   child: Center(
-                                                     child: Text(
-                                                       controller.getFirstCharacters(data.strategyName!),
-                                                       style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                                                         fontWeight: FontWeight.w600,
-                                                         fontSize: 14.px,
-                                                         color: ColorConstants.primaryText,
-                                                       ),
-                                                     ),
-                                                   ),
+                                                   size: 40.px,
+                                                   iconSize: 22.px,
                                                  ),
                                                  Text(
                                                    data.strategyName!,
@@ -839,24 +833,19 @@ class HomeView extends GetView<HomeController> {
           mainAxisSize: MainAxisSize.min, // 👈 important for wrapping
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Container(
-              height: 35.px,
-              width: 35.px,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: ColorConstants.primary.withAlpha((0.15 * 255).toInt()),
+            controller.buildSvgOrInitials(
+              base64Icon: data.icon,                 // API icon
+              name: data.name ?? "",         // For initials fallback
+              bgColor: ColorConstants.primary.withAlpha((0.15 * 255).toInt()),
+              textStyle: Theme.of(Get.context!).textTheme.titleLarge!.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 14.px,
+                color: ColorConstants.primaryText,
               ),
-              child: Center(
-                child: Text(
-                  controller.getFirstCharacters(data.name!),
-                  style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14.px,
-                    color: ColorConstants.primaryText,
-                  ),
-                ),
-              ),
+              size: 40.px,
+              iconSize: 22.px,
             ),
+
             SizedBox(width: 8.px),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -30,7 +30,7 @@ class ApiService {
     required Map<String, dynamic> bodyParams,
   }) async {
     try {
-      Dio dio = await APIClient.getClient();
+      Dio dio = await APIClient.getClient(isAuthCall: true);
       Response response =
       await dio.post(UriConstant.register, data: bodyParams);
 
@@ -52,7 +52,7 @@ class ApiService {
     required Map<String, dynamic> bodyParams,
   }) async {
     try {
-      Dio dio = await APIClient.getClient();
+      Dio dio = await APIClient.getClient(isAuthCall: true);
       Response response = await dio.post(UriConstant.login, data: bodyParams);
 
       if (await Utils.checkResponses(response: response)) {
@@ -74,7 +74,7 @@ class ApiService {
     required Map<String, dynamic> bodyParams,
   }) async {
     try {
-      Dio dio = await APIClient.getClient();
+      Dio dio = await APIClient.getClient(isAuthCall: true);
       Response response =
       await dio.post(UriConstant.forgotPassword, data: bodyParams);
 
@@ -97,7 +97,7 @@ class ApiService {
     required Map<String, dynamic> bodyParams,
   }) async {
     try {
-      Dio dio = await APIClient.getClient();
+      Dio dio = await APIClient.getClient(isAuthCall: true);
       Response response =
       await dio.post(UriConstant.resetPassword, data: bodyParams);
 
@@ -120,7 +120,7 @@ class ApiService {
     required Map<String, dynamic> bodyParams,
   }) async {
     try {
-      Dio dio = await APIClient.getClient();
+      Dio dio = await APIClient.getClient(isAuthCall: true);
       Response response =
       await dio.post(UriConstant.changePassword, data: bodyParams);
 

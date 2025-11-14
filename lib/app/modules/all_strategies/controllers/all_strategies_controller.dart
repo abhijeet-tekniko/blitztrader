@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../Networking/APIService.dart';
@@ -31,14 +34,53 @@ class AllStrategiesController extends GetxController {
     });
   }
 
-  String getFirstCharacters(String input) {
-    List<String> words = input.trim().split(' ');
-    if (words.length >= 2) {
-      return (words[0][0] + words[1][0]).replaceAll(RegExp(r'[^a-zA-Z0-9 ]'), '').toUpperCase();
-    } else if (words.isNotEmpty) {
-      return words[0][0].replaceAll(RegExp(r'[^a-zA-Z0-9 ]'), '').toUpperCase();
+  Widget buildSvgOrInitials({
+    required String? base64Icon,
+    required String name,
+    required Color bgColor,
+    required TextStyle textStyle,
+    double size = 40,
+    double iconSize = 22,
+  }) {
+    try {
+      if (base64Icon != null && base64Icon.trim().isNotEmpty) {
+        final decodedSvg = utf8.decode(base64.decode(base64Icon));
+
+        return Container(
+          height: size,
+          width: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: bgColor,
+          ),
+          child: Center(
+            child: SvgPicture.string(
+              decodedSvg,
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      // ignore and fallback to initials
     }
-    return '';
+
+    // fallback to initials
+    final initials = name.isNotEmpty ? name[0].toUpperCase() : "?";
+
+    return Container(
+      height: size,
+      width: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: bgColor,
+      ),
+      child: Center(
+        child: Text(
+          initials,
+          style: textStyle,
+        ),
+      ),
+    );
   }
 
 

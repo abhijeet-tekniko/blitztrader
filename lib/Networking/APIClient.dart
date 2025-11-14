@@ -42,7 +42,7 @@ class APIClient {
     return 'Device: $deviceName | OS: $platform $osVersion | browser: $browser/0 Mobile }';
   }
 
-  static Future<Dio> getClient({bool isMarketCall = false}) async {
+  static Future<Dio> getClient({bool isMarketCall = false,bool isAuthCall = false}) async {
     var token = SavedData.getString(key: 'token');
     String userAgent =
         await APIClient.instance.getUserAgent(); // Get User-Agent
@@ -50,7 +50,7 @@ class APIClient {
     var dio = Dio(
       BaseOptions(
         baseUrl:
-            isMarketCall ? UriConstant.marketApiBaseUrl : UriConstant.baseUrl,
+            isMarketCall ? UriConstant.marketApiBaseUrl : isAuthCall ? UriConstant.authBaseUrl : UriConstant.baseUrl,
         connectTimeout: const Duration(milliseconds: 60000 * 5),
         receiveTimeout: const Duration(milliseconds: 60000 * 5),
         contentType: Headers.jsonContentType,

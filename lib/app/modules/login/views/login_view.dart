@@ -137,7 +137,7 @@ class LoginView extends GetView<LoginController> {
                             children: [
                               Image.asset(
                                 ImageConstants.appIcon,
-                                fit: BoxFit.fill,
+                                fit: BoxFit.contain,
                                 height: 25,
                                 width: 25,
                               ),

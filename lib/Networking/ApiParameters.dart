@@ -42,6 +42,7 @@ class UriConstant {
   /// ===============================
   static const baseUrlForImage = "http://49.248.175.12:44346/uploads/";
   static const baseUrl = "https://app.bull8.ai/v1/";
+  static const authBaseUrl = "https://app.bull8.ai/auth/";
   static const marketApiBaseUrl = "https://app.bull8.ai/";
   static const webSocketUrl = "wss://app.bull8.ai/md-streaming/ws";
   static const transactionalWebSocketUrl = "wss://app.bull8.ai/v1/ws";

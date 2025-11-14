@@ -30,7 +30,7 @@ class SplashView extends GetView<SplashController> {
                   children: [
                     Image.asset(
                       ImageConstants.appIcon,
-                      fit: BoxFit.fill,
+                      fit: BoxFit.contain,
                       height: 350.px,
                       width: 350.px,
                     ),
@@ -53,7 +53,7 @@ class SplashView extends GetView<SplashController> {
                 child: Align(
                   alignment: Alignment.bottomCenter,
                   child: Text(
-                    "Version 1.0.0",
+                    controller.version.value,
                     style: Theme
                         .of(context)
                         .textTheme

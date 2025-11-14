@@ -116,7 +116,7 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                             children: [
                               Image.asset(
                                 ImageConstants.appIcon,
-                                fit: BoxFit.fill,
+                                fit: BoxFit.contain,
                                 height: 25.px,
                                 width: 25.px,
                               ),

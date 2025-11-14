@@ -29,6 +29,7 @@ class StrategiesModel {
 
 class Strategies {
   String? strategyId;
+  String? icon;
   String? strategyName;
   String? description;
   String? strategyType;
@@ -47,6 +48,7 @@ class Strategies {
   Strategies(
       {this.strategyId,
       this.strategyName,
+      this.icon,
       this.description,
       this.strategyType,
       this.riskLevel,
@@ -62,6 +64,7 @@ class Strategies {
 
   Strategies.fromJson(Map<String, dynamic> json) {
     strategyId = json['strategyId'];
+    icon = json['icon'];
     strategyName = json['strategyName'];
     description = json['description'];
     strategyType = json['strategyType']?.toString();
@@ -80,6 +83,7 @@ class Strategies {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['strategyId'] = strategyId;
+    data['icon'] = icon;
     data['strategyName'] = strategyName;
     data['description'] = description;
     data['strategyType'] = strategyType;

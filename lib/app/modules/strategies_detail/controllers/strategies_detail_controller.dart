@@ -26,15 +26,19 @@ class StrategiesDetailController extends GetxController {
     getStrategiesDetails();
   }
 
-  String getFirstCharacters(String input) {
-    List<String> words = input.trim().split(' ');
+  String getFirstCharacters(String? input) {
+    if (input == null || input.trim().isEmpty) return '';
+    List<String> words = input.trim().split(RegExp(r'\s+'));
     if (words.length >= 2) {
-      return (words[0][0] + words[1][0]).replaceAll(RegExp(r'[^a-zA-Z0-9 ]'), '').toUpperCase();
-    } else if (words.isNotEmpty) {
-      return words[0][0].replaceAll(RegExp(r'[^a-zA-Z0-9 ]'), '').toUpperCase();
+      return (words[0][0] + words[1][0])
+          .replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')
+          .toUpperCase();
     }
-    return '';
+    return words[0][0]
+        .replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')
+        .toUpperCase();
   }
+
 
 
 

@@ -258,8 +258,8 @@ class UIKit {
                       children: [
 
                         if(!isBack) Padding(
-                          padding:  EdgeInsets.only(right: 6.px),
-                          child: Image.asset(ImageConstants.toolbarLogo,height: 40.px,),
+                          padding:  EdgeInsets.only(right: 5.px),
+                          child: Image.asset(ImageConstants.toolbarLogo,height: 36.px,),
                         ) else SizedBox(),
                         Text(
                           title,

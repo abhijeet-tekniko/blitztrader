@@ -19,9 +19,9 @@ class UserLiveStrategyModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -33,6 +33,7 @@ class UserLiveStrategy {
   String? strategyId;
   String? strategyInstanceId;
   String? name;
+  String? icon;
   // String? price;
   int? multipler;
   int? isRunning;
@@ -45,6 +46,7 @@ class UserLiveStrategy {
       {this.strategyId,
       this.strategyInstanceId,
       this.name,
+      this.icon,
       this.multipler,
       this.isRunning,
       this.pnl});
@@ -53,19 +55,21 @@ class UserLiveStrategy {
     strategyId = json['strategyId'];
     strategyInstanceId = json['strategyInstanceId'];
     name = json['name'];
+    icon = json['icon'];
     multipler = json['multipler'];
     isRunning = json['isRunning'];
     pnl = json['pnl'].cast<int>();
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['strategyId'] = this.strategyId;
-    data['strategyInstanceId'] = this.strategyInstanceId;
-    data['name'] = this.name;
-    data['multipler'] = this.multipler;
-    data['isRunning'] = this.isRunning;
-    data['pnl'] = this.pnl;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['strategyId'] = strategyId;
+    data['strategyInstanceId'] = strategyInstanceId;
+    data['name'] = name;
+    data['icon'] = icon;
+    data['multipler'] = multipler;
+    data['isRunning'] = isRunning;
+    data['pnl'] = pnl;
     return data;
   }
 }

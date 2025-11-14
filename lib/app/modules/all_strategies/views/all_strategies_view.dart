@@ -128,23 +128,17 @@ class AllStrategiesView extends GetView<AllStrategiesController> {
                                     Row(
                                       spacing: 10.px,
                                       children: [
-                                        Container(
-                                          height: 30.px,
-                                          width: 30.px,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: ColorConstants.green.withAlpha((0.15 * 255).toInt()),
+                                        controller.buildSvgOrInitials(
+                                          base64Icon: data.icon,                 // API icon
+                                          name: data.strategyName ?? "",         // For initials fallback
+                                          bgColor: ColorConstants.primary.withAlpha((0.15 * 255).toInt()),
+                                          textStyle: Theme.of(Get.context!).textTheme.titleLarge!.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 14.px,
+                                            color: ColorConstants.primaryText,
                                           ),
-                                          child: Center(
-                                            child: Text(
-                                              controller.getFirstCharacters(data.strategyName!),
-                                              style: Theme.of(Get.context!).textTheme.titleLarge?.copyWith(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 12.px,
-                                                color: ColorConstants.primaryText,
-                                              ),
-                                            ),
-                                          ),
+                                          size: 40.px,
+                                          iconSize: 22.px,
                                         ),
                                         Text(
                                           data.strategyName!,

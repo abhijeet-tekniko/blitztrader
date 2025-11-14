@@ -1,6 +1,6 @@
 import 'dart:convert';
-
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../../Networking/Models/LoginModel.dart';
 import '../../../../Utility/DataBase/DataBaseConstant.dart';
@@ -9,19 +9,26 @@ import '../../../../Utility/Utils.dart';
 import '../../../routes/app_pages.dart';
 
 class SplashController extends GetxController {
-  //TODO: Implement SplashController
+  // Holds version text like: "Version 1.0.3+7"
+  RxString version = "".obs;
 
   @override
   void dispose() {
-    // SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge); // Restore status bar when leaving
     super.dispose();
   }
+
+  /// ----------- NEW: Load Version Info ----------------
+  Future<void> loadVersionInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    version.value = "Version ${info.version}+${info.buildNumber}";
+    // If you want: version.value = "v${info.version} (${info.buildNumber})";
+  }
+  /// ----------------------------------------------------
 
   Future<LoginModel?> getLoginData() async {
     try {
       final db = await DataBaseHelper().openDataBase();
 
-      // Ensure tables are created (optional but useful safety)
       await DataBaseHelper().createDataBaseTable(db: db!);
 
       String? loginJson = await DataBaseHelper().getParticularData(
@@ -32,7 +39,6 @@ class SplashController extends GetxController {
       Utils.log(msg: "isLoginAvailable:::::    ${loginJson.isEmpty}");
       if (loginJson.isEmpty) return null;
 
-      // webSocket.connect( key: SavedData.getString(key: ApiParameters.token)!,);
       return LoginModel.fromJson(jsonDecode(loginJson));
     } catch (e) {
       Utils.log(msg: "Error fetching login data: $e");
@@ -45,7 +51,10 @@ class SplashController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
-    // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive); // Hides status bar
+
+    // NEW: Load version at startup
+    await loadVersionInfo();
+
     var loginData = await getLoginData();
 
     Future.delayed(Duration(seconds: 3), () async {

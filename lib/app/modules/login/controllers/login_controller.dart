@@ -67,8 +67,6 @@ class LoginController extends GetxController {
     if (kDebugMode && userIdController.text.isEmpty){
         userIdController.text = "testUser";
         passwordController.text = "Test@123";
-      // userIdController.text = "nehav";
-      // passwordController.text = "Neha@1997";
     }
 
     if (validation()) {
