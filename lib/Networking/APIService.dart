@@ -647,19 +647,19 @@ class ApiService {
     try {
 
       Utils.log(msg: "bodyParams::::   $bodyParams");
-      // Dio dio = await APIClient.getClient();
-      // Response response = await dio.post(
-      //   UriConstant.placeOrder, // 🔁 Replace with your actual endpoint
-      //   data: bodyParams,
-      // );
+      Dio dio = await APIClient.getClient();
+      Response response = await dio.post(
+        UriConstant.placeOrder,
+        data: bodyParams,
+      );
 
-      // if (await Utils.checkResponses(response: response)) {
-      //   // Optionally map to a model
-      //   return response.data;
-      // } else {
-      //   Utils.showToast("Something Went Wrong!");
-      //   return null;
-      // }
+      if (await Utils.checkResponses(response: response)) {
+        // Optionally map to a model
+        return response.data;
+      } else {
+        Utils.showToast("Something Went Wrong!");
+        return null;
+      }
     } catch (e) {
       if (await Utils.handleApiError(e) is UnauthorizedException) {
         throw UnauthorizedException();

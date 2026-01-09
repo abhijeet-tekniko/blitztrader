@@ -275,7 +275,10 @@ class BuySellController extends GetxController {
           "disclosedQuantity": int.tryParse(discloseQtyController.text),
           "stopPrice": double.tryParse(stopPriceController.text),
           "clientId": clientId,
-          "tiF_GTD_Date": ""
+          "tiF_GTD_Date": "",
+          "positionEffectOrderFlag": true,
+          "exchangeTradingSessionOrderFlag": true,
+          "isFictive": false,
         },
       );
 

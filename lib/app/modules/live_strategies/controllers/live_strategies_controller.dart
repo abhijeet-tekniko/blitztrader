@@ -400,9 +400,9 @@ class LiveStrategiesController extends GetxController {
 
     TransactionalWebSocketService().onMessageReceived = (message) {
       final buffer = message;
-      // Utils.log(
-      //     msg:
-      //         "Transactional_WEB_SOCKET  ::  📥 Message : Home Controller $message");
+      Utils.log(
+          msg:
+              "Transactional_WEB_SOCKET  ::  📥 Message : Home Controller $message");
 
       if (buffer.length < 40) {
         Utils.log(msg: "Invalid message length");
